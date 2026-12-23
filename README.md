@@ -10,7 +10,7 @@ Beispiel für einen neuen Chat:
 
 > Bitte öffne https://github.com/schrotto/WLANThermo-Symcon und lies AGENTS.md sowie WEITERENTWICKLUNG.md. Wir wollen das bestehende Modul weiterentwickeln. Meine gewünschte Änderung ist: …
 
-Die [Entwicklungsvorlage V2](MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md) ist ebenfalls enthalten. `.github/workflows/ci.yml` definiert automatische Prüfungen. Persönliche Symcon-Konfiguration und Zugangsdaten separat über die eigene Symcon-Sicherung erhalten. Frühere Hinweise zur lediglich vorbereiteten GitHub-Veröffentlichung beschreiben den damaligen Entwicklungsstand; maßgeblich sind jetzt dieses Repository und seine Commit-Historie.
+Die [Entwicklungsvorlage V2](MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md) ist ebenfalls enthalten. Auf dauerhaften Benutzerauftrag wird der geprüfte Stand nach jeder abgeschlossenen Projektänderung auf GitHub gesichert; die Vorgehensweise steht in AGENTS.md. `.github/workflows/ci.yml` definiert automatische Prüfungen. Persönliche Symcon-Konfiguration und Zugangsdaten separat über die eigene Symcon-Sicherung erhalten. Frühere Hinweise zur lediglich vorbereiteten GitHub-Veröffentlichung beschreiben den damaligen Entwicklungsstand; maßgeblich sind jetzt dieses Repository und seine Commit-Historie.
 
 ## Version 1.11.9: Ziffernblock mit drei Tasten pro Zeile
 

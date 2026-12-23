@@ -45,6 +45,18 @@ Für reine Textänderungen genügen passende Dokument-/Linkprüfungen. Keine per
 
 Zuletzt dokumentiert: 302 PHP-Assertions und 132 JS-DOM-Vertragsprüfungen. Aktuelle Zahlen nach Ausführung verwenden. DOM-Tests beweisen kein gerendertes Browserlayout; Symcon-/IPSView-, Android-Vollbild- und Hardwareprüfungen gesondert kennzeichnen. Fehlende SDK-Konstanten nicht in Testdoubles künstlich ergänzen und damit Neuinstallationsfehler verdecken.
 
+## GitHub-Sicherung nach jeder Änderung
+
+Dauerhafter Benutzerauftrag: Nach jeder abgeschlossenen Projektänderung den aktuellen Stand auf `https://github.com/schrotto/WLANThermo-Symcon` sichern. Das gilt auch für Dokumentation, Konfiguration und Projektregeln. Für diese Sicherung ist keine erneute Freigabe erforderlich, sofern der Benutzer für die konkrete Aufgabe keine abweichende Anweisung gibt.
+
+- Vor der Bearbeitung den aktuellen GitHub-Stand prüfen und fremde Änderungen erhalten.
+- Änderungen fachlich abschließen, passende Prüfungen ausführen und die betroffene Dokumentation aktualisieren.
+- Den vollständigen zusammengehörigen Stand als nachvollziehbaren Commit nach GitHub übertragen. Bei freiem Hauptzweig `main` dort aktualisieren; keine erzwungenen Überschreibungen oder gelöschte Historie.
+- Falls Branchschutz eine direkte Aktualisierung verhindert, den Stand auf einem Arbeitsbranch sichern und den vorgesehenen Pull-Request-Weg nutzen. Klar sagen, wenn `main` noch nicht aktualisiert ist.
+- Nach dem Upload Commit und Online-Dateien prüfen; ausgelöste automatische Prüfungen kontrollieren. In der Übergabe den gespeicherten Stand verlinken.
+- Bei fehlendem Zugang, Konflikten oder gescheitertem Upload ausdrücklich melden, dass die GitHub-Sicherung noch aussteht. Einen lokalen Stand niemals als online gesichert ausgeben.
+- Zugangsdaten und persönliche Laufzeitdaten bleiben aus dem öffentlichen Repository ausgeschlossen. Die Regel betrifft die von Codex bearbeiteten Projektänderungen; sie richtet keine Hintergrundsynchronisation beliebiger lokaler Dateien ein.
+
 ## Übergabe
 
 - Bei funktionalen Releases Version/Build, Änderungsverzeichnis und Prüfbericht aktualisieren. Dokumentationsänderungen benötigen keine neue Modulversion.

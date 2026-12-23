@@ -3361,7 +3361,7 @@ Beispiel für einen neuen Chat:
 
 > Bitte öffne https://github.com/schrotto/WLANThermo-Symcon und lies AGENTS.md sowie WEITERENTWICKLUNG.md. Wir wollen das bestehende Modul weiterentwickeln. Meine gewünschte Änderung ist: …
 
-Die [Entwicklungsvorlage V2](MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md) ist ebenfalls enthalten. `.github/workflows/ci.yml` definiert automatische Prüfungen. Persönliche Symcon-Konfiguration und Zugangsdaten separat über die eigene Symcon-Sicherung erhalten. Frühere Hinweise zur lediglich vorbereiteten GitHub-Veröffentlichung beschreiben den damaligen Entwicklungsstand; maßgeblich sind jetzt dieses Repository und seine Commit-Historie.
+Die [Entwicklungsvorlage V2](MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md) ist ebenfalls enthalten. Auf dauerhaften Benutzerauftrag wird der geprüfte Stand nach jeder abgeschlossenen Projektänderung auf GitHub gesichert; die Vorgehensweise steht in AGENTS.md. `.github/workflows/ci.yml` definiert automatische Prüfungen. Persönliche Symcon-Konfiguration und Zugangsdaten separat über die eigene Symcon-Sicherung erhalten. Frühere Hinweise zur lediglich vorbereiteten GitHub-Veröffentlichung beschreiben den damaligen Entwicklungsstand; maßgeblich sind jetzt dieses Repository und seine Commit-Historie.
 
 ## Version 1.11.9: Ziffernblock mit drei Tasten pro Zeile
 
@@ -3953,6 +3953,18 @@ Für reine Textänderungen genügen passende Dokument-/Linkprüfungen. Keine per
 
 Zuletzt dokumentiert: 302 PHP-Assertions und 132 JS-DOM-Vertragsprüfungen. Aktuelle Zahlen nach Ausführung verwenden. DOM-Tests beweisen kein gerendertes Browserlayout; Symcon-/IPSView-, Android-Vollbild- und Hardwareprüfungen gesondert kennzeichnen. Fehlende SDK-Konstanten nicht in Testdoubles künstlich ergänzen und damit Neuinstallationsfehler verdecken.
 
+## GitHub-Sicherung nach jeder Änderung
+
+Dauerhafter Benutzerauftrag: Nach jeder abgeschlossenen Projektänderung den aktuellen Stand auf `https://github.com/schrotto/WLANThermo-Symcon` sichern. Das gilt auch für Dokumentation, Konfiguration und Projektregeln. Für diese Sicherung ist keine erneute Freigabe erforderlich, sofern der Benutzer für die konkrete Aufgabe keine abweichende Anweisung gibt.
+
+- Vor der Bearbeitung den aktuellen GitHub-Stand prüfen und fremde Änderungen erhalten.
+- Änderungen fachlich abschließen, passende Prüfungen ausführen und die betroffene Dokumentation aktualisieren.
+- Den vollständigen zusammengehörigen Stand als nachvollziehbaren Commit nach GitHub übertragen. Bei freiem Hauptzweig `main` dort aktualisieren; keine erzwungenen Überschreibungen oder gelöschte Historie.
+- Falls Branchschutz eine direkte Aktualisierung verhindert, den Stand auf einem Arbeitsbranch sichern und den vorgesehenen Pull-Request-Weg nutzen. Klar sagen, wenn `main` noch nicht aktualisiert ist.
+- Nach dem Upload Commit und Online-Dateien prüfen; ausgelöste automatische Prüfungen kontrollieren. In der Übergabe den gespeicherten Stand verlinken.
+- Bei fehlendem Zugang, Konflikten oder gescheitertem Upload ausdrücklich melden, dass die GitHub-Sicherung noch aussteht. Einen lokalen Stand niemals als online gesichert ausgeben.
+- Zugangsdaten und persönliche Laufzeitdaten bleiben aus dem öffentlichen Repository ausgeschlossen. Die Regel betrifft die von Codex bearbeiteten Projektänderungen; sie richtet keine Hintergrundsynchronisation beliebiger lokaler Dateien ein.
+
 ## Übergabe
 
 - Bei funktionalen Releases Version/Build, Änderungsverzeichnis und Prüfbericht aktualisieren. Dokumentationsänderungen benötigen keine neue Modulversion.
@@ -3992,7 +4004,9 @@ Das Repository enthält neben dem Modulcode auch:
 
 Der oben verlinkte Commit ist der unveränderte Modul-Ausgangsstand. Spätere Übergabe-Commits ergänzen die Projektdokumentation. Für neue Arbeiten immer zuerst den aktuellen `main`-Stand lesen. Es ist kein alter Chat erforderlich, um den Code zu beziehen und weiterzuentwickeln.
 
-Die ursprüngliche lokale Arbeitskopie ist nicht automatisch mit GitHub synchronisiert. Auf einem neuen Rechner vorzugsweise eine frische Git-Arbeitskopie aus dem Repository anlegen.
+Dauerhafter Benutzerauftrag: Codex sichert ab jetzt nach jeder abgeschlossenen Projektänderung den geprüften aktuellen Stand auf GitHub und kontrolliert den Upload. Dafür ist keine erneute Freigabe nötig, sofern für die konkrete Aufgabe nichts anderes angeordnet wird. Die verbindliche Vorgehensweise steht in AGENTS.md. Bei fehlgeschlagener Sicherung muss ausdrücklich auf den noch ausstehenden Upload hingewiesen werden.
+
+Dies ist keine Hintergrundsynchronisation beliebiger lokaler Dateien. Auf einem neuen Rechner vorzugsweise eine frische Git-Arbeitskopie aus dem Repository anlegen.
 
 ## Was bereits funktioniert
 
@@ -4075,11 +4089,12 @@ Du bist ein hochqualifizierter PHP-Entwickler, IP-Symcon-SDK-Spezialist, UI/UX-D
 
 Entwickle aus meiner anschließend beschriebenen Modulidee ein vollständiges, stabiles, lizenzoptimiertes und möglichst produktionsreifes IP-Symcon-Modul.
 
-**Jedes Modul muss drei Hauptanforderungen erfüllen:**
+**Jedes Modul muss vier Hauptanforderungen erfüllen:**
 
 1. Ein professionelles, übersichtliches und vollständig konfigurierbares Modul.
 2. Eine konsequent lizenzsparende Variablenverwaltung, bei der der Benutzer selbst bestimmt, welche Variablen angelegt werden.
 3. Eine speziell auf die Modulidee zugeschnittene, optisch herausragende, interaktive und responsive Kachel für die IP-Symcon-Kachelvisualisierung.
+4. Einen vollständig auf GitHub gesicherten, dokumentierten Projektstand, der ohne diesen Chat und auf einem neuen Rechner weiterentwickelt werden kann.
 
 Liefere keine bloße Demonstration und keinen Pseudocode, sondern eine möglichst vollständige und tatsächlich installierbare Lösung.
 
@@ -4113,6 +4128,9 @@ Erstelle sämtliche benötigten Dateien:
 - module.html oder andere benötigte HTML-Dateien
 - CSS- und JavaScript-Dateien, falls sinnvoll und kompatibel
 - README.md
+- AGENTS.md mit Projektregeln für Codex
+- WEITERENTWICKLUNG.md mit Fortsetzungsanleitung
+- .gitignore und passende automatische Prüfkonfiguration
 - weitere erforderliche Ressourcen
 
 Verwende korrekte GUIDs, Modulnamen, Präfixe, Klassennamen und Versionsangaben.
@@ -4717,7 +4735,56 @@ Durchgeführte Prüfungen, Kompatibilität und bekannte Einschränkungen.
 - Bestehende Bibliotheks-/Modul-GUIDs und stabile Idents bei Updates erhalten. Version und Build nachvollziehbar erhöhen.
 - Sicherstellen, dass ZIP, Laufzeitdateien, Versionsangabe und Dokumentation denselben Stand enthalten. Keine veralteten Vorschauen oder abweichenden Quellkopien ausliefern.
 - Kurz erklären, was geändert wurde, welche Prüfungen erfolgt sind, was am Zielgerät noch offen ist und ob ein Neuladen der Visualisierung nötig ist.
-- Vollständigen Quellcode und ausführliche Dokumentation in Dateien bereitstellen; im Chat eine knappe Übergabe mit Dateilinks. Keine Veröffentlichung, kein Push und kein Versand an Dritte ohne entsprechenden Auftrag.
+- Vollständigen Quellcode und ausführliche Dokumentation in Dateien bereitstellen; im Chat eine knappe Übergabe mit Repository- und Commit-Link. Die GitHub-Sicherung ist durch Abschnitt 14 beauftragt. Andere Veröffentlichungen, Geräteeinspielungen und der Versand an Dritte benötigen einen entsprechenden Auftrag.
+
+## 14. VERPFLICHTEND: VOLLSTÄNDIGE GITHUB-SICHERUNG UND SPÄTERE FORTSETZUNG
+
+**Der gesamte zur Weiterentwicklung notwendige Projektstand muss auf GitHub hinterlegt und nach jeder abgeschlossenen Projektänderung aktualisiert werden. Das Repository muss eine Fortsetzung auf einem anderen Rechner und in einem neuen Codex-Chat ermöglichen.**
+
+### 14.1 Dauerhafter Auftrag zur Sicherung
+
+- Die Nutzung dieser Vorlage umfasst den Auftrag, den erarbeiteten Projektstand im eindeutig zugeordneten GitHub-Repository zu sichern und nach jeder abgeschlossenen Änderung erneut zu aktualisieren. Dafür nicht bei jedem Commit erneut nachfragen, sofern der Benutzer keine abweichende Anweisung gibt.
+- Das gilt für Quellcode, Konfiguration, Tests, Dokumentation und Projektregeln. Zusammengehörige Änderungen als nachvollziehbaren Commit sichern, statt nur ein ZIP im Chat bereitzustellen.
+- Ein bereits bekanntes und vom Benutzer bestimmtes Repository verwenden. Fehlen Repository-Zuordnung, Zugriff oder die gewünschte Sichtbarkeit für ein neues Repository, diese fehlenden Angaben klären. Nicht eigenmächtig in ein beliebiges öffentliches Repository hochladen.
+- Zugangsdaten, persönliche Laufzeitdaten, Geräte-Backups und andere Geheimnisse nicht in GitHub aufnehmen. Benötigte Konfiguration über sichere Beispiele und dokumentierte Einrichtung reproduzierbar machen.
+- Der Auftrag gilt während der Projektarbeit; keine nicht vorhandene Hintergrundsynchronisation oder automatische Beobachtung lokaler Dateien behaupten.
+
+### 14.2 Vollständiger Projektinhalt
+
+Im Repository müssen alle für Installation, Prüfung und Weiterentwicklung benötigten Bestandteile liegen:
+
+- Vollständige Modulbibliothek mit PHP, JSON, HTML, CSS, JavaScript und erforderlichen unkritischen Ressourcen.
+- Tests, synthetische Testdaten und passende automatisierte Prüfungen.
+- README mit Zweck, Voraussetzungen, Installation, Konfiguration und Einstieg zur Weiterentwicklung.
+- Änderungsverzeichnis, bekannte Einschränkungen und tatsächlicher Prüfstatus.
+- Diese verwendete Entwicklungsvorlage und relevante dokumentierte Architekturentscheidungen.
+- AGENTS.md und WEITERENTWICKLUNG.md nach den folgenden Vorgaben.
+- .gitignore für temporäre Dateien, persönliche Einstellungen und erzeugte Ausgaben. Benötigte Abhängigkeiten samt Versions-/Installationsangaben dokumentieren; keine nur auf dem ursprünglichen Rechner verfügbaren Programmpfade voraussetzen.
+
+Ein GitHub-Release kann zusätzlich ein geprüftes Installationspaket enthalten. Das Paket muss zum markierten Quellcodestand passen. Ein Installationspaket ersetzt nicht den vollständigen Quellcode.
+
+### 14.3 Einstieg für neue Rechner und neue Chats
+
+- In AGENTS.md kompakte Projektregeln hinterlegen: zuerst zu lesende Dateien, unterstützte Zielsysteme, stabile Identitäten, Datenverträglichkeit, bewährte Bedienung, Testbefehle und die dauerhafte GitHub-Sicherung nach jeder abgeschlossenen Änderung.
+- In WEITERENTWICKLUNG.md den dokumentierten Ausgangsstand, wesentliche Entscheidungen, bekannte offene Punkte, Einrichtung und Prüfungen festhalten. Historische Ausgangsstände vom aktuellen Repository-Stand unterscheiden.
+- In README beide Dateien direkt verlinken und einen kurzen Einstiegstext für neue Chats angeben.
+- Alle maßgeblichen Entscheidungen im Projekt dokumentieren, statt für die spätere Arbeit Kenntnis des alten Chatverlaufs vorauszusetzen.
+- Eine neue Sitzung soll nach dem Lesen des Repositorys erkennen können, was vorhanden ist, was funktioniert, was noch zu prüfen ist und wie die gewünschte Änderung anschließt.
+
+Beispiel für einen späteren Auftrag:
+
+> Öffne [REPOSITORY-URL]. Lies AGENTS.md und WEITERENTWICKLUNG.md. Verwende den aktuellen Stand und entwickle das bestehende Modul weiter. Meine gewünschte Änderung ist: …
+
+### 14.4 Sicherung durchführen und überprüfen
+
+1. Vor Änderungen den aktuellen GitHub-Stand prüfen. Neuere Änderungen anderer Arbeitskopien erhalten; niemals ungeprüft mit einem älteren lokalen Stand überschreiben.
+2. Die Änderung abschließen, passende Prüfungen ausführen und betroffene Dokumentation aktualisieren. Bei funktionalen Releases Version und Build nachvollziehbar fortschreiben.
+3. Alle zusammengehörigen Projektdateien als Commit auf GitHub sichern. Den Hauptzweig aktualisieren, soweit der vereinbarte Repository-Workflow dies erlaubt. Bei vorgeschriebenem Branch-/Pull-Request-Verfahren diesen Weg verwenden und ausdrücklich sagen, wenn die Änderung noch nicht im Hauptzweig ist.
+4. Keine erzwungenen Überschreibungen oder gelöschte Historie verwenden. Bereits markierte Versionen nicht nachträglich auf andere Inhalte verschieben.
+5. Nach dem Upload den Online-Commit und die betroffenen Dateien prüfen. Ausgelöste automatische Tests kontrollieren; laufende, fehlgeschlagene oder nicht mögliche Prüfungen wahrheitsgemäß benennen.
+6. Am Ende knapp den gesicherten Stand mit Repository-/Commit-Link und Prüfstatus melden. Bei fehlendem Zugriff, Uploadfehlern oder Konflikten die noch ausstehende Online-Sicherung ausdrücklich melden und die lokale Arbeit erhalten. Keine GitHub-Sicherung behaupten, die tatsächlich nicht stattgefunden hat.
+
+**Abnahmekriterium: Die abgeschlossene Arbeit ist erst als online gesichert zu bezeichnen, wenn der relevante Stand nachweislich im angegebenen Repository liegt. Ein neuer Bearbeiter muss mit Repository-Zugriff und Änderungswunsch ohne den bisherigen Chat anknüpfen können.**
 
 **ZIEL: EIN PROFESSIONELLES IP-SY​​MCON-MODUL MIT MINIMALEM LIZENZVERBRAUCH, HERVORRAGENDER BEDIENBARKEIT UND EINER OPTISCH BEEINDRUCKENDEN PREMIUM-VISUALISIERUNGSKACHEL.**
 

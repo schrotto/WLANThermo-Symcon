@@ -26,7 +26,9 @@ Das Repository enthält neben dem Modulcode auch:
 
 Der oben verlinkte Commit ist der unveränderte Modul-Ausgangsstand. Spätere Übergabe-Commits ergänzen die Projektdokumentation. Für neue Arbeiten immer zuerst den aktuellen `main`-Stand lesen. Es ist kein alter Chat erforderlich, um den Code zu beziehen und weiterzuentwickeln.
 
-Die ursprüngliche lokale Arbeitskopie ist nicht automatisch mit GitHub synchronisiert. Auf einem neuen Rechner vorzugsweise eine frische Git-Arbeitskopie aus dem Repository anlegen.
+Dauerhafter Benutzerauftrag: Codex sichert ab jetzt nach jeder abgeschlossenen Projektänderung den geprüften aktuellen Stand auf GitHub und kontrolliert den Upload. Dafür ist keine erneute Freigabe nötig, sofern für die konkrete Aufgabe nichts anderes angeordnet wird. Die verbindliche Vorgehensweise steht in AGENTS.md. Bei fehlgeschlagener Sicherung muss ausdrücklich auf den noch ausstehenden Upload hingewiesen werden.
+
+Dies ist keine Hintergrundsynchronisation beliebiger lokaler Dateien. Auf einem neuen Rechner vorzugsweise eine frische Git-Arbeitskopie aus dem Repository anlegen.
 
 ## Was bereits funktioniert
 
