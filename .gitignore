@@ -1,0 +1,5 @@
+/tests/*.generated.json
+__pycache__/
+*.pyc
+/outputs/
+/tests/*.generated.html

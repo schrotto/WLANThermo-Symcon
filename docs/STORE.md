@@ -1,6 +1,6 @@
 # Veröffentlichung – WLANThermo 1.11.9
 
-Die Metadaten sind weiterhin für `schrotto/WLANThermo-Symcon` vorbereitet. In dieser Sitzung wurden weder Repository noch Store-Eintrag veröffentlicht. Bibliotheks- und Modul-GUIDs bleiben unverändert.
+Das öffentliche Repository ist unter [schrotto/WLANThermo-Symcon](https://github.com/schrotto/WLANThermo-Symcon) verfügbar. Es enthält Quellcode, Tests und die Fortsetzungsunterlagen für Codex. Ein Symcon-Store-Eintrag wurde durch diese Repository-Übergabe nicht veröffentlicht. Bibliotheks- und Modul-GUIDs bleiben unverändert.
 
 ## Vorbereitung
 

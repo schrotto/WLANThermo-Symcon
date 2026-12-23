@@ -2,6 +2,16 @@
 
 PHP-Modul für **IP-Symcon 9.0**, **WLANThermo Mini V3** und daran angebundene **MEATER-/Bluetooth-Fühler**. Kommunikation lokal über HTTP; ein MQTT-Broker und ein MEATER-Cloud-Konto sind nicht erforderlich. Unabhängiges Community-Modul, kein offizielles Produkt von Symcon, WLANThermo oder MEATER.
 
+## Später mit Codex weiterentwickeln
+
+Das Projekt ist vollständig als Quellcode auf [GitHub](https://github.com/schrotto/WLANThermo-Symcon) hinterlegt. Für die Weiterentwicklung auf einem neuen Rechner oder in einem neuen Chat genügen das Repository und der Änderungswunsch. Den aktuellen Stand herunterladen/klonen oder mit einem verfügbaren GitHub-Zugang auslesen lassen. Codex erhält Projektregeln über [AGENTS.md](AGENTS.md); die [Fortsetzungsanleitung](WEITERENTWICKLUNG.md) hält Ausgangsstand, Entscheidungen und Prüfungen fest.
+
+Beispiel für einen neuen Chat:
+
+> Bitte öffne https://github.com/schrotto/WLANThermo-Symcon und lies AGENTS.md sowie WEITERENTWICKLUNG.md. Wir wollen das bestehende Modul weiterentwickeln. Meine gewünschte Änderung ist: …
+
+Die [Entwicklungsvorlage V2](MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md) ist ebenfalls enthalten. `.github/workflows/ci.yml` definiert automatische Prüfungen. Persönliche Symcon-Konfiguration und Zugangsdaten separat über die eigene Symcon-Sicherung erhalten. Frühere Hinweise zur lediglich vorbereiteten GitHub-Veröffentlichung beschreiben den damaligen Entwicklungsstand; maßgeblich sind jetzt dieses Repository und seine Commit-Historie.
+
 ## Version 1.11.9: Ziffernblock mit drei Tasten pro Zeile
 
 Die Touch-Eingabe zeigt 1–2–3, 4–5–6 und 7–8–9 nebeneinander. Darunter folgen ± / 0 / Löschen sowie −1 / Fertig / +1. Eine zu weit gefasste CSS-Regel für den Übernehmen-Button hatte auch die Zifferntasten über alle drei Spalten gespannt. Die Regel gilt jetzt nur für den direkten Formularbutton; die Zifferntasten behalten das vorhandene Dreispaltenraster und ihre größere Schrift.
@@ -296,7 +306,7 @@ Unbekannte oder fehlende Messwerte werden nicht als Fühlerkarte angezeigt. Bei 
 
 ### Update und Vorschau
 
-Die vollständige Bibliothek im eigenen Repository übernehmen und über Module Control aktualisieren; die bestehende Instanz beibehalten. Modul-/Bibliotheks-GUIDs, Präfix und Daten-Idents bleiben unverändert. Bei direkter Dateikopie den Symcon-Dienst neu starten. Die vorbereitete Repositoryadresse in den Metadaten wurde in dieser Sitzung nicht veröffentlicht.
+Die vollständige Bibliothek im eigenen Repository übernehmen und über Module Control aktualisieren; die bestehende Instanz beibehalten. Modul-/Bibliotheks-GUIDs, Präfix und Daten-Idents bleiben unverändert. Bei direkter Dateikopie den Symcon-Dienst neu starten. Das Repository liegt unter https://github.com/schrotto/WLANThermo-Symcon; vor einem Update den gewünschten Versionsstand prüfen.
 
 [Designvorschau mit Testdaten](docs/KACHEL-VORSCHAU.html), [Variablenübersicht](docs/VARIABLEN.md), [Lieferumfang A–I](docs/LIEFERUMFANG.md), [vollständiger Quellcode](docs/QUELLCODE.md) und [Prüfbericht](docs/VALIDIERUNG.md). Die Vorschau nutzt denselben von PHP erzeugten Kachelcode, hat aber keine Verbindung zu Symcon oder einem Gerät.
 
@@ -336,7 +346,7 @@ Das tatsächliche Datenverzeichnis hängt vom Betriebssystem ab. Bei einer SymBo
 
 ### Über ein eigenes Git-Repository
 
-Den **Inhalt** des äußeren Ordners in ein Git-Repository hochladen; `library.json` muss direkt im Repository-Hauptverzeichnis liegen. In Symcon unter **Kerninstanzen → Modules / Module Control → Hinzufügen** die HTTPS-Repository-URL eintragen. Anschließend die Instanz wie oben anlegen. Dieser Weg ermöglicht spätere Updates über Module Control. Eine Veröffentlichung wurde hier nicht ausgeführt.
+Den **Inhalt** des äußeren Ordners in ein Git-Repository hochladen; `library.json` muss direkt im Repository-Hauptverzeichnis liegen. In Symcon unter **Kerninstanzen → Modules / Module Control → Hinzufügen** die HTTPS-Repository-URL eintragen. Anschließend die Instanz wie oben anlegen. Dieser Weg ermöglicht spätere Updates über Module Control. Das öffentliche Repository ist unter https://github.com/schrotto/WLANThermo-Symcon verfügbar; eine Veröffentlichung im Symcon Module Store ist damit nicht gleichzusetzen.
 
 ## MEATER einrichten
 

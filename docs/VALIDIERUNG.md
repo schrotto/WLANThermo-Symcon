@@ -2,6 +2,10 @@
 
 Zielsystem: IP-Symcon ab 9.0, WLANThermo Mini V3 und dessen unterstützte Fühler. Die Firmwareanbindung bleibt gegenüber 1.3.0 erhalten. Die neue Kachel verwendet das offizielle HTML-SDK ohne zusätzliche Statusvariablen.
 
+## Repository-Übergabe
+
+Die spätere Fortsetzung wird durch AGENTS.md, WEITERENTWICKLUNG.md, Entwicklungsvorlage V2, README-Einstieg und GitHub-Prüfworkflow dokumentiert. Die Übergabe ändert keine Laufzeitdateien und keine Modulversion. Relative Links der neuen Einstiegsdokumentation und GitHub-Dateiabgleich werden separat geprüft. Historische Testergebnisse unten bleiben dem damaligen Modulstand zugeordnet; der neue GitHub-Workflow liefert eigene Prüfergebnisse zu seinen jeweiligen Commits.
+
 ## Änderungen und Nachweise 1.11.9
 
 Die CSS-Regel `.limits-form button` hatte alle verschachtelten Zifferntasten mit `grid-column:1/-1` über drei Spalten gespannt. Sie und die speziellere Schriftregel sind auf `.limits-form>button` begrenzt. Das vorhandene Dreispaltenraster des Ziffernblocks kann dadurch wirken. Keine Änderung der Eingabe-/Sende-Logik. Bestehende 302 PHP- und 132 JavaScript-Vertragsprüfungen sowie Struktur-/Syntaxprüfung erfolgreich. Die Prüfungen ersetzen keine gerenderte Browserkontrolle; Darstellung am Tablet prüfen.

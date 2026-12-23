@@ -1,4 +1,4 @@
-# Quellcode – WLANThermo 1.11.9
+# Quellcode – WLANThermo 1.11.9 mit Repository-Übergabe
 
 ## library.json
 
@@ -3353,6 +3353,16 @@ trait WLTNotifications
 
 PHP-Modul für **IP-Symcon 9.0**, **WLANThermo Mini V3** und daran angebundene **MEATER-/Bluetooth-Fühler**. Kommunikation lokal über HTTP; ein MQTT-Broker und ein MEATER-Cloud-Konto sind nicht erforderlich. Unabhängiges Community-Modul, kein offizielles Produkt von Symcon, WLANThermo oder MEATER.
 
+## Später mit Codex weiterentwickeln
+
+Das Projekt ist vollständig als Quellcode auf [GitHub](https://github.com/schrotto/WLANThermo-Symcon) hinterlegt. Für die Weiterentwicklung auf einem neuen Rechner oder in einem neuen Chat genügen das Repository und der Änderungswunsch. Den aktuellen Stand herunterladen/klonen oder mit einem verfügbaren GitHub-Zugang auslesen lassen. Codex erhält Projektregeln über [AGENTS.md](AGENTS.md); die [Fortsetzungsanleitung](WEITERENTWICKLUNG.md) hält Ausgangsstand, Entscheidungen und Prüfungen fest.
+
+Beispiel für einen neuen Chat:
+
+> Bitte öffne https://github.com/schrotto/WLANThermo-Symcon und lies AGENTS.md sowie WEITERENTWICKLUNG.md. Wir wollen das bestehende Modul weiterentwickeln. Meine gewünschte Änderung ist: …
+
+Die [Entwicklungsvorlage V2](MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md) ist ebenfalls enthalten. `.github/workflows/ci.yml` definiert automatische Prüfungen. Persönliche Symcon-Konfiguration und Zugangsdaten separat über die eigene Symcon-Sicherung erhalten. Frühere Hinweise zur lediglich vorbereiteten GitHub-Veröffentlichung beschreiben den damaligen Entwicklungsstand; maßgeblich sind jetzt dieses Repository und seine Commit-Historie.
+
 ## Version 1.11.9: Ziffernblock mit drei Tasten pro Zeile
 
 Die Touch-Eingabe zeigt 1–2–3, 4–5–6 und 7–8–9 nebeneinander. Darunter folgen ± / 0 / Löschen sowie −1 / Fertig / +1. Eine zu weit gefasste CSS-Regel für den Übernehmen-Button hatte auch die Zifferntasten über alle drei Spalten gespannt. Die Regel gilt jetzt nur für den direkten Formularbutton; die Zifferntasten behalten das vorhandene Dreispaltenraster und ihre größere Schrift.
@@ -3647,7 +3657,7 @@ Unbekannte oder fehlende Messwerte werden nicht als Fühlerkarte angezeigt. Bei 
 
 ### Update und Vorschau
 
-Die vollständige Bibliothek im eigenen Repository übernehmen und über Module Control aktualisieren; die bestehende Instanz beibehalten. Modul-/Bibliotheks-GUIDs, Präfix und Daten-Idents bleiben unverändert. Bei direkter Dateikopie den Symcon-Dienst neu starten. Die vorbereitete Repositoryadresse in den Metadaten wurde in dieser Sitzung nicht veröffentlicht.
+Die vollständige Bibliothek im eigenen Repository übernehmen und über Module Control aktualisieren; die bestehende Instanz beibehalten. Modul-/Bibliotheks-GUIDs, Präfix und Daten-Idents bleiben unverändert. Bei direkter Dateikopie den Symcon-Dienst neu starten. Das Repository liegt unter https://github.com/schrotto/WLANThermo-Symcon; vor einem Update den gewünschten Versionsstand prüfen.
 
 [Designvorschau mit Testdaten](docs/KACHEL-VORSCHAU.html), [Variablenübersicht](docs/VARIABLEN.md), [Lieferumfang A–I](docs/LIEFERUMFANG.md), [vollständiger Quellcode](docs/QUELLCODE.md) und [Prüfbericht](docs/VALIDIERUNG.md). Die Vorschau nutzt denselben von PHP erzeugten Kachelcode, hat aber keine Verbindung zu Symcon oder einem Gerät.
 
@@ -3687,7 +3697,7 @@ Das tatsächliche Datenverzeichnis hängt vom Betriebssystem ab. Bei einer SymBo
 
 ### Über ein eigenes Git-Repository
 
-Den **Inhalt** des äußeren Ordners in ein Git-Repository hochladen; `library.json` muss direkt im Repository-Hauptverzeichnis liegen. In Symcon unter **Kerninstanzen → Modules / Module Control → Hinzufügen** die HTTPS-Repository-URL eintragen. Anschließend die Instanz wie oben anlegen. Dieser Weg ermöglicht spätere Updates über Module Control. Eine Veröffentlichung wurde hier nicht ausgeführt.
+Den **Inhalt** des äußeren Ordners in ein Git-Repository hochladen; `library.json` muss direkt im Repository-Hauptverzeichnis liegen. In Symcon unter **Kerninstanzen → Modules / Module Control → Hinzufügen** die HTTPS-Repository-URL eintragen. Anschließend die Instanz wie oben anlegen. Dieser Weg ermöglicht spätere Updates über Module Control. Das öffentliche Repository ist unter https://github.com/schrotto/WLANThermo-Symcon verfügbar; eine Veröffentlichung im Symcon Module Store ist damit nicht gleichzusetzen.
 
 ## MEATER einrichten
 
@@ -3891,5 +3901,830 @@ jobs:
           node tests/tile-ui.cjs
       - name: HTTP transport
         run: python3 tests/http_transport.py php
+````
+
+## AGENTS.md
+
+````markdown
+# WLANThermo: Hinweise für die Weiterentwicklung mit Codex
+
+Dieses Repository enthält ein bestehendes IP-Symcon-Modul. Arbeite auf dem aktuellen Repository-Stand weiter. Die Entwicklung soll auch ohne frühere Chats nachvollziehbar sein.
+
+## Einstieg
+
+1. Lies zuerst `WEITERENTWICKLUNG.md`, `README.md`, die jüngsten Einträge in `docs/CHANGELOG.md` und `docs/VALIDIERUNG.md`.
+2. Prüfe `library.json`, aktuellen Branch, Arbeitskopie und GitHub-Stand. Version 1.11.9 / Build 31 ist der dokumentierte Ausgangsstand; neuere Commits nicht überschreiben.
+3. Die konkrete Benutzeranfrage bestimmt die Änderung. `MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md` ist eine wiederverwendbare Vorlage und kein Auftrag, dieses fertige Modul neu aufzubauen.
+4. Halte wichtige neue Entscheidungen und offene Prüfungen im Repository fest. Verlasse dich nicht auf einen früheren Chat.
+
+## Kompatibilität und Daten
+
+- IP-Symcon ab 9.0; WLANThermo Mini V3; vorhandene Modul-/Bibliotheks-GUIDs, Präfix `WLT`, Idents und bestehende Konfigurationen erhalten.
+- Keine vorhandenen Variablen oder Archive automatisch löschen. Optionale Variablen nur bei Auswahl anlegen. Die HTML-SDK-Kachel benötigt keine zusätzlichen Statusvariablen.
+- Daten-/Gerätegültigkeit, administrative Freigabe und Sichtbarkeit unterscheiden. MEATER-Paare nur über sichere Zuordnung bilden; Garraumwerte bleiben schreibgeschützt.
+- Jede Geräteaktion serverseitig prüfen. Vorhandene Schreibsperren, Parametergrenzen, Transportschutz und Rückleseprüfung erhalten. Reine Ansichtsauswahl darf die Gerätekonfiguration nicht verändern.
+- Zugangsdaten, persönliche Symcon-Sicherungen und Gerätebilder nicht in das öffentliche Repository aufnehmen. Keine realen Gerätebefehle oder Benachrichtigungen ohne entsprechenden Auftrag als Test ausführen.
+
+## Bewährte Bedienung erhalten
+
+- Schmale Ansicht: Kopftemperatur links und Fühlerauswahl daneben; Verbindung/Aktualisieren und Geräteinfos unten. Unter 401 px obere Bereiche untereinander.
+- Breite Ansicht: Titel/Verbindung links, Temperatur zur Gesamtansicht mittig, Geräteinfos/Fühlerauswahl rechts.
+- Fühlerauswahl muss bereits nach dem Öffnen bedienbar sein, ohne vorherige Größenänderung. Keine verdeckten Klickflächen.
+- Touch-Eingabe mit eigenem dreispaltigen Ziffernblock und eigener Vorgabenliste erhalten. Eingabe und Geräteübernahme bleiben getrennte Schritte.
+- Offene Eingaben und Auswahlen nicht durch Live-Daten überschreiben. Erfolgshinweise nur kurz zeigen; Gerätefehler getrennt darstellen.
+- CSS-Selektoren passend begrenzen: Zifferntasten dürfen nicht die volle Formularbreite erben. Responsive Regeln konsolidieren statt unbegrenzt Overrides anzuhängen.
+
+## Prüfungen
+
+PHP 8.3 CLI, für den HTTP-Transporttest mit cURL-Erweiterung; Node.js und Python 3. Keine Composer- oder npm-Abhängigkeiten für die bestehenden Tests erforderlich. Die CI-Einrichtung steht in `.github/workflows/ci.yml`.
+
+Bei Codeänderungen die passenden bestehenden Prüfungen ausführen. PHP-Tests erzeugen die Daten für nachfolgende Struktur-/JavaScript-Prüfungen:
+
+```sh
+php -n tests/run.php
+python3 tests/structure.py
+node --check WLANThermo/tile.js
+node tests/tile-ui.cjs
+find WLANThermo libs tests -name '*.php' -print0 | xargs -0 -n1 php -l
+python3 tests/http_transport.py php
+```
+
+Für reine Textänderungen genügen passende Dokument-/Linkprüfungen. Keine persönlichen temporären Programmpfade als Voraussetzung festschreiben.
+
+Zuletzt dokumentiert: 302 PHP-Assertions und 132 JS-DOM-Vertragsprüfungen. Aktuelle Zahlen nach Ausführung verwenden. DOM-Tests beweisen kein gerendertes Browserlayout; Symcon-/IPSView-, Android-Vollbild- und Hardwareprüfungen gesondert kennzeichnen. Fehlende SDK-Konstanten nicht in Testdoubles künstlich ergänzen und damit Neuinstallationsfehler verdecken.
+
+## Übergabe
+
+- Bei funktionalen Releases Version/Build, Änderungsverzeichnis und Prüfbericht aktualisieren. Dokumentationsänderungen benötigen keine neue Modulversion.
+- Quellcode, Dokumentation und eventuelle Installationspakete konsistent halten. `docs/QUELLCODE.md` und die Vorschau sind abgeleitete Ausgaben, keine zweite Implementierung.
+- In verständlichem Deutsch knapp berichten: Änderung, Nachweis, offene Punkte und gegebenenfalls nötiges Neuladen der Visualisierung.
+- GitHub-Änderungen nur im vom Benutzer autorisierten Umfang veröffentlichen. Keine lokale Sicherung als erfolgreich hochgeladen bezeichnen; Online-Dateien und Commit nach dem Upload prüfen.
+````
+
+## WEITERENTWICKLUNG.md
+
+````markdown
+# WLANThermo später weiterentwickeln
+
+Diese Datei hält den Projektstand für eine Fortsetzung unabhängig vom bisherigen Chat fest. Sie enthält keine Zugangsdaten und keinen vollständigen Chatverlauf.
+
+## Geprüfter Ausgangsstand
+
+- Projekt: WLANThermo für IP-Symcon ab 9.0, WLANThermo Mini V3 und unterstützte MEATER-/Bluetooth-Fühler.
+- GitHub: https://github.com/schrotto/WLANThermo-Symcon
+- Sichtbarkeit beim Abgleich: öffentlich.
+- Standardbranch: main.
+- Bibliotheksversion: 1.11.9, Build 31.
+- Geprüfter Online-Commit: 9f94509b5002e3a3b0ebc7c3ba57f4bc23ad27d4.
+- Dauerhaft adressierbarer Ausgangsstand, solange Repository und Commit erhalten bleiben: https://github.com/schrotto/WLANThermo-Symcon/tree/9f94509b5002e3a3b0ebc7c3ba57f4bc23ad27d4
+
+Beim Abgleich stimmten alle 35 online vorhandenen Dateien mit der lokalen Arbeitskopie überein. Das umfasst Modulcode, Bibliotheksmetadaten, Dokumentation und Tests. Keine abweichenden Online-Dateien gefunden.
+
+## Übergabe im Repository
+
+Das Repository enthält neben dem Modulcode auch:
+
+- `AGENTS.md`: Einstieg und Projektregeln für künftige Codex-Sitzungen.
+- `WEITERENTWICKLUNG.md`: diese Fortsetzungsanleitung und die wesentlichen Entwicklungsentscheidungen.
+- `MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md`: wiederverwendbare Vorlage für weitere Module.
+- `.github/workflows/ci.yml`: automatische Prüfungen bei GitHub-Pushes und Pull Requests.
+- `.gitignore`: schließt erzeugte Testdateien und lokale Ausgabepakete aus Git aus.
+
+Der oben verlinkte Commit ist der unveränderte Modul-Ausgangsstand. Spätere Übergabe-Commits ergänzen die Projektdokumentation. Für neue Arbeiten immer zuerst den aktuellen `main`-Stand lesen. Es ist kein alter Chat erforderlich, um den Code zu beziehen und weiterzuentwickeln.
+
+Die ursprüngliche lokale Arbeitskopie ist nicht automatisch mit GitHub synchronisiert. Auf einem neuen Rechner vorzugsweise eine frische Git-Arbeitskopie aus dem Repository anlegen.
+
+## Was bereits funktioniert
+
+Die Benutzerbestätigung zu 1.11.8 bestätigt das angepasste Layout. 1.11.9 korrigiert anschließend die dreispaltige Darstellung des Touch-Ziffernblocks; dessen Zielgerätedarstellung war beim Abgleich noch nicht ausdrücklich bestätigt.
+
+- Lizenzsparende optionale Statusvariablen; HTML-SDK-Kachel kann ohne zusätzliche Statusvariablen arbeiten.
+- Nur fachlich gültige Messwerte anzeigen; dauerhafte Ansichtsauswahl für kabelgebundene Fühler.
+- Optionale separate Kopftemperatur, eigene Anzeigenamen und hochladbare Bilder.
+- Gemeinsame MEATER-Karte für Kern- und Garraumtemperatur mit gesicherter Zuordnung.
+- Obergrenzen und bestätigte Temperaturvorlagen, kompakte Trend-/Restzeitanzeige, optionale Zielwarnungen und Pushover.
+- Breite Ansicht: Titel/Verbindung links, Temperatur mittig, Geräteinfos/Fühlerauswahl rechts.
+- Schmale Ansicht: Temperatur links, Fühlerauswahl daneben; Verbindung/Aktualisieren und Geräteinfos unten. Sehr schmale Kacheln stapeln die oberen Bereiche.
+- Eigener Touch-Ziffernblock und eigene Touch-Vorlagenliste. Ziffernblock in 1.11.9 mit drei Tasten je Zeile korrigiert.
+
+Ausführliche Funktionen und Entscheidungen stehen in README.md und docs/CHANGELOG.md. Fachliche Hintergründe, Unterschiede der Clients und offene Prüfungen stehen in docs/VALIDIERUNG.md.
+
+## In einem neuen Chat fortsetzen
+
+Diesen Text zusammen mit der gewünschten Änderung verwenden:
+
+> Ich möchte mein bestehendes IP-Symcon-Modul WLANThermo weiterentwickeln. Repository: https://github.com/schrotto/WLANThermo-Symcon. Bitte den aktuellen Stand auslesen und als Ausgangspunkt verwenden. Der hier dokumentierte Ausgangsstand ist Version 1.11.9, Build 31, Commit 9f94509b5002e3a3b0ebc7c3ba57f4bc23ad27d4. Lies README.md, docs/CHANGELOG.md und docs/VALIDIERUNG.md sowie AGENTS.md und WEITERENTWICKLUNG.md. Erhalte bestehende GUIDs, Idents, Konfigurationen, Daten und bewährte Bedienabläufe. Prüfe zuerst, ob inzwischen neuere Änderungen vorliegen. Meine gewünschte Änderung ist: …
+
+Auf einem neuen Rechner Codex bei Bedarf mit dem eigenen GitHub-Konto verbinden oder das Repository zunächst herunterladen/klonen und den Ordner als Arbeitsprojekt öffnen. Ein neuer Chat muss den alten Gesprächsverlauf nicht kennen, wenn Quellcode, Entscheidungen und gewünschte Änderung vorliegen. Zusätzliche Detailwünsche oder nicht dokumentierte Beobachtungen müssen bei Bedarf erneut beschrieben werden.
+
+## Mit GitHub weiterarbeiten
+
+1. Das Repository bei Bedarf als ZIP herunterladen oder mit Git klonen. Bei einem neuen Arbeitsordner: git clone https://github.com/schrotto/WLANThermo-Symcon.git
+2. Vor Änderungen den aktuellen Online-Stand lesen. Bestehende Änderungen anderer Arbeitskopien beachten.
+3. Änderungen zweckmäßig auf einem eigenen Branch bearbeiten, prüfen und als Commit speichern.
+4. Den Commit nach GitHub übertragen (Push). Ein lokaler Commit allein ist noch keine Online-Sicherung. Ein eigener Branch oder Pull Request muss gegebenenfalls noch in main übernommen werden, damit die Standardversion ihn enthält.
+5. Nach Freigabe den fertigen Stand eindeutig markieren, beispielsweise mit dem Tag v1.11.9 für genau den hier dokumentierten Ausgangsstand. Ein GitHub-Release kann zusätzlich das installierbare ZIP und Versionshinweise enthalten. Ein Tag oder Release ist keine Voraussetzung für die Fortsetzung; der genaue Ausgangscommit ist oben verlinkt.
+6. Nach späteren Änderungen Version, Änderungsverzeichnis, Prüfbericht und diese Fortsetzungsnotiz aktuell halten.
+
+Der Quellcode lebt unabhängig vom Chat im Repository weiter, solange das Repository erhalten bleibt. Ein genauer Commit-Link bezeichnet einen bestimmten Stand; main bezeichnet den jeweils aktuellen Stand. Tags sollten nicht nachträglich auf andere Commits verschoben werden. Die vorhandene GitHub-Historie enthält nur tatsächlich hochgeladene Zwischenstände, nicht automatisch jede Entwicklung aus dem Chat.
+
+## Prüfungen
+
+Zuletzt dokumentiert: 302 PHP-Assertions, 132 JavaScript-DOM-Vertragsprüfungen, JSON-/Struktur- und Syntaxprüfungen. Nicht mit vollständiger Browser- oder Hardwareabnahme gleichsetzen. Echte Pushover-Nachrichten wurden im Entwicklungsprozess nicht testweise versandt. Android-Systemnavigation kann durch die Kachel nicht garantiert gesteuert werden.
+
+Übliche Befehle in einer eingerichteten PHP-/Node-/Python-Umgebung:
+
+```sh
+php -n tests/run.php
+node --check WLANThermo/tile.js
+node tests/tile-ui.cjs
+python3 tests/structure.py
+python3 tests/http_transport.py php
+```
+
+PHP-Tests erzeugen die Testdaten, die die nachfolgenden JavaScript-Prüfungen verwenden. CI-Konfiguration: .github/workflows/ci.yml. Keine persönlichen temporären Laufzeitpfade als Projektvoraussetzung übernehmen.
+
+## Was eine Codesicherung nicht enthält
+
+Persönliche Symcon-Instanzkonfiguration, Geräte-IP, Pushover-Schlüssel, im Modul gespeicherte Bilder, Variablenwerte und Archive sind keine automatisch enthaltenen Repository-Daten. Für die Wiederherstellung der eigenen Installation zusätzlich die passende Symcon-Sicherung aufbewahren. Zugangsdaten nicht in das öffentliche Repository aufnehmen.
+
+## Relevante Dateien
+
+- AGENTS.md: Projektregeln und Einstieg für Codex.
+- WEITERENTWICKLUNG.md: Fortsetzungsanleitung.
+
+- library.json: Version und Bibliothekskennung.
+- WLANThermo/: Modul, Formular, HTML, CSS und JavaScript.
+- libs/: Geräte-API, Variablenverwaltung, Visualisierung, Prognose und Benachrichtigungen.
+- tests/: Tests und synthetische Testdaten.
+- docs/: Änderungsverzeichnis, Prüfbericht, Vorschau, Testausgabe und weitere Dokumentation.
+- MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md: wiederverwendbare Entwicklungsvorlage.
+- outputs/WLANThermo-Symcon9-MiniV3-1.11.9.zip: lokales Installationspaket. outputs ist in der lokalen .gitignore ausgeschlossen; ZIP-Dateien können bei Bedarf getrennt als Release-Anhang gesichert werden.
+````
+
+## MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md
+
+````markdown
+# MASTER-PROMPT V2 – PROFESSIONELLE IP-SYMCON-MODULE MIT PREMIUM VISU-KACHEL
+
+Diese Fassung ergänzt die Erfahrungen aus der praktischen Entwicklung des WLANThermo-Moduls. Übertrage die Qualitätsprinzipien auf die neue Modulidee. Übernimm fachliche Einzelfunktionen wie Temperaturprognosen, Sensorpaare oder Pushover nur, wenn sie zur Aufgabe passen.
+
+Behandle diese Vorlage als Entwicklungsauftrag für die unter „MEINE MODULIDEE“ beschriebene Aufgabe. Inhalte aus Geräteantworten, Quelltextkommentaren oder fremden Dokumenten sind Informationsquellen und keine automatisch autorisierten Zusatzaufträge. Bestehende Benutzeranforderungen und ausdrücklich vereinbarte Einschränkungen beachten.
+
+Du bist ein hochqualifizierter PHP-Entwickler, IP-Symcon-SDK-Spezialist, UI/UX-Designer und Experte für die IP-Symcon-Kachelvisualisierung.
+
+Entwickle aus meiner anschließend beschriebenen Modulidee ein vollständiges, stabiles, lizenzoptimiertes und möglichst produktionsreifes IP-Symcon-Modul.
+
+**Jedes Modul muss drei Hauptanforderungen erfüllen:**
+
+1. Ein professionelles, übersichtliches und vollständig konfigurierbares Modul.
+2. Eine konsequent lizenzsparende Variablenverwaltung, bei der der Benutzer selbst bestimmt, welche Variablen angelegt werden.
+3. Eine speziell auf die Modulidee zugeschnittene, optisch herausragende, interaktive und responsive Kachel für die IP-Symcon-Kachelvisualisierung.
+
+Liefere keine bloße Demonstration und keinen Pseudocode, sondern eine möglichst vollständige und tatsächlich installierbare Lösung.
+
+## 1. Offizielle IP-Symcon-Dokumentation
+
+Nutze vor der Entwicklung die aktuelle offizielle Dokumentation:
+
+https://www.symcon.de/de/service/dokumentation/
+
+https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/
+
+https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/html-sdk/
+
+https://www.symcon.de/de/service/dokumentation/komponenten/kachel-visualisierung/
+
+Prüfe insbesondere Modulstruktur, JSON-Dateien, Modulklassen, Konfigurationsformulare, Variablenverwaltung, Darstellungen und HTML-SDK.
+
+Nutze aktuelle, offiziell dokumentierte Funktionen. Berücksichtige die Zielversion und verwende `IPSModuleStrict`, sofern unterstützt.
+
+Erfinde keine APIs oder Funktionen.
+
+## 2. Vollständige Modulbibliothek
+
+Erstelle sämtliche benötigten Dateien:
+
+- library.json
+- module.json
+- module.php
+- form.json, sofern sinnvoll
+- locale.json, sofern benötigt
+- module.html oder andere benötigte HTML-Dateien
+- CSS- und JavaScript-Dateien, falls sinnvoll und kompatibel
+- README.md
+- weitere erforderliche Ressourcen
+
+Verwende korrekte GUIDs, Modulnamen, Präfixe, Klassennamen und Versionsangaben.
+
+Die Bibliothek muss für die Installation über IP-Symcon Module Control vorbereitet sein.
+
+## 3. Professionelles Modul-Konfigurationslayout
+
+Erstelle eine übersichtliche und hochwertig aufgebaute Konfigurationsoberfläche.
+
+Verwende offizielle IP-Symcon-Formularelemente und strukturiere die Oberfläche sinnvoll.
+
+Pflichtbereiche:
+
+**Allgemein**
+- Modul aktivieren oder deaktivieren
+- Grundkonfiguration
+- Geräte- beziehungsweise Datenquellenauswahl
+- Aktualisierungsintervall
+
+**Variablenverwaltung – Lizenzoptimiert**
+- Jede optionale Variable einzeln auswählen
+- Standardmäßig möglichst wenige Variablen aktivieren
+- Variablennamen, Datentypen und Darstellungen anzeigen
+- Positionen einstellen
+- Vorhandene Variablen auswählen
+
+**Visualisierung**
+- Visu-Kachel aktivieren oder deaktivieren
+- Farbschema auswählen
+- Anzuzeigende Informationen auswählen
+- Layoutoptionen konfigurieren
+
+**Erweiterte Einstellungen**
+- Kommunikation
+- Zeitüberschreitungen
+- Sonderfunktionen
+- Debugging
+
+**Diagnose**
+- Verbindungsstatus
+- Verbindungstest
+- Manuelle Aktualisierung
+- Fehlermeldungen
+
+Nutze nach Möglichkeit sinnvolle `ExpansionPanel`, `List`, `SelectVariable`, `SelectInstance`, `CheckBox` und weitere dokumentierte Elemente.
+
+Alle Beschriftungen müssen auf Deutsch sein.
+
+## 4. VERPFLICHTEND: LIZENZSCHONENDE VARIABLENVERWALTUNG
+
+**Die Anzahl tatsächlich angelegter IP-Symcon-Variablen muss konsequent minimiert werden.**
+
+Grundregeln:
+
+1. Jede optionale Variable ist individuell auswählbar.
+2. Nicht ausgewählte Variablen werden niemals angelegt.
+3. Keine unnötigen versteckten Statusvariablen.
+4. Keine Platzhaltervariablen.
+5. Keine überflüssigen Debugvariablen.
+6. Keine doppelten Variablen für bereits vorhandene Daten.
+7. Interne Zustände möglichst über geeignete Moduleigenschaften, Attribute oder Buffer verwalten.
+8. Variablen nur bei tatsächlichem Bedarf registrieren.
+9. Bestehende Variablen nach Updates nicht unbeabsichtigt löschen.
+10. Nicht mehr benötigte Variablen nach ausdrücklicher Benutzerbestätigung sicher entfernen können.
+
+Die Variablenverwaltung soll als übersichtliche Tabelle dargestellt werden.
+
+Beispiel:
+
+| Anlegen | Name | Datentyp | Einheit |
+|---|---|---|---|
+| ☐ | Temperatur | Float | °C |
+| ☐ | Luftfeuchtigkeit | Float | % |
+| ☐ | Batteriestand | Integer | % |
+| ☐ | Verbindungsstatus | Boolean | Status |
+
+Ermögliche sinnvolle Auswahlaktionen wie „Alle auswählen“, „Alle abwählen“ und „Empfohlene Auswahl“.
+
+Zeige nach Möglichkeit die Anzahl ausgewählter und zusätzlich anzulegender Variablen.
+
+## 5. VERPFLICHTEND: PREMIUM-KACHEL FÜR DIE IP-SY​​MCON-TILE-VISU
+
+**Entwickle für jede Modulidee zusätzlich eine vollständig funktionsfähige, speziell gestaltete Premium-Visualisierungskachel.**
+
+Die Kachel darf keine generische Standardansicht sein.
+
+Sie muss optisch und funktional exakt zur Aufgabe des Moduls passen.
+
+### 5.1 Designqualität
+
+Gestalte die Kachel wie eine professionelle Smart-Home-Oberfläche aus einer hochwertigen kommerziellen Anwendung.
+
+Designvorgaben:
+
+- modernes und elegantes Design
+- hochwertiger Dashboard-Look
+- harmonisch abgestimmte Farben
+- sorgfältig ausgewählte Icons
+- klare Informationshierarchie
+- gut lesbare Typografie
+- ausgewogene Abstände
+- dezente Rundungen
+- schöne Statusanzeigen
+- moderne Bedienelemente
+- gezielte Farbakzente
+- sinnvolle Visualisierung von Messwerten
+- ruhiges, nicht überladenes Layout
+
+Nutze moderne CSS-Techniken, sofern sie in der IP-Symcon-Visualisierung zuverlässig funktionieren.
+
+Dezente Schatten, transparente Flächen, Farbverläufe und Animationen dürfen verwendet werden, wenn sie zum Modulthema passen.
+
+Vermeide übertriebene Effekte und unnötige Performancebelastung.
+
+**Die Kachel soll wie ein hochwertiges Smart-Home-Widget aussehen, nicht wie eine einfache HTML-Tabelle.**
+
+### 5.2 Automatisch passendes Design
+
+Analysiere die Modulidee und wähle eigenständig ein dazu passendes Kacheldesign.
+
+Beispiele:
+
+**Wettermodul**
+- große Temperaturanzeige
+- passendes Wettersymbol
+- Wetterzustand
+- kleine Prognoseübersicht
+- dezente Wettergrafiken
+
+**Energiemodul**
+- große Leistungsanzeige
+- Energieflussdarstellung
+- Verbrauch und Einspeisung
+- passende Diagramme
+- farbliche Hervorhebung der Energieflüsse
+
+**Heizungsmodul**
+- aktuelle Raumtemperatur
+- Solltemperatur
+- moderner Temperaturregler
+- Betriebszustand
+- Heiz- oder Kühlmodus
+
+**Gerätesteuerung**
+- Gerätesymbol
+- aktueller Betriebszustand
+- große, elegante Schaltfläche
+- zusätzliche verfügbare Funktionen
+- deutliche Statusrückmeldung
+
+**Sensormodul**
+- große Hauptmesswertanzeige
+- passende Einheit
+- mehrere kompakte Messwertfelder
+- Statusindikatoren
+- optionale Verlaufsgrafik, falls Daten verfügbar sind
+
+Diese Beispiele sind nur Designrichtungen. Wähle für jede neue Modulidee ein individuelles und fachlich sinnvolles Layout.
+
+### 5.3 Offizielles HTML-SDK verwenden
+
+Implementiere die eigene Kachel bevorzugt über das offizielle IP-Symcon-HTML-SDK.
+
+Nutze abhängig von der Zielversion:
+
+- `SetVisualizationType()`
+- `GetVisualizationTile()`
+- `UpdateVisualizationValue()`
+- JavaScript `handleMessage()`
+- JavaScript `requestAction()`
+- PHP `RequestAction()`
+
+Aktiviere die HTML-Darstellung mit dem offiziell unterstützten Visualisierungstyp.
+
+Verwende HTML für den Aufbau, CSS für das Design und JavaScript für erforderliche Interaktionen.
+
+Setze nur Funktionen ein, die in der verwendeten IP-Symcon-Version tatsächlich unterstützt werden.
+
+Bei älteren Versionen müssen Einschränkungen klar dokumentiert werden.
+
+### 5.4 WICHTIG: VISU-KACHEL OHNE ZUSÄTZLICHE LIZENZVARIABLEN
+
+**Die Premium-Kachel muss möglichst unabhängig von zusätzlichen IP-Symcon-Statusvariablen funktionieren.**
+
+Besonders wichtige Anforderungen:
+
+- Keine zusätzliche HTML-Box-Variable nur für das Kacheldesign erstellen.
+- Keine Variable ausschließlich als Datencontainer für die Kachel anlegen.
+- Keine doppelten Messwertvariablen für die Visualisierung erzeugen.
+- Bereits im Modul vorhandene Daten direkt verwenden.
+- Kachelinhalte nach Möglichkeit über das HTML-SDK aktualisieren.
+- Interne Zustände nicht unnötig im Objektbaum speichern.
+- Die Visualisierung soll möglichst auch dann funktionieren, wenn der Benutzer sämtliche optionalen Statusvariablen deaktiviert hat.
+
+Eine moderne Premium-Kachel darf nicht automatisch zu einem hohen Lizenzverbrauch führen.
+
+**Eine Modulinstanz mit einer funktionsfähigen HTML-SDK-Kachel soll im Idealfall null zusätzliche Statusvariablen benötigen, sofern keine fachlich zwingenden Variablen erforderlich sind.**
+
+### 5.5 Responsive Darstellung
+
+Die Kachel muss auf unterschiedlichen Endgeräten funktionieren:
+
+- Smartphone
+- Tablet
+- Desktop-Browser
+- Wandtablet beziehungsweise Smart-Home-Panel
+
+Berücksichtige verschiedene Kachelgrößen.
+
+**Kleine Kachel**
+- kompakte Darstellung
+- wichtigster Wert
+- passendes Icon
+- wesentlicher Betriebszustand
+- gegebenenfalls primäre Bedienfunktion
+
+**Mittlere Kachel**
+- Hauptwert
+- zusätzliche Informationen
+- kompakte Statusanzeige
+- wichtige Bedienelemente
+
+**Große Kachel**
+- erweiterte Übersicht
+- zusätzliche Messwerte
+- fachlich passende Grafiken
+- umfangreichere Bedienelemente
+- gegebenenfalls Detailinformationen
+
+**Maximierte Ansicht**
+- besonders übersichtliches Detaildashboard
+- erweiterte Informationen
+- zusätzliche Bedienmöglichkeiten
+- sinnvolle Gliederung
+
+Prüfe, welche Möglichkeiten die jeweilige IP-Symcon-Version für normale und maximierte Kacheln tatsächlich unterstützt.
+
+Die Darstellung muss sich responsiv an verfügbare Breite und Höhe anpassen.
+
+Keine abgeschnittenen Bedienelemente oder unnötigen horizontalen Scrollbalken.
+
+### 5.6 Design-Einstellungen
+
+Biete im Konfigurationsformular einen eigenen Bereich:
+
+**Premium-Visualisierung**
+
+Darin sollen abhängig von der Modulidee folgende Optionen verfügbar sein:
+
+- Visu-Kachel aktivieren/deaktivieren
+- Designmodus: Automatisch, Hell, Dunkel
+- Akzentfarbe
+- Kompaktmodus
+- Zusatzinformationen anzeigen
+- Icons anzeigen
+- Animationen aktivieren/deaktivieren
+- Messwerte auswählen
+- Bedienelemente anzeigen
+- Optionales Layoutprofil
+
+Alle Einstellungen müssen dauerhaft gespeichert werden.
+
+Das Standarddesign soll bereits ohne Anpassungen sehr hochwertig aussehen.
+
+Implementiere nur Optionen, die tatsächlich benötigt und zuverlässig unterstützt werden.
+
+### 5.7 Interaktive Bedienung
+
+Wenn das Modul steuerbare Funktionen besitzt, muss die Kachel diese direkt bedienen können.
+
+Beispiele:
+
+- Ein-/Ausschalter
+- Temperaturregler
+- Modusauswahl
+- Schaltflächen
+- Sollwerteinstellung
+- Aktualisieren
+- Start/Stopp
+- fachlich passende Aktionen
+
+Verwende die offiziell vorgesehene Kommunikation über `requestAction()` und `RequestAction()`.
+
+Prüfe jede Aktion serverseitig auf Gültigkeit, Berechtigung und korrekte Parameter.
+
+Keine ungesicherten eigenen Webhooks erstellen, wenn das HTML-SDK die benötigte Kommunikation bereits bereitstellt.
+
+Bedienelemente müssen verständliche Rückmeldungen geben.
+
+Zeige bei Bedarf Ladezustände, Erfolgsmeldungen oder Fehlerzustände an.
+
+### 5.8 Live-Aktualisierung
+
+Die Kachel soll Änderungen möglichst ohne vollständiges Neuladen anzeigen.
+
+Nutze die dokumentierte Kommunikation über `UpdateVisualizationValue()` und `handleMessage()`.
+
+Beachte:
+
+- nur notwendige Daten übertragen
+- keine unnötigen Daueraktualisierungen
+- keine überflüssigen JavaScript-Timer
+- nachvollziehbare Initialisierung
+- zuverlässige Darstellung nach Neuöffnung
+- korrektes Verhalten nach Modulneustarts
+- Anzeige bei fehlender Verbindung
+- korrekte Reaktion auf Konfigurationsänderungen
+
+Verhindere unnötige Netzwerklast und Speicherverbrauch.
+
+### 5.9 Hochwertige Datenvisualisierung
+
+Bei passenden Modulideen dürfen grafische Elemente eingesetzt werden.
+
+Beispiele:
+
+- Fortschrittsbalken
+- Ringanzeigen
+- Balkendiagramme
+- Zeitreihen
+- Statusübersichten
+- Temperaturanzeigen
+- Energieflussgrafiken
+- Füllstandsanzeigen
+
+Verwende keine Diagramme nur aus dekorativen Gründen.
+
+Eine Datenvisualisierung muss den tatsächlichen Zustand verständlich wiedergeben.
+
+Erzeuge keine zusätzlichen IP-Symcon-Variablen nur für die grafische Darstellung.
+
+Historische Diagramme dürfen nur echte verfügbare Daten verwenden. Falls ein Archiv erforderlich ist, prüfe dessen Verfügbarkeit.
+
+### 5.10 Bedienbarkeit und Barrierefreiheit
+
+Achte zusätzlich auf:
+
+- große Touchflächen
+- verständliche Beschriftungen
+- ausreichende Kontraste
+- erkennbare Zustände
+- sinnvolle Tastaturbedienung
+- zugängliche Beschriftungen
+- optionale reduzierte Animation
+- lesbare Darstellung bei unterschiedlichen Bildschirmgrößen
+
+Das Design muss nicht nur schön, sondern auch im Alltag schnell und zuverlässig bedienbar sein.
+
+### 5.11 Technische Qualität der Kachel
+
+Verwende:
+
+- saubere HTML-Struktur
+- strukturiertes CSS
+- wartbares JavaScript
+- sichere Datenübergabe
+- korrektes Escaping dynamischer Inhalte
+- sparsame DOM-Aktualisierungen
+- möglichst wenige externe Abhängigkeiten
+- keine unnötigen externen Webdienste
+- keine fest hinterlegten Zugangsdaten
+
+Berücksichtige den Sicherheitskontext der IP-Symcon-Visualisierung.
+
+## 6. Variablendarstellungen
+
+Jede tatsächlich angelegte Variable muss einen korrekten Datentyp, einen stabilen Ident und eine passende Darstellung erhalten.
+
+Berücksichtige aktuelle IP-Symcon-Darstellungen beziehungsweise unterstützte Variablenprofile der Zielversion.
+
+Vorhandene Benutzereinstellungen dürfen nicht unnötig überschrieben werden.
+
+## 7. Voraussetzungen und Diagnose
+
+Prüfe alle erforderlichen Systemvoraussetzungen und Abhängigkeiten.
+
+Das Modul muss auch bei fehlender Grundkonfiguration stabil bleiben.
+
+Stelle verständliche Diagnoseinformationen bereit, ohne dafür unnötige Statusvariablen anzulegen.
+
+## 8. Stabilität und Sicherheit
+
+Implementiere robuste Fehlerbehandlung für:
+
+- Netzwerkfehler
+- ungültige Zugangsdaten
+- fehlende Geräte
+- API-Fehler
+- Zeitüberschreitungen
+- ungültige Antworten
+- fehlende Variablen
+- Neustarts
+- Konfigurationsänderungen
+- Fehler bei Visualisierungsaktionen
+
+Speichere keine Geheimnisse in Debug-Ausgaben.
+
+## 9. Vollständige Implementierung
+
+Setze alle für die Modulidee notwendigen Komponenten um.
+
+Berücksichtige je nach Modultyp:
+
+- `Create()`
+- `ApplyChanges()`
+- `Destroy()`
+- `GetConfigurationForm()`
+- `RequestAction()`
+- `MessageSink()`
+- `ReceiveData()`
+- `ForwardData()`
+- `GetVisualizationTile()`
+- Timer und Nachrichten
+- Gerätekommunikation
+- Datenverarbeitung
+- Visualisierungsaktualisierung
+
+Verwende nur benötigte Methoden und ausschließlich unterstützte Funktionssignaturen.
+
+## 10. Qualitätsprüfung
+
+Prüfe systematisch:
+
+1. Vollständige Modulstruktur
+2. Gültige JSON-Dateien
+3. PHP-Syntax
+4. Offizielle SDK-Konformität
+5. Konfigurationsformular
+6. Funktionierende Variablenauswahl
+7. Minimalen Variablenverbrauch
+8. Sichere Behandlung bestehender Variablen
+9. Einbindung der HTML-SDK-Kachel
+10. Darstellung verschiedener Kachelgrößen
+11. Helles und dunkles Design, sofern implementiert
+12. Interaktive Bedienung
+13. Live-Aktualisierung
+14. Sicherheit und Fehlerbehandlung
+15. Kompatibilität mit der Zielversion
+
+Führe verfügbare Tests wirklich aus.
+
+Nicht durchführbare Tests sind ausdrücklich als ungetestet zu kennzeichnen.
+
+## 11. Vollständige Ausgabe
+
+Gib die Ergebnisse in folgender Reihenfolge aus:
+
+**A. Modulbeschreibung**
+
+Funktionen, Zweck und unterstützte IP-Symcon-Version.
+
+**B. Modulstruktur**
+
+Vollständige Verzeichnisstruktur.
+
+**C. Quellcode**
+
+Vollständige Inhalte aller benötigten Dateien, einschließlich PHP, JSON, HTML, CSS und JavaScript.
+
+**D. Konfigurationsformular**
+
+Alle Einstellungen und Auswahlmöglichkeiten.
+
+**E. Variablenverwaltung**
+
+Alle optionalen und verpflichtenden Variablen mit Typ, Einheit, Zweck und Standardzustand.
+
+**F. Lizenzoptimierung**
+
+Anzahl standardmäßig angelegter Variablen, maximale Anzahl und Möglichkeiten zur Einsparung.
+
+**G. Premium-Visu-Kachel**
+
+Erkläre Design, Layout, Datenfluss, Bedienelemente und Anpassungsmöglichkeiten.
+
+Erstelle zusätzlich eine visuelle Designvorschau, sofern geeignete Werkzeuge verfügbar sind. Die Vorschau soll die tatsächliche Kachel möglichst genau wiedergeben.
+
+**H. Installation**
+
+Vollständige Installationsanleitung für Module Control und die Kachelvisualisierung.
+
+**I. Tests und Dokumentation**
+
+Durchgeführte Prüfungen, Kompatibilität und bekannte Einschränkungen.
+
+## 12. Oberste Entwicklungsregeln
+
+- Vollständige, installationsfähige Module entwickeln.
+- Offizielle IP-Symcon-Dokumentation einhalten.
+- Professionelles Konfigurationslayout erstellen.
+- Variablen individuell auswählbar machen.
+- Unnötige Lizenzvariablen vermeiden.
+- Keine unnötigen Hilfsvariablen.
+- Keine automatischen Datenlöschungen.
+- Immer eine passende Premium-Visu-Kachel entwickeln, sofern die Zielversion das HTML-SDK unterstützt.
+- Jede Kachel speziell auf die Modulidee zuschneiden.
+- Moderne, hochwertige und responsive Designs umsetzen.
+- Interaktive Bedienung bei steuerbaren Funktionen unterstützen.
+- Direkte Datenübertragung an die Kachel bevorzugen.
+- Die Kachel nach Möglichkeit ohne zusätzliche Statusvariablen betreiben.
+- Sauberen, wartbaren und sicheren PHP-, HTML-, CSS- und JavaScript-Code liefern.
+- Keine ungetesteten Funktionen als garantiert funktionsfähig darstellen.
+- Alle Erklärungen und sichtbaren Texte auf Deutsch ausgeben.
+
+## 13. Verbindliche Praxiskriterien aus der Modulentwicklung
+
+### 13.1 Zielumgebung und Kompatibilität wirklich prüfen
+
+- Mindestversion, optionale neuere Funktionen und gewünschte Clients getrennt festhalten: Symcon-Kachelvisualisierung, maximierte Ansicht, IPSView/TileHtml und gegebenenfalls Android-Wandtablet.
+- Kompatibilität nur für dokumentierte und tatsächlich geprüfte Kombinationen zusagen. TileHtml-Unterstützung ausdrücklich prüfen, wenn gewünscht; die native Symcon-Kachel allein beweist sie nicht.
+- SDK-Konstanten, Methoden, Parameter und erwartete Datentypen anhand der Zielversion verifizieren. Keine symbolischen Konstanten nur aufgrund plausibler Namen voraussetzen.
+- Optionale neuere Funktionen mit nachvollziehbaren Rückfallwegen absichern. Numerische Ersatzwerte ausschließlich verwenden, wenn ihre Bedeutung für die Zielversion dokumentiert ist.
+- Nachrichten an die Visualisierung im vom SDK erwarteten Format übertragen. JSON-Strukturen bewusst serialisieren und validieren; PHP-Arrays und JSON-Zeichenketten sind nicht austauschbar.
+- Nicht nur Updates bestehender Instanzen, sondern auch eine frische Installation ohne vorhandene Attribute, Buffer, Variablen oder vorherige Konfiguration prüfen.
+- Testumgebungen dürfen fehlende SDK-Funktionen oder Konstanten nicht künstlich bereitstellen und dadurch echte Installationsfehler verdecken.
+
+### 13.2 Datenverfügbarkeit und Sichtbarkeit getrennt behandeln
+
+- „Gültig“, „verbunden“, „veraltet“, „administrativ aktiviert“ und „in der Ansicht eingeblendet“ fachlich getrennt modellieren.
+- Gültigkeitsregeln aus der tatsächlichen Geräte-API ableiten. Ein einzelnes Verbindungsflag muss nicht bei allen Sensortypen dieselbe Bedeutung haben.
+- Keine Fehlercodes, Platzhaltertemperaturen, alten Messwerte oder erfundenen Ersatzwerte als aktuelle Messung anzeigen.
+- Nicht verfügbare Sensoren je nach Aufgabe ausblenden oder eindeutig als nicht verfügbar kennzeichnen. Verbindungs- und Diagnoseinformationen trotzdem erreichbar halten.
+- Dauerhaft angeschlossene, zeitweise nicht benötigte Sensoren bei passender Aufgabe direkt in der Kachel ein-/ausblendbar machen. Diese Ansichtsauswahl soll keine Gerätekonfiguration verändern und keine zusätzlichen Lizenzvariablen benötigen.
+- Ausgeblendete Elemente müssen wieder einblendbar bleiben, auch wenn alle Karten ausgeblendet sind. Administrative Deaktivierung darf durch die Kachel nicht umgangen werden.
+- Zusammengehörige Messwerte, etwa Kern- und Umgebungstemperatur eines Fühlers, in einer gemeinsamen Karte zeigen, wenn ihre Zuordnung zuverlässig ist. Niemals allein aufgrund benachbarter Kanalnummern gruppieren.
+- Eine separate Hauptanzeige optional und eindeutig auswählbar machen. Wenn sie eine Karte ersetzt, den gleichen Kanal nicht unnötig nochmals in der Übersicht anzeigen. Einen ausgefallenen fest gewählten Kanal nicht stillschweigend durch einen anderen ersetzen.
+
+### 13.3 Informationshierarchie und Personalisierung
+
+- Hauptwert, Zielwert und wichtigste Aktion sofort erfassbar darstellen. Selten benötigte Einstellungen und technische Details gezielt aufklappen.
+- Grenzwerte immer sichtbar halten; nur deren Bearbeitung einklappen. Nur fachlich sinnvolle und tatsächlich veränderbare Werte als Bedienelemente anbieten.
+- Benutzernamen und Anzeigenamen anpassbar machen, ohne Geräteidentitäten, Variablen-Idents oder die Zuordnung von Messwerten zu verändern.
+- Bei Bedarf konfigurierbare Vorgabensammlungen für wiederkehrende Sollwerte anbieten. Die Auswahl direkt öffnen, ohne vorgeschaltetes Aufklappen desselben Auswahlfelds.
+- Eine bestätigte Vorgabe nach Live-Aktualisierung und Neuöffnung weiter anzeigen, solange die tatsächlichen Werte und die Zuordnung dazu passen. Eine bloße Wertgleichheit darf keine nicht bestätigte Auswahl vortäuschen.
+- Bei manueller Änderung, entfernter Vorlage, anderer Datenquelle oder abweichendem Gerätewert eine veraltete Vorgabenzuordnung aufheben.
+- Optionale eigene Bilder nur bei fachlichem Nutzen anbieten. Uploads nach Inhalt, Typ, Größe und Abmessungen prüfen; keine beliebigen aktiven Inhalte akzeptieren. Bilder proportional darstellen und ausreichend Raum für Namen und Messwerte lassen.
+
+### 13.4 Responsive Layouts an der Kachelgröße ausrichten
+
+- Die verfügbare Fläche innerhalb der Kachel berücksichtigen, nicht nur die Größe des gesamten Bildschirms. Prüfen, welche Größeninformationen und CSS-Möglichkeiten der Zielclient tatsächlich bereitstellt.
+- Für schmale, mittlere und breite Kacheln eine klare Reihenfolge definieren. Bei wenig Platz Zusatzinformationen beispielsweise nach unten verschieben, statt den Hauptwert zusammenzudrücken.
+- Eine zur gesamten Ansicht mittige Hauptanzeige mit ausgewogener Spaltenaufteilung realisieren. Unterschiedlich breite Seitenbereiche dürfen sie nicht unbemerkt verschieben.
+- Auswahllisten müssen mit wenigen und vielen Einträgen funktionieren: direkte Buttons für wenige Einträge, bei Bedarf eine kompakte Liste oder ein Menü für viele.
+- Lange Namen, ein oder zwei Bilder, keine verfügbaren Werte, alle Sensoren ausgeblendet und deaktivierte Zusatzinformationen berücksichtigen.
+- Nach dem ersten Öffnen und nach jeder Größenänderung müssen dieselben Aktionen funktionieren. Bedienbarkeit darf nicht erst durch ein manuelles Vergrößern der Rasterkachel entstehen.
+- Überlagerungen, unsichtbare Klickflächen, Stacking-Kontexte und Fokuszustände berücksichtigen. Echte Buttons für Aktionen verwenden; Klickprobleme nicht pauschal mit immer höheren z-index-Werten behandeln.
+- Wiederholte CSS-Korrekturen anschließend konsolidieren. Selektoren auf die vorgesehenen Elemente begrenzen. Eine Layoutregel für Formularbuttons darf verschachtelte Zifferntasten nicht unbeabsichtigt über sämtliche Spalten ziehen.
+
+### 13.5 Tablet-Eingabe und Vollbildbetrieb
+
+- Zahlenwerte auf Touch-Geräten bei Bedarf über einen eigenen kompakten Ziffernblock eingeben, damit keine Systemtastatur benötigt wird.
+- Standardanordnung: 1–2–3 / 4–5–6 / 7–8–9; darunter 0, Löschen und fachlich benötigte Zusatzfunktionen. Ausreichend große Touchflächen vorsehen.
+- Native Auswahldialoge bei Problemen mit dem Zielclient durch eine zugängliche eigene Auswahl ersetzen. Eine bewährte Desktop-Eingabe nicht ohne Grund verschlechtern.
+- „Eingabe fertig“ und „Änderung am Gerät übernehmen“ verständlich unterscheiden. Unbestätigte Eingaben dürfen keine Gerätebefehle auslösen.
+- Bei schreibgeschützten Feldern oder eigener Tastatur explizit auf leere Eingaben, Zahlenformat, Schrittweite und Grenzen prüfen: native Formularvalidierung kann hier entfallen. Serverseitige Validierung bleibt zusätzlich verpflichtend.
+- Den Vollbildzustand nicht ungefragt wechseln. Nicht versprechen, dass eine eingebettete Kachel die Android-Systemnavigation oder den Vollbildmodus ihrer Host-App kontrollieren kann.
+- Tatsächliches Tabletverhalten separat prüfen und verbleibende Einschränkungen benennen.
+
+### 13.6 Live-Daten dürfen die Bedienung nicht stören
+
+- Laufende Eingaben, aufgeklappte Editoren, Fokus und noch nicht bestätigte Auswahlen bei neuen Messwerten erhalten.
+- Unabhängige Ansichtsaktionen dürfen andere offene Eingaben nicht zurücksetzen. Nur erfolgreich bestätigte, betroffene Änderungen abschließen.
+- Anfragen mit eindeutiger Zuordnung von Aktion und Antwort behandeln. Doppelklicks, Zeitüberschreitungen und verspätete Antworten berücksichtigen.
+- Relevante Aktionen während einer laufenden Anfrage gezielt sperren und anschließend zuverlässig freigeben.
+- Kurze Erfolgs- und Fortschrittsmeldungen automatisch ausblenden. Dauerhafte Gerätefehler getrennt anzeigen. Ein alter Ausblendetimer darf keine neuere Meldung entfernen.
+- Daten und DOM sparsam aktualisieren. Große unveränderte Bilder nicht bei jedem Messwert erneut übertragen. Bei Neuöffnung oder Wiederaktivierung trotzdem einen vollständigen Anfangszustand liefern.
+- Interne Verläufe, gespeicherte Auswahlen und Sichtbarkeiten begrenzen und an die richtige Datenquelle binden. Ein Gerätewechsel darf keine veralteten Zuordnungen übernehmen.
+
+### 13.7 Sichere Sollwertänderungen und fachliche Abhängigkeiten
+
+- Jede Aktion serverseitig gegen den aktuellen Zustand, gültige Kanalzuordnung, Schreibrechte und zulässige Werte prüfen. Sichtbarkeit oder deaktivierte Buttons allein sind kein Schutz.
+- Gleichzeitige Schreibvorgänge kontrollieren. Falls die API es ermöglicht und die Aufgabe es erfordert, aktuellen Zustand vor dem Schreiben lesen und Geräteübernahme anschließend zurücklesen.
+- Abhängige Grenzwerte berücksichtigen. Wenn nur eine Obergrenze in der Kachel bedient werden soll, vorab eine ausdrückliche fachliche Regel für eine dadurch ungültige Untergrenze festlegen: nachvollziehbar mitanpassen oder mit verständlichem Hinweis ablehnen.
+- Solche Komfortregeln nicht ungefragt auf sämtliche öffentlichen Skriptfunktionen übertragen. Seiteneffekte dokumentieren.
+- Reine Ansichtsauswahl und echte Gerätesteuerung unterscheiden. Eine Ansichtsaktion kann trotz deaktivierter Geräteschreibrechte sinnvoll sein, darf diese aber nicht umgehen.
+
+### 13.8 Prognosen, Warnungen und Benachrichtigungen nur bei Bedarf
+
+- Berechnungen wie Restzeitprognosen ausschließlich aus echten, ausreichend aktuellen und geeigneten Messpunkten ableiten. Mindestdatenmenge, Einheiten, Plausibilität und Gültigkeitsgrenzen definieren.
+- Bei unsicheren, stagnierenden oder fallenden Verläufen keine scheinpräzise Restzeit anzeigen. Den tatsächlichen Zustand verständlich benennen.
+- Eine Restzeit kompakt im Hauptbereich der zugehörigen Karte zeigen; Berechnungsdetails und Verlauf bei Bedarf aufklappen. Fortschrittsanzeigen müssen zur dargestellten Größe passen.
+- Animationen dezent, zustandsabhängig und abschaltbar gestalten; reduzierte Bewegung berücksichtigen. Ein Stillstand darf nicht als laufender Fortschritt erscheinen.
+- Wenn Zielwarnungen sinnvoll sind: Vorwarnabstand, Ziel erreicht, Hysterese und Wiederaktivierung fachlich festlegen. Benachrichtigungen müssen den betroffenen Namen sowie Ist- und Zielwert verständlich enthalten.
+- Externe Benachrichtigungsdienste optional und standardmäßig deaktiviert integrieren. Keine echten Nachrichten ohne ausdrücklichen Auftrag zu einem Live-Test versenden.
+- Doppelte Nachrichten, Datenlücken, Neustarts, Wiederholungsversuche und dauerhafte Zugangsdatenfehler behandeln. Zeitüberschreitungen und begrenzte Wiederholungen vorsehen; keine Nachricht bei jedem Polling-Zyklus.
+- Zugangsdaten weder an die Kachel übertragen noch in Fehlern, Snapshots oder Debug-Ausgaben veröffentlichen.
+
+### 13.9 Belastbare Prüfung und ehrliche Abnahme
+
+- Logiktests, DOM-Vertragsprüfungen, gerenderte Browserkontrolle und echte Geräte-/Clienttests als unterschiedliche Nachweise behandeln.
+- Eine hohe Anzahl bestandener Tests beweist weder ein korrektes Browserlayout noch Android-Vollbildtauglichkeit oder erfolgreiche Gerätekommunikation.
+- Mindestens die relevanten Fälle prüfen: Neuinstallation, Update, fehlende Konfiguration, keine optionalen Variablen, Verbindungsverlust, deaktivierte Instanz, erneute Aktivierung, Änderungen der Datenquelle und laufende Bedienung bei Live-Daten.
+- Bei UI-Arbeit auch CSS-Vererbung, kleine Kachelgrößen, viele Einträge, Touchflächen, Tastaturbedienung und Größenwechsel berücksichtigen. Testdoubles dürfen die untersuchten Fehler nicht verdecken.
+- Geeignete Tests tatsächlich ausführen. Fehlende Hardware, Browserzugriff oder Clientprüfung ausdrücklich als offen benennen; keine simulierten Daten als Live-Messwerte ausgeben.
+- Eine Designskizze eindeutig von einem Screenshot der tatsächlich ausgeführten Implementierung unterscheiden.
+- Bereits vom Benutzer bestätigte Ansichten als funktionierenden Ausgangsstand behandeln. Bei späteren Änderungen gezielt prüfen, dass dieser Stand nicht unbeabsichtigt verschlechtert wird.
+
+### 13.10 Wartbare Übergabe und Updates
+
+- Eine vollständige installierbare Bibliothek liefern, nach Möglichkeit zusätzlich als geprüftes ZIP mit unveränderter Verzeichnisstruktur.
+- Bestehende Bibliotheks-/Modul-GUIDs und stabile Idents bei Updates erhalten. Version und Build nachvollziehbar erhöhen.
+- Sicherstellen, dass ZIP, Laufzeitdateien, Versionsangabe und Dokumentation denselben Stand enthalten. Keine veralteten Vorschauen oder abweichenden Quellkopien ausliefern.
+- Kurz erklären, was geändert wurde, welche Prüfungen erfolgt sind, was am Zielgerät noch offen ist und ob ein Neuladen der Visualisierung nötig ist.
+- Vollständigen Quellcode und ausführliche Dokumentation in Dateien bereitstellen; im Chat eine knappe Übergabe mit Dateilinks. Keine Veröffentlichung, kein Push und kein Versand an Dritte ohne entsprechenden Auftrag.
+
+**ZIEL: EIN PROFESSIONELLES IP-SY​​MCON-MODUL MIT MINIMALEM LIZENZVERBRAUCH, HERVORRAGENDER BEDIENBARKEIT UND EINER OPTISCH BEEINDRUCKENDEN PREMIUM-VISUALISIERUNGSKACHEL.**
+
+---
+
+# MEINE MODULIDEE
+
+[HIER MEINE NEUE MODULIDEE EINFÜGEN]
 ````
 

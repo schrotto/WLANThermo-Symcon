@@ -1,0 +1,53 @@
+# WLANThermo: Hinweise für die Weiterentwicklung mit Codex
+
+Dieses Repository enthält ein bestehendes IP-Symcon-Modul. Arbeite auf dem aktuellen Repository-Stand weiter. Die Entwicklung soll auch ohne frühere Chats nachvollziehbar sein.
+
+## Einstieg
+
+1. Lies zuerst `WEITERENTWICKLUNG.md`, `README.md`, die jüngsten Einträge in `docs/CHANGELOG.md` und `docs/VALIDIERUNG.md`.
+2. Prüfe `library.json`, aktuellen Branch, Arbeitskopie und GitHub-Stand. Version 1.11.9 / Build 31 ist der dokumentierte Ausgangsstand; neuere Commits nicht überschreiben.
+3. Die konkrete Benutzeranfrage bestimmt die Änderung. `MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md` ist eine wiederverwendbare Vorlage und kein Auftrag, dieses fertige Modul neu aufzubauen.
+4. Halte wichtige neue Entscheidungen und offene Prüfungen im Repository fest. Verlasse dich nicht auf einen früheren Chat.
+
+## Kompatibilität und Daten
+
+- IP-Symcon ab 9.0; WLANThermo Mini V3; vorhandene Modul-/Bibliotheks-GUIDs, Präfix `WLT`, Idents und bestehende Konfigurationen erhalten.
+- Keine vorhandenen Variablen oder Archive automatisch löschen. Optionale Variablen nur bei Auswahl anlegen. Die HTML-SDK-Kachel benötigt keine zusätzlichen Statusvariablen.
+- Daten-/Gerätegültigkeit, administrative Freigabe und Sichtbarkeit unterscheiden. MEATER-Paare nur über sichere Zuordnung bilden; Garraumwerte bleiben schreibgeschützt.
+- Jede Geräteaktion serverseitig prüfen. Vorhandene Schreibsperren, Parametergrenzen, Transportschutz und Rückleseprüfung erhalten. Reine Ansichtsauswahl darf die Gerätekonfiguration nicht verändern.
+- Zugangsdaten, persönliche Symcon-Sicherungen und Gerätebilder nicht in das öffentliche Repository aufnehmen. Keine realen Gerätebefehle oder Benachrichtigungen ohne entsprechenden Auftrag als Test ausführen.
+
+## Bewährte Bedienung erhalten
+
+- Schmale Ansicht: Kopftemperatur links und Fühlerauswahl daneben; Verbindung/Aktualisieren und Geräteinfos unten. Unter 401 px obere Bereiche untereinander.
+- Breite Ansicht: Titel/Verbindung links, Temperatur zur Gesamtansicht mittig, Geräteinfos/Fühlerauswahl rechts.
+- Fühlerauswahl muss bereits nach dem Öffnen bedienbar sein, ohne vorherige Größenänderung. Keine verdeckten Klickflächen.
+- Touch-Eingabe mit eigenem dreispaltigen Ziffernblock und eigener Vorgabenliste erhalten. Eingabe und Geräteübernahme bleiben getrennte Schritte.
+- Offene Eingaben und Auswahlen nicht durch Live-Daten überschreiben. Erfolgshinweise nur kurz zeigen; Gerätefehler getrennt darstellen.
+- CSS-Selektoren passend begrenzen: Zifferntasten dürfen nicht die volle Formularbreite erben. Responsive Regeln konsolidieren statt unbegrenzt Overrides anzuhängen.
+
+## Prüfungen
+
+PHP 8.3 CLI, für den HTTP-Transporttest mit cURL-Erweiterung; Node.js und Python 3. Keine Composer- oder npm-Abhängigkeiten für die bestehenden Tests erforderlich. Die CI-Einrichtung steht in `.github/workflows/ci.yml`.
+
+Bei Codeänderungen die passenden bestehenden Prüfungen ausführen. PHP-Tests erzeugen die Daten für nachfolgende Struktur-/JavaScript-Prüfungen:
+
+```sh
+php -n tests/run.php
+python3 tests/structure.py
+node --check WLANThermo/tile.js
+node tests/tile-ui.cjs
+find WLANThermo libs tests -name '*.php' -print0 | xargs -0 -n1 php -l
+python3 tests/http_transport.py php
+```
+
+Für reine Textänderungen genügen passende Dokument-/Linkprüfungen. Keine persönlichen temporären Programmpfade als Voraussetzung festschreiben.
+
+Zuletzt dokumentiert: 302 PHP-Assertions und 132 JS-DOM-Vertragsprüfungen. Aktuelle Zahlen nach Ausführung verwenden. DOM-Tests beweisen kein gerendertes Browserlayout; Symcon-/IPSView-, Android-Vollbild- und Hardwareprüfungen gesondert kennzeichnen. Fehlende SDK-Konstanten nicht in Testdoubles künstlich ergänzen und damit Neuinstallationsfehler verdecken.
+
+## Übergabe
+
+- Bei funktionalen Releases Version/Build, Änderungsverzeichnis und Prüfbericht aktualisieren. Dokumentationsänderungen benötigen keine neue Modulversion.
+- Quellcode, Dokumentation und eventuelle Installationspakete konsistent halten. `docs/QUELLCODE.md` und die Vorschau sind abgeleitete Ausgaben, keine zweite Implementierung.
+- In verständlichem Deutsch knapp berichten: Änderung, Nachweis, offene Punkte und gegebenenfalls nötiges Neuladen der Visualisierung.
+- GitHub-Änderungen nur im vom Benutzer autorisierten Umfang veröffentlichen. Keine lokale Sicherung als erfolgreich hochgeladen bezeichnen; Online-Dateien und Commit nach dem Upload prüfen.

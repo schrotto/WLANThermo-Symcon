@@ -10,6 +10,9 @@ Lokale Einbindung des WLANThermo Mini V3 mit dessen Temperatur-/Bluetooth-/MEATE
 library.json
 LICENSE
 README.md
+AGENTS.md
+WEITERENTWICKLUNG.md
+MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md
 .gitignore
 .github/workflows/ci.yml
 WLANThermo/
@@ -24,6 +27,7 @@ libs/
   VariableManagement.php
   Visualization.php
   Forecast.php
+  Notifications.php
 docs/
   CHANGELOG.md
   KACHEL-VORSCHAU.html
@@ -38,6 +42,8 @@ tests/
   run.php
   premium.php
   forecast.php
+  notifications.php
+  visibility.php
   structure.py
   tile-ui.cjs
   http_transport.py
@@ -50,7 +56,7 @@ tests/
 
 ## C. Vollständiger Quellcode
 
-Alle Dateien sind im Paket vollständig enthalten. QUELLCODE.md enthält zusätzlich den vollständigen Inhalt sämtlicher Laufzeit-/Konfigurationsdateien, README und Lizenz als zusammenhängende Quellcodeausgabe. HTML, CSS und JavaScript werden aus lokalen Modulressourcen in GetVisualizationTile eingebettet. Keine zusätzlichen Webserverpfade, Webhooks, Skripte oder HTML-Boxen erforderlich. Die deutsche Oberfläche benötigt keine locale.json.
+Die genannten Projektdateien sind im Repository enthalten. Frühere ZIP-Ausgaben können die später ergänzten Fortsetzungsunterlagen noch nicht enthalten. QUELLCODE.md enthält zusätzlich den vollständigen Inhalt sämtlicher Laufzeit-/Konfigurationsdateien, README und Lizenz als zusammenhängende Quellcodeausgabe. HTML, CSS und JavaScript werden aus lokalen Modulressourcen in GetVisualizationTile eingebettet. Keine zusätzlichen Webserverpfade, Webhooks, Skripte oder HTML-Boxen erforderlich. Die deutsche Oberfläche benötigt keine locale.json.
 
 ## D. Konfigurationsformular
 

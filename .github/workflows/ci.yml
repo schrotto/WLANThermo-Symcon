@@ -1,0 +1,26 @@
+name: PHP validation
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: curl
+      - name: Syntax
+        run: find WLANThermo libs tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Module behavior
+        run: php -n tests/run.php
+      - name: JSON and module structure
+        run: python3 tests/structure.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tile JavaScript
+        run: |
+          node --check WLANThermo/tile.js
+          node tests/tile-ui.cjs
+      - name: HTTP transport
+        run: python3 tests/http_transport.py php

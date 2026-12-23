@@ -1,5 +1,10 @@
 # Änderungen
 
+## Repository-Übergabe für spätere Weiterentwicklung
+
+- AGENTS.md, WEITERENTWICKLUNG.md und Entwicklungsvorlage V2 im Repository ergänzt. README mit direktem Einstieg für neue Rechner und Chats.
+- Git-Ausschlussdatei und automatische GitHub-Prüfungen ergänzt. Keine Änderung der Modulfunktionen; Version 1.11.9 / Build 31 bleibt der Ausgangsstand.
+
 ## 1.11.9 – 31.10.2026
 
 - Formularbutton-Regeln auf direkte Kinder begrenzt: Touch-Zifferntasten belegen jeweils eine statt aller drei Spalten und behalten ihre größere Schrift.
