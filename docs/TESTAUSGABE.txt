@@ -476,3 +476,5 @@ UI OK 160: Ansicht ohne eindeutige Instanzkennung speichert keinen gemeinsamen E
 UI OK 161: Wechsel der Instanzkennung lädt ausschließlich deren eigene Auswahl
 UI OK 162: Eine erfolglose erste Aktivierung wird nicht dauerhaft als eingeschaltet gespeichert
 162 UI-Vertragsprüfungen erfolgreich. Keine Aussage zu Browserlayout oder echtem Symcon-Host.
+
+Echter Symcon-Browser: Modul 1.12.1. Nach einmaligem Aktivieren und vollständigem Neuladen: Ton gespeichert, aria-pressed=true; Audio currentTime=0, paused=true. Keine neue echte Zielüberschreitung und kein IPSView-Gerät getestet.
