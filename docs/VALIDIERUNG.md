@@ -6,7 +6,9 @@ Zielsystem: IP-Symcon ab 9.0, WLANThermo Mini V3 und dessen unterstützte Fühle
 
 Im echten Symcon-Browser reproduziert: Kachelbreite 974 px, kein gültiger Kopfmesswert, zwei Titelbilder. Das bisherige Raster reservierte 380 px für die ausgeblendete Kopftemperatur. Der linke Kopfbereich war 247 px breit; nach Bildern und Lücken blieben nur 55 px für den Namen. Hüttenküche brach dadurch auf vier Zeilen um.
 
-Die CSS-Korrektur ist auf mindestens 941 px und das Fehlen der sichtbaren Kopftemperatur begrenzt. Dort ersetzt ein flexibler Titelbereich plus 200–280 px Statusbereich die ungenutzte Dreispaltenanordnung. Mit gültigem Kopfmesswert und bis 940 px gelten die bisherigen Layoutregeln. Bestehende Modul-/DOM-Prüfungen werden ausgeführt; keine zusätzlichen Tests, die nur CSS-Werte nachbilden. Gerenderte Nachprüfung nach Modulupdate noch ausstehend.
+Die CSS-Korrektur ist auf mindestens 941 px und das Fehlen der sichtbaren Kopftemperatur begrenzt. Dort ersetzt ein flexibler Titelbereich plus 200–280 px Statusbereich die ungenutzte Dreispaltenanordnung. Mit gültigem Kopfmesswert und bis 940 px gelten die bisherigen Layoutregeln. 334 PHP-Assertions, 182 JavaScript-DOM-Vertragsprüfungen, 9 JSON-Dateien sowie PHP-/JavaScript-Syntax erfolgreich. Keine zusätzlichen Tests, die nur CSS-Werte nachbilden.
+
+Gerenderte Nachprüfung nach gezieltem Modulupdate: Die Symcon-Modulverwaltung zeigt 1.13.1. In derselben 974 px breiten Kachel misst das Raster jetzt 618/280 px statt 247/380/247 px. Hüttenküche steht zwischen unveränderten Bildern vollständig in einer Zeile (Titelhöhe 29,22 px statt 116,88 px). Keine horizontale Überbreite. Aktuelle persönliche Design- und Bildeinstellungen blieben erhalten; keine Gerätebefehle oder Benachrichtigungen zu Testzwecken gesendet. Eine versuchte temporäre Browsergrößenänderung änderte in dieser Umgebung die gemessene Viewport-/Kachelbreite nicht; daraus wird keine zusätzliche schmale Browserabnahme abgeleitet. Größenoverride zurückgesetzt. Schmale Ansicht und reale wiederkehrende Kopfmesswerte bleiben weitere Zielclientprüfungen; CSS-Bedingung und bestehende DOM-Verträge sind erhalten.
 
 ## Änderungen und Nachweise 1.13.0
 
