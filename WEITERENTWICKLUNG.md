@@ -32,7 +32,7 @@ Dies ist keine Hintergrundsynchronisation beliebiger lokaler Dateien. Auf einem 
 
 ## Aktueller Modulstand
 
-Version **1.12.0, Build 32** ergänzt eine aktive Pollinginstanz bei nicht erreichbarem Gerät und einen abschaltbaren Visu-Zielton mit Lautstärke. Erreichbarkeit/Schreibsperren bleiben getrennt. In der geöffneten Kachel „Ton aktivieren“ anklicken; keine alten Zielalarme nach Öffnen/Wiederverbinden. 312 PHP- und 147 JS-Vertragsprüfungen erfolgreich. Der oben verlinkte Commit 1.11.9 bleibt ein historischer Ausgangspunkt; für neue Änderungen den aktuellen main-Stand verwenden.
+Version **1.12.1, Build 33** erhält den aktiven Wartebetrieb aus 1.12.0 und merkt die Visu-Toneinstellung im Browserspeicher pro Gerät/Browser und Instanz. Beim Wiederöffnen erscheint „Ton gespeichert“, ohne Testton. Erst ein neuer Zielübergang spielt einen Hinweis; Autoplay-Sperren werden angezeigt und nicht umgangen. Bei Speichersperren gilt die Auswahl nur für die aktuelle Ansicht. 313 PHP- und 162 JS-Vertragsprüfungen erfolgreich. Der oben verlinkte Commit 1.11.9 bleibt ein historischer Ausgangspunkt; für neue Änderungen den aktuellen main-Stand verwenden.
 
 ## Was bereits funktioniert
 
@@ -70,7 +70,7 @@ Der Quellcode lebt unabhängig vom Chat im Repository weiter, solange das Reposi
 
 ## Prüfungen
 
-Zuletzt dokumentiert: 302 PHP-Assertions, 132 JavaScript-DOM-Vertragsprüfungen, JSON-/Struktur- und Syntaxprüfungen. Nicht mit vollständiger Browser- oder Hardwareabnahme gleichsetzen. Echte Pushover-Nachrichten wurden im Entwicklungsprozess nicht testweise versandt. Android-Systemnavigation kann durch die Kachel nicht garantiert gesteuert werden.
+Zuletzt dokumentiert: 313 PHP-Assertions, 162 JavaScript-DOM-Vertragsprüfungen, JSON-/Struktur- und Syntaxprüfungen. Nicht mit vollständiger Browser- oder Hardwareabnahme gleichsetzen. Echte Pushover-Nachrichten wurden im Entwicklungsprozess nicht testweise versandt. Android-Systemnavigation kann durch die Kachel nicht garantiert gesteuert werden.
 
 Übliche Befehle in einer eingerichteten PHP-/Node-/Python-Umgebung:
 

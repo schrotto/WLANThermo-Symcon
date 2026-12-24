@@ -27,24 +27,53 @@
   };
   const soundCycles = new Map();
   let soundReady = false, soundChecking = false, soundGeneration = 0;
+  let soundLoadedKey = null, soundRestored = false, soundBlocked = false;
+  const soundStorageKey = () => Number.isSafeInteger(state.instanceID) && state.instanceID > 0 ? 'WLANThermo:targetSound:' + state.instanceID : '';
+  function soundHint(text) { $('target-sound-hint').textContent = text; $('target-sound-hint').hidden = !text; }
+  function rememberSound(enabled) {
+    try {
+      const key = soundStorageKey();
+      if (!key || !window.localStorage) throw new Error('Storage unavailable');
+      window.localStorage.setItem(key, enabled ? '1' : '0'); return true;
+    } catch (error) {
+      soundHint('Die Ton-Einstellung konnte auf diesem Gerät nicht dauerhaft gespeichert werden. Sie gilt nur für diese geöffnete Ansicht. Browserspeicher prüfen.'); return false;
+    }
+  }
   function updateSoundControls() {
     const enabled = state.config?.targetSoundEnabled === true && state.enabled !== false && state.active !== false;
     const button = $('target-sound-toggle'); button.hidden = !enabled;
-    if (!enabled && (soundReady || soundChecking)) { soundReady = false; soundChecking = false; ++soundGeneration; $('target-audio').pause?.(); }
+    if (!enabled) {
+      if (soundReady || soundChecking) { ++soundGeneration; $('target-audio').pause?.(); }
+      soundReady = false; soundChecking = false; soundRestored = false; soundBlocked = false; soundLoadedKey = null; soundHint('');
+    } else if (soundLoadedKey !== soundStorageKey()) {
+      ++soundGeneration; $('target-audio').pause?.(); soundChecking = false; soundReady = false; soundRestored = false; soundBlocked = false;
+      soundLoadedKey = soundStorageKey(); soundHint('');
+      try { soundReady = Boolean(soundLoadedKey && window.localStorage?.getItem(soundLoadedKey) === '1'); } catch (error) { soundReady = false; }
+      soundRestored = soundReady;
+      // Nur verfügbare Auskunft nutzen; keine Browserfreigabe vortäuschen oder umgehen.
+      if (soundReady && typeof window.navigator?.getAutoplayPolicy === 'function') {
+        try {
+          const policy = window.navigator.getAutoplayPolicy($('target-audio'));
+          if (policy === 'disallowed' || policy === 'allowed-muted') {
+            soundReady = false; soundBlocked = true;
+            soundHint('Ton-Einstellung gespeichert, aber der Browser blockiert die automatische Wiedergabe. „Ton freigeben“ antippen oder Autoplay für die Symcon-Seite erlauben.');
+          }
+        } catch (error) { /* Ohne verlässliche Auskunft entscheidet der nächste Wiedergabeversuch. */ }
+      }
+    }
     button.disabled = soundChecking || typeof $('target-audio').play !== 'function';
-    button.textContent = soundChecking ? 'Ton wird aktiviert …' : soundReady ? 'Ton an' : 'Ton aktivieren';
+    button.textContent = soundChecking ? 'Ton wird aktiviert …' : soundReady ? (soundRestored ? 'Ton gespeichert' : 'Ton an') : soundBlocked ? 'Ton freigeben' : 'Ton aktivieren';
     button.setAttribute('aria-pressed', String(soundReady));
-    button.setAttribute('title', soundReady ? 'Hinweiston in dieser Ansicht ausschalten' : 'Ton in dieser Ansicht aktivieren und testen');
-    if (!enabled) $('target-sound-hint').hidden = true;
+    button.setAttribute('title', soundReady ? (soundRestored ? 'Gespeicherte Toneinstellung aktiv; Browserfreigabe wird bei Wiedergabe geprüft. Zum Ausschalten klicken.' : 'Hinweiston auf diesem Gerät ausschalten und Einstellung speichern') : 'Ton auf diesem Gerät aktivieren, testen und dauerhaft merken');
   }
   function playTargetSound(test = false) {
     const player = $('target-audio'), generation = ++soundGeneration;
     if (test) soundChecking = true;
     const failed = () => {
       if (generation !== soundGeneration) return;
-      soundReady = false; soundChecking = false;
-      $('target-sound-hint').textContent = 'Ton konnte nicht abgespielt werden. „Ton aktivieren“ erneut antippen; Audiofreigabe und Lautstärke im Browser/IPSView prüfen.';
-      $('target-sound-hint').hidden = false; updateSoundControls();
+      soundReady = false; soundChecking = false; soundBlocked = true; soundRestored = false;
+      soundHint('Ton konnte nicht abgespielt werden. „Ton freigeben“ antippen; automatische Audiowiedergabe und Lautstärke im Browser/IPSView prüfen. Eine gespeicherte Auswahl bleibt erhalten.');
+      updateSoundControls();
     };
     try {
       player.volume = Math.max(0, Math.min(1, (state.config?.targetSoundVolume ?? 60) / 100));
@@ -52,8 +81,13 @@
       const attempt = player.play();
       Promise.resolve(attempt).then(() => {
         if (generation !== soundGeneration) return;
-        if (test) { soundReady = true; announce('Hinweiston ist für diese geöffnete Ansicht aktiviert.'); }
-        soundChecking = false; $('target-sound-hint').hidden = true; updateSoundControls();
+        soundChecking = false; soundRestored = false; soundBlocked = false; soundHint('');
+        if (test) {
+          soundReady = true;
+          const saved = rememberSound(true);
+          announce(saved ? 'Hinweiston ist aktiviert und für dieses Gerät gespeichert.' : 'Hinweiston ist für diese geöffnete Ansicht aktiviert.');
+        }
+        updateSoundControls();
       }).catch(failed);
     } catch (error) { failed(); }
     updateSoundControls();
@@ -449,7 +483,7 @@
   $('wired-selector').addEventListener('keydown', event => { if (event.key === 'Escape' && wiredMenuMode && wiredMenuOpen) { wiredMenuOpen = false; render(); $('wired-selector-toggle').focus(); } });
   $('target-sound-toggle').addEventListener('click', () => {
     if (state.config?.targetSoundEnabled !== true || state.enabled === false || state.active === false || soundChecking) return;
-    if (soundReady) { soundReady = false; ++soundGeneration; $('target-audio').pause?.(); updateSoundControls(); }
+    if (soundReady) { soundReady = false; soundRestored = false; soundBlocked = false; ++soundGeneration; $('target-audio').pause?.(); soundHint(''); rememberSound(false); updateSoundControls(); }
     else playTargetSound(true);
   });
   $('refresh').addEventListener('click', () => send('refresh'));

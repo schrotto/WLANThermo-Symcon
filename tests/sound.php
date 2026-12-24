@@ -7,6 +7,7 @@ $sound->deviceData['channel'][1]['max'] = 70;
 $sound->deviceData['channel'][1]['temp'] = 69;
 $sound->Update();
 $view = end($sound->visualizationMessages);
+check($view['instanceID'] === $sound->InstanceID, 'Instanzkennung trennt gespeicherte Toneinstellungen verschiedener Kacheln');
 check($view['config']['targetSoundEnabled'] && $view['config']['targetSoundVolume'] === 60, 'Lokaler Visu-Ton wird ohne Pushover und ohne neue Variablen angeboten');
 check(!$view['channels'][1]['targetReached'] && $view['channels'][1]['soundKey'] !== '' && $view['channels'][2]['soundKey'] === '', 'Nur der Kernfühler erhält einen Tonzyklus, MEATER-Garraum bleibt ausgeschlossen');
 $key = $view['channels'][1]['soundKey'];

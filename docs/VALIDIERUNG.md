@@ -1,6 +1,12 @@
-# Prüfbericht 1.12.0 – 24. Dezember 2026
+# Prüfbericht 1.12.1 – 24. Dezember 2026
 
 Zielsystem: IP-Symcon ab 9.0, WLANThermo Mini V3 und dessen unterstützte Fühler. Die Firmwareanbindung bleibt gegenüber 1.3.0 erhalten. Die neue Kachel verwendet das offizielle HTML-SDK ohne zusätzliche Statusvariablen.
+
+## Änderungen und Nachweise 1.12.1
+
+313 PHP-Assertions und 162 JavaScript-DOM-Vertragsprüfungen erfolgreich, außerdem JSON-/Struktur- und JavaScript-Syntaxprüfung. Eine zusätzliche PHP-Prüfung bestätigt die Instanzkennung im Kacheldatenmodell. 15 neue JavaScript-Fälle prüfen dauerhafte Ein-/Auswahl, getrennte Instanzen, Wiederöffnung ohne Testton, folgenden Zielübergang ohne weiteren Klick, bereits erreichte Ziele, bekannte und erst bei Wiedergabe erkannte Autoplay-Sperren, erhaltene Auswahl nach Ablehnung, gesperrten Speicher, fehlende Instanzkennung und erfolglose erste Aktivierung. Bestehende Zyklus-, Eingabe- und Statusprüfungen bleiben erfolgreich.
+
+localStorage speichert ausschließlich eine Ein-/Auswahl pro Instanz und Browser-Origin, keine Zugangsdaten. Die gespeicherte Auswahl darf nicht als garantierte Browser-Autoplay-Erlaubnis bezeichnet werden. Ohne verfügbare Policy-Auskunft wird die Erlaubnis erst beim echten Wiedergabeversuch festgestellt; Fehler bleiben sichtbar. Kein automatischer Testton beim Öffnen und keine neuen Klänge oder Audiodateien. Browser-Neuöffnungsprüfung und IPSView sind getrennt von den Vertragsprüfungen zu dokumentieren.
 
 ## Änderungen und Nachweise 1.12.0
 

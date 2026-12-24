@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.12.1 – 24.12.2026
+
+- Toneinstellung pro Browser/Gerät und Modulinstanz speichern; beim Wiederöffnen ohne Testton übernehmen. Auch Ausschalten bleibt gespeichert.
+- Anzeige „Ton gespeichert“ trennt wiederhergestellte Auswahl von bestätigter Wiedergabe. Erkannte Browser-Sperre zeigt „Ton freigeben“, gespeicherte Auswahl bleibt erhalten.
+- Gesperrten Browserspeicher, getrennte Instanzen und verspätete Audioantworten abgesichert; bisherige Alarmzyklen und Warteinstanz erhalten.
+- 313 PHP- und 162 JavaScript-Vertragsprüfungen erfolgreich. Echte Browser-/IPSView-Freigaben gesondert beurteilen.
+
 ## 1.12.0 – 24.12.2026
 
 - Nicht erreichbares WLANthermo lässt die pollende Instanz aktiv (102) statt Standby (106); Online-/Gültigkeitsflags bleiben falsch und echte Fehler sichtbar.

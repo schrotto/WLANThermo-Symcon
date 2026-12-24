@@ -1,4 +1,4 @@
-# Quellcode – WLANThermo 1.12.0
+# Quellcode – WLANThermo 1.12.1
 
 ## library.json
 
@@ -11,8 +11,8 @@
     "compatibility": {
         "version": "9.0"
     },
-    "version": "1.12.0",
-    "build": 32,
+    "version": "1.12.1",
+    "build": 33,
     "date": 1798070400
 }
 ````
@@ -1004,7 +1004,7 @@ class WLANThermo extends IPSModuleStrict
     "elements": [
         {
             "type": "Label",
-            "caption": "WLANThermo Mini V3 · IP-Symcon ab 9.0 · Version 1.12.0"
+            "caption": "WLANThermo Mini V3 · IP-Symcon ab 9.0 · Version 1.12.1"
         },
         {
             "type": "ExpansionPanel",
@@ -1589,7 +1589,7 @@ class WLANThermo extends IPSModuleStrict
                 },
                 {
                     "type": "Label",
-                    "caption": "In jeder geöffneten Kachel einmal „Ton aktivieren“ anklicken (spielt einen Testton). Danach ein kurzer Ton beim nächsten Erreichen der Obergrenze eines gültigen Kern-/Einzelfühlers. Kopfkanal und MEATER-Garraum bleiben ausgeschlossen. Browser-/IPSView-Audiounterstützung und Gerätelautstärke erforderlich. Keine Töne aus geschlossenen Ansichten."
+                    "caption": "„Ton aktivieren“ spielt einen Testton und merkt die Einstellung auf diesem Gerät pro Instanz. Beim Wiederöffnen wird sie ohne Testton übernommen („Ton gespeichert“). Browser-/IPSView-Autoplay kann dennoch eine Freigabe erfordern; das Modul umgeht diese Sperre nicht. Ton nur bei neuer Zielerreichung gültiger Kern-/Einzelfühler; Kopfkanal und MEATER-Garraum ausgeschlossen. Keine Töne aus geschlossenen Ansichten."
                 },
                 {
                     "type": "CheckBox",
@@ -1993,24 +1993,53 @@ class WLANThermo extends IPSModuleStrict
   };
   const soundCycles = new Map();
   let soundReady = false, soundChecking = false, soundGeneration = 0;
+  let soundLoadedKey = null, soundRestored = false, soundBlocked = false;
+  const soundStorageKey = () => Number.isSafeInteger(state.instanceID) && state.instanceID > 0 ? 'WLANThermo:targetSound:' + state.instanceID : '';
+  function soundHint(text) { $('target-sound-hint').textContent = text; $('target-sound-hint').hidden = !text; }
+  function rememberSound(enabled) {
+    try {
+      const key = soundStorageKey();
+      if (!key || !window.localStorage) throw new Error('Storage unavailable');
+      window.localStorage.setItem(key, enabled ? '1' : '0'); return true;
+    } catch (error) {
+      soundHint('Die Ton-Einstellung konnte auf diesem Gerät nicht dauerhaft gespeichert werden. Sie gilt nur für diese geöffnete Ansicht. Browserspeicher prüfen.'); return false;
+    }
+  }
   function updateSoundControls() {
     const enabled = state.config?.targetSoundEnabled === true && state.enabled !== false && state.active !== false;
     const button = $('target-sound-toggle'); button.hidden = !enabled;
-    if (!enabled && (soundReady || soundChecking)) { soundReady = false; soundChecking = false; ++soundGeneration; $('target-audio').pause?.(); }
+    if (!enabled) {
+      if (soundReady || soundChecking) { ++soundGeneration; $('target-audio').pause?.(); }
+      soundReady = false; soundChecking = false; soundRestored = false; soundBlocked = false; soundLoadedKey = null; soundHint('');
+    } else if (soundLoadedKey !== soundStorageKey()) {
+      ++soundGeneration; $('target-audio').pause?.(); soundChecking = false; soundReady = false; soundRestored = false; soundBlocked = false;
+      soundLoadedKey = soundStorageKey(); soundHint('');
+      try { soundReady = Boolean(soundLoadedKey && window.localStorage?.getItem(soundLoadedKey) === '1'); } catch (error) { soundReady = false; }
+      soundRestored = soundReady;
+      // Nur verfügbare Auskunft nutzen; keine Browserfreigabe vortäuschen oder umgehen.
+      if (soundReady && typeof window.navigator?.getAutoplayPolicy === 'function') {
+        try {
+          const policy = window.navigator.getAutoplayPolicy($('target-audio'));
+          if (policy === 'disallowed' || policy === 'allowed-muted') {
+            soundReady = false; soundBlocked = true;
+            soundHint('Ton-Einstellung gespeichert, aber der Browser blockiert die automatische Wiedergabe. „Ton freigeben“ antippen oder Autoplay für die Symcon-Seite erlauben.');
+          }
+        } catch (error) { /* Ohne verlässliche Auskunft entscheidet der nächste Wiedergabeversuch. */ }
+      }
+    }
     button.disabled = soundChecking || typeof $('target-audio').play !== 'function';
-    button.textContent = soundChecking ? 'Ton wird aktiviert …' : soundReady ? 'Ton an' : 'Ton aktivieren';
+    button.textContent = soundChecking ? 'Ton wird aktiviert …' : soundReady ? (soundRestored ? 'Ton gespeichert' : 'Ton an') : soundBlocked ? 'Ton freigeben' : 'Ton aktivieren';
     button.setAttribute('aria-pressed', String(soundReady));
-    button.setAttribute('title', soundReady ? 'Hinweiston in dieser Ansicht ausschalten' : 'Ton in dieser Ansicht aktivieren und testen');
-    if (!enabled) $('target-sound-hint').hidden = true;
+    button.setAttribute('title', soundReady ? (soundRestored ? 'Gespeicherte Toneinstellung aktiv; Browserfreigabe wird bei Wiedergabe geprüft. Zum Ausschalten klicken.' : 'Hinweiston auf diesem Gerät ausschalten und Einstellung speichern') : 'Ton auf diesem Gerät aktivieren, testen und dauerhaft merken');
   }
   function playTargetSound(test = false) {
     const player = $('target-audio'), generation = ++soundGeneration;
     if (test) soundChecking = true;
     const failed = () => {
       if (generation !== soundGeneration) return;
-      soundReady = false; soundChecking = false;
-      $('target-sound-hint').textContent = 'Ton konnte nicht abgespielt werden. „Ton aktivieren“ erneut antippen; Audiofreigabe und Lautstärke im Browser/IPSView prüfen.';
-      $('target-sound-hint').hidden = false; updateSoundControls();
+      soundReady = false; soundChecking = false; soundBlocked = true; soundRestored = false;
+      soundHint('Ton konnte nicht abgespielt werden. „Ton freigeben“ antippen; automatische Audiowiedergabe und Lautstärke im Browser/IPSView prüfen. Eine gespeicherte Auswahl bleibt erhalten.');
+      updateSoundControls();
     };
     try {
       player.volume = Math.max(0, Math.min(1, (state.config?.targetSoundVolume ?? 60) / 100));
@@ -2018,8 +2047,13 @@ class WLANThermo extends IPSModuleStrict
       const attempt = player.play();
       Promise.resolve(attempt).then(() => {
         if (generation !== soundGeneration) return;
-        if (test) { soundReady = true; announce('Hinweiston ist für diese geöffnete Ansicht aktiviert.'); }
-        soundChecking = false; $('target-sound-hint').hidden = true; updateSoundControls();
+        soundChecking = false; soundRestored = false; soundBlocked = false; soundHint('');
+        if (test) {
+          soundReady = true;
+          const saved = rememberSound(true);
+          announce(saved ? 'Hinweiston ist aktiviert und für dieses Gerät gespeichert.' : 'Hinweiston ist für diese geöffnete Ansicht aktiviert.');
+        }
+        updateSoundControls();
       }).catch(failed);
     } catch (error) { failed(); }
     updateSoundControls();
@@ -2415,7 +2449,7 @@ class WLANThermo extends IPSModuleStrict
   $('wired-selector').addEventListener('keydown', event => { if (event.key === 'Escape' && wiredMenuMode && wiredMenuOpen) { wiredMenuOpen = false; render(); $('wired-selector-toggle').focus(); } });
   $('target-sound-toggle').addEventListener('click', () => {
     if (state.config?.targetSoundEnabled !== true || state.enabled === false || state.active === false || soundChecking) return;
-    if (soundReady) { soundReady = false; ++soundGeneration; $('target-audio').pause?.(); updateSoundControls(); }
+    if (soundReady) { soundReady = false; soundRestored = false; soundBlocked = false; ++soundGeneration; $('target-audio').pause?.(); soundHint(''); rememberSound(false); updateSoundControls(); }
     else playTargetSound(true);
   });
   $('refresh').addEventListener('click', () => send('refresh'));
@@ -2983,7 +3017,7 @@ trait WLTVisualization
                 'alarm' => $ch['alarm'] ?? 0, 'outOfRange' => $valid && isset($ch['max']) && $ch['temp'] > $ch['max']] + ($meater[$ch['number']] ?? []) + $this->targetSoundData($ch, $data, $settings);
         }
         $bt = $this->cached('BluetoothData');
-        return ['version' => 1, 'enabled' => $this->ReadPropertyBoolean('TileEnabled'), 'online' => $online,
+        return ['version' => 1, 'instanceID'=>$this->InstanceID, 'enabled' => $this->ReadPropertyBoolean('TileEnabled'), 'online' => $online,
             'active' => $this->ReadPropertyBoolean('Active'), 'status' => $this->GetStatus(), 'lastUpdate' => $this->stateValue('LastUpdate', 0),
             'notificationError' => $this->GetNotificationError(), 'error' => $this->GetLastError(), 'bluetoothError' => $this->stateValue('BluetoothError', ''),
             'unit' => ($data['system']['unit'] ?? 'C') === 'F' ? '°F' : '°C', 'channels' => $channels, 'wiredChannels'=>$wiredChannels,
@@ -3474,6 +3508,14 @@ Beispiel für einen neuen Chat:
 > Bitte öffne https://github.com/schrotto/WLANThermo-Symcon und lies AGENTS.md sowie WEITERENTWICKLUNG.md. Wir wollen das bestehende Modul weiterentwickeln. Meine gewünschte Änderung ist: …
 
 Die [Entwicklungsvorlage V2](MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md) ist ebenfalls enthalten. Auf dauerhaften Benutzerauftrag wird der geprüfte Stand nach jeder abgeschlossenen Projektänderung auf GitHub gesichert; die Vorgehensweise steht in AGENTS.md. `.github/workflows/ci.yml` definiert automatische Prüfungen. Persönliche Symcon-Konfiguration und Zugangsdaten separat über die eigene Symcon-Sicherung erhalten. Frühere Hinweise zur lediglich vorbereiteten GitHub-Veröffentlichung beschreiben den damaligen Entwicklungsstand; maßgeblich sind jetzt dieses Repository und seine Commit-Historie.
+
+## Version 1.12.1: Toneinstellung auf dem Bediengerät merken
+
+„Ton aktivieren“ spielt einmal den Testton und speichert nach erfolgreichem Start die Auswahl im Browserspeicher des Bediengeräts, getrennt pro Modulinstanz. Beim Wiederöffnen wird sie ohne weiteren Aktivierungsklick und **ohne Testton** wiederhergestellt. Die Anzeige **„Ton gespeichert“** bezeichnet diese wiederhergestellte Auswahl. Beim nächsten neu beobachteten Zielübergang wird der Hinweiston automatisch versucht; nach erfolgreicher Wiedergabe steht „Ton an“. Bereits erreichte Ziele werden beim Öffnen weiterhin nicht nachgespielt. Auch das Ausschalten bleibt gespeichert.
+
+Die Auswahl ist eine lokale Einstellung, keine Browserberechtigung. Soweit der Browser eine Autoplay-Auskunft anbietet, wird eine bekannte Sperre bereits beim Öffnen angezeigt. Andernfalls entscheidet der echte Wiedergabeversuch. Bei Ablehnung erscheint **„Ton freigeben“** mit Hinweis; die gespeicherte Auswahl bleibt erhalten, es wird keine erfolgreiche Tonfreigabe vorgetäuscht und nicht bei jedem Polling neu versucht. Ein bewusster Klick spielt den Testton und kann die Freigabe für diese Ansicht herstellen. Browser-/IPSView-Vorgaben können daher weiterhin eine Bedienung oder eine Autoplay-Freigabe für die Symcon-Seite verlangen.
+
+Gesperrter oder gelöschter Browserspeicher, private Sitzungen, ein anderes Browserprofil und ein anderes Gerät können die Speicherung verhindern oder eine neue Auswahl erfordern. In diesem Fall funktioniert die lokale Aktivierung weiter, und ein gescheitertes Speichern wird erklärt. Der Instanz-Hauptschalter deaktiviert den Ton weiterhin; beim Wiederaktivieren wird die gespeicherte Geräteauswahl übernommen. Keine neue Statusvariable, kein zusätzlicher Gerätebefehl und kein Ton aus einer geschlossenen Visu. Grundlage: [localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) und [Autoplay-Regeln](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay).
 
 ## Version 1.12.0: Aktive Warteinstanz und lokaler Zieltemperaturton
 
@@ -4050,7 +4092,7 @@ Dieses Repository enthält ein bestehendes IP-Symcon-Modul. Arbeite auf dem aktu
 ## Bewährte Bedienung erhalten
 
 - Ab Version 1.12.0: Nicht erreichbares Gerät lässt die pollende Instanz aktiv (102); Online-/Gültigkeitsflags bleiben falsch und Schreibaktionen gesperrt. Echte Fehler nicht verbergen.
-- Visu-Zielton benötigt explizite Freigabe pro geöffneter Ansicht. Nur beobachtete Zielübergänge melden, keine alten Alarme nach Öffnen/Quellwechsel/Wiederverbinden. Audiofehler sichtbar behandeln; IPSView-/Browser-Unterstützung nicht ungeprüft zusagen.
+- Ab 1.12.1: Visu-Tonauswahl pro Bediengerät/Browser und Instanz merken, ohne Testton beim Wiederöffnen übernehmen; bei Autoplay-Sperren eine notwendige Freigabe klar anzeigen. Gespeicherte Auswahl ist keine garantierte Wiedergabeerlaubnis. Nur beobachtete Zielübergänge melden, keine alten Alarme nach Öffnen/Quellwechsel/Wiederverbinden. Audiofehler sichtbar behandeln; IPSView-/Browser-Unterstützung nicht ungeprüft zusagen.
 
 - Schmale Ansicht: Kopftemperatur links und Fühlerauswahl daneben; Verbindung/Aktualisieren und Geräteinfos unten. Unter 401 px obere Bereiche untereinander.
 - Breite Ansicht: Titel/Verbindung links, Temperatur zur Gesamtansicht mittig, Geräteinfos/Fühlerauswahl rechts.
@@ -4076,7 +4118,7 @@ python3 tests/http_transport.py php
 
 Für reine Textänderungen genügen passende Dokument-/Linkprüfungen. Keine persönlichen temporären Programmpfade als Voraussetzung festschreiben.
 
-Zuletzt dokumentiert: 312 PHP-Assertions und 147 JS-DOM-Vertragsprüfungen. Aktuelle Zahlen nach Ausführung verwenden. DOM-Tests beweisen kein gerendertes Browserlayout; Symcon-/IPSView-, Android-Vollbild- und Hardwareprüfungen gesondert kennzeichnen. Fehlende SDK-Konstanten nicht in Testdoubles künstlich ergänzen und damit Neuinstallationsfehler verdecken.
+Zuletzt dokumentiert: 313 PHP-Assertions und 162 JS-DOM-Vertragsprüfungen. Aktuelle Zahlen nach Ausführung verwenden. DOM-Tests beweisen kein gerendertes Browserlayout; Symcon-/IPSView-, Android-Vollbild- und Hardwareprüfungen gesondert kennzeichnen. Fehlende SDK-Konstanten nicht in Testdoubles künstlich ergänzen und damit Neuinstallationsfehler verdecken.
 
 ## GitHub-Sicherung nach jeder Änderung
 
@@ -4135,7 +4177,7 @@ Dies ist keine Hintergrundsynchronisation beliebiger lokaler Dateien. Auf einem 
 
 ## Aktueller Modulstand
 
-Version **1.12.0, Build 32** ergänzt eine aktive Pollinginstanz bei nicht erreichbarem Gerät und einen abschaltbaren Visu-Zielton mit Lautstärke. Erreichbarkeit/Schreibsperren bleiben getrennt. In der geöffneten Kachel „Ton aktivieren“ anklicken; keine alten Zielalarme nach Öffnen/Wiederverbinden. 312 PHP- und 147 JS-Vertragsprüfungen erfolgreich. Der oben verlinkte Commit 1.11.9 bleibt ein historischer Ausgangspunkt; für neue Änderungen den aktuellen main-Stand verwenden.
+Version **1.12.1, Build 33** erhält den aktiven Wartebetrieb aus 1.12.0 und merkt die Visu-Toneinstellung im Browserspeicher pro Gerät/Browser und Instanz. Beim Wiederöffnen erscheint „Ton gespeichert“, ohne Testton. Erst ein neuer Zielübergang spielt einen Hinweis; Autoplay-Sperren werden angezeigt und nicht umgangen. Bei Speichersperren gilt die Auswahl nur für die aktuelle Ansicht. 313 PHP- und 162 JS-Vertragsprüfungen erfolgreich. Der oben verlinkte Commit 1.11.9 bleibt ein historischer Ausgangspunkt; für neue Änderungen den aktuellen main-Stand verwenden.
 
 ## Was bereits funktioniert
 
@@ -4173,7 +4215,7 @@ Der Quellcode lebt unabhängig vom Chat im Repository weiter, solange das Reposi
 
 ## Prüfungen
 
-Zuletzt dokumentiert: 302 PHP-Assertions, 132 JavaScript-DOM-Vertragsprüfungen, JSON-/Struktur- und Syntaxprüfungen. Nicht mit vollständiger Browser- oder Hardwareabnahme gleichsetzen. Echte Pushover-Nachrichten wurden im Entwicklungsprozess nicht testweise versandt. Android-Systemnavigation kann durch die Kachel nicht garantiert gesteuert werden.
+Zuletzt dokumentiert: 313 PHP-Assertions, 162 JavaScript-DOM-Vertragsprüfungen, JSON-/Struktur- und Syntaxprüfungen. Nicht mit vollständiger Browser- oder Hardwareabnahme gleichsetzen. Echte Pushover-Nachrichten wurden im Entwicklungsprozess nicht testweise versandt. Android-Systemnavigation kann durch die Kachel nicht garantiert gesteuert werden.
 
 Übliche Befehle in einer eingerichteten PHP-/Node-/Python-Umgebung:
 

@@ -1,4 +1,4 @@
-# Lieferumfang A–I – WLANThermo 1.12.0
+# Lieferumfang A–I – WLANThermo 1.12.1
 
 ## A. Modulbeschreibung
 
@@ -133,3 +133,5 @@ Version 1.11.8 verschiebt Verbindung/Aktualisieren in schmaler Ansicht nach unte
 Version 1.11.9 korrigiert den Touch-Ziffernblock auf drei nebeneinanderliegende Tasten pro Zeile durch Begrenzung der Formularbutton-CSS-Regeln.
 
 Version 1.12.0 ergänzt einen eingebetteten, bewusst aktivierbaren Visu-Zielton und eine aktive Instanz im normalen Wartebetrieb. Geräteverfügbarkeit und echte Fehler bleiben getrennt. 312 PHP-/147 JavaScript-Vertragsprüfungen erfolgreich; IPSView-/Audioausgabe am Zielgerät gesondert prüfen.
+
+Version 1.12.1 merkt die Toneinstellung auf dem Bediengerät pro Instanz und stellt sie ohne Testton wieder her. Bekannte/erkannte Autoplay-Sperren und Speicherfehler bleiben sichtbar. 313 PHP-/162 JavaScript-Vertragsprüfungen erfolgreich; Browser-/IPSView-Berechtigungen können weiterhin eine Freigabe erfordern.

@@ -2,7 +2,7 @@
     "elements": [
         {
             "type": "Label",
-            "caption": "WLANThermo Mini V3 · IP-Symcon ab 9.0 · Version 1.12.0"
+            "caption": "WLANThermo Mini V3 · IP-Symcon ab 9.0 · Version 1.12.1"
         },
         {
             "type": "ExpansionPanel",
@@ -587,7 +587,7 @@
                 },
                 {
                     "type": "Label",
-                    "caption": "In jeder geöffneten Kachel einmal „Ton aktivieren“ anklicken (spielt einen Testton). Danach ein kurzer Ton beim nächsten Erreichen der Obergrenze eines gültigen Kern-/Einzelfühlers. Kopfkanal und MEATER-Garraum bleiben ausgeschlossen. Browser-/IPSView-Audiounterstützung und Gerätelautstärke erforderlich. Keine Töne aus geschlossenen Ansichten."
+                    "caption": "„Ton aktivieren“ spielt einen Testton und merkt die Einstellung auf diesem Gerät pro Instanz. Beim Wiederöffnen wird sie ohne Testton übernommen („Ton gespeichert“). Browser-/IPSView-Autoplay kann dennoch eine Freigabe erfordern; das Modul umgeht diese Sperre nicht. Ton nur bei neuer Zielerreichung gültiger Kern-/Einzelfühler; Kopfkanal und MEATER-Garraum ausgeschlossen. Keine Töne aus geschlossenen Ansichten."
                 },
                 {
                     "type": "CheckBox",
