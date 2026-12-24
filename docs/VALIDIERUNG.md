@@ -8,7 +8,9 @@ Zielsystem: IP-Symcon ab 9.0, WLANThermo Mini V3 und dessen unterstützte Fühle
 
 Der 1,2-Sekunden-Hinweiston wurde mit Sound erzeugt und für die eingebettete Wiedergabe aus dessen bestehendem Material auf mono PCM16/16 kHz umgerechnet und im Pegel angepasst. Keine Musik, keine Sprachwiedergabe und kein JavaScript-Tonsynthesizer. Die private Fortsetzungsdatei wird nicht im Repository benötigt.
 
-Die reale Verwaltungskonsole zeigte vor der Änderung die Instanz im Standby bei ausgeschaltetem/nicht erreichbarem Gerät. Nachfolgende echte Browser- und IPSView-Ergebnisse sind gesondert zu dokumentieren; DOM-Vertragsprüfungen beweisen keine Lautsprecherausgabe oder Hintergrundfähigkeit.
+Echte Symcon-Prüfung nach dem gezielten Modulupdate: Die Modulverwaltung zeigt Version 1.12.0; die bestehende Instanz zeigt Aktiv statt Standby. Die vorhandene Konfiguration und die Auswahl von 40 eigenen Variablen bleiben erhalten. Die Kachel zeigt bei nicht erreichbarem Gerät weiterhin Standby und den Erreichbarkeitshinweis.
+
+In der laufenden Symcon-Kachel wurde „Ton aktivieren“ angeklickt. Die Ansicht zeigt anschließend „Ton an“ und die Aktivierungsbestätigung. Das reale HTML-Audioelement meldet duration=1.2, ended=true, readyState=4 und keinen Medienfehler. Damit sind die bewusste Freigabe und vollständige Browserwiedergabe geprüft; die tatsächliche Lautsprecherausgabe hängt von Gerätelautstärke und Stummschaltung ab. Eine echte Zielüberschreitung am ausgeschalteten Thermometer wurde nicht ausgelöst. IPSView, Android-/iOS-Geräte sowie gesperrte Displays und Hintergrundbetrieb bleiben gesonderte Zielgerätetests.
 
 ## Repository-Übergabe
 

@@ -462,3 +462,5 @@ UI OK 147: Verspätete Audiozusage kann eine inzwischen deaktivierte Ansicht nic
 147 UI-Vertragsprüfungen erfolgreich. Keine Aussage zu Browserlayout oder echtem Symcon-Host.
 
 8 HTTP assertions passed (lokaler Testserver, PHP-cURL).
+
+Echter Symcon-Browser: Modul 1.12.0, Instanz Aktiv, Ton an. Audio duration=1.2, ended=true, readyState=4, error=null. Keine echte Temperaturüberschreitung und kein IPSView-Gerät getestet.
