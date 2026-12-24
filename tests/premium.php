@@ -87,7 +87,7 @@ $tile->properties['TileChannels'] = '[]';
 $tile->offline = true;
 $tile->Update();
 $view = end($tile->visualizationMessages);
-check(!$view['online'] && $view['status'] === 106 && $view['channels'] === [] && !$view['canWrite'], 'Offline-Kachel zeigt ungültige Messwerte und gesperrte Bedienung');
+check(!$view['online'] && $view['status'] === 102 && $view['channels'] === [] && !$view['canWrite'], 'Offline-Kachel zeigt ungültige Messwerte und gesperrte Bedienung');
 $tile->offline = false;
 $tile->Update();
 check(end($tile->visualizationMessages)['online'], 'Live-Aktualisierung erholt sich automatisch ohne Kachelneuladen');

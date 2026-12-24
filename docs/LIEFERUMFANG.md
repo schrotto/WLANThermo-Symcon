@@ -1,4 +1,4 @@
-# Lieferumfang A–I – WLANThermo 1.11.9
+# Lieferumfang A–I – WLANThermo 1.12.0
 
 ## A. Modulbeschreibung
 
@@ -22,6 +22,7 @@ WLANThermo/
   module.html
   tile.css
   tile.js
+  target-alert.wav
 libs/
   Api.php
   VariableManagement.php
@@ -43,6 +44,7 @@ tests/
   premium.php
   forecast.php
   notifications.php
+  sound.php
   visibility.php
   structure.py
   tile-ui.cjs
@@ -129,3 +131,5 @@ Version 1.11.7 ergänzt die schmale Kopfansicht mit Geräteinfos am Ende und eig
 Version 1.11.8 verschiebt Verbindung/Aktualisieren in schmaler Ansicht nach unten, Kopftemperatur nach links und Fühlerauswahl daneben. Desktop-Anordnung bleibt bei großer Breite erhalten. 302 PHP-/132 JavaScript-Vertragsprüfungen erfolgreich; Zielclientlayout offen.
 
 Version 1.11.9 korrigiert den Touch-Ziffernblock auf drei nebeneinanderliegende Tasten pro Zeile durch Begrenzung der Formularbutton-CSS-Regeln.
+
+Version 1.12.0 ergänzt einen eingebetteten, bewusst aktivierbaren Visu-Zielton und eine aktive Instanz im normalen Wartebetrieb. Geräteverfügbarkeit und echte Fehler bleiben getrennt. 312 PHP-/147 JavaScript-Vertragsprüfungen erfolgreich; IPSView-/Audioausgabe am Zielgerät gesondert prüfen.

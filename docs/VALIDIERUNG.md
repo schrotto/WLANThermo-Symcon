@@ -1,6 +1,14 @@
-# Prüfbericht 1.11.9 – 31. Oktober 2026
+# Prüfbericht 1.12.0 – 24. Dezember 2026
 
 Zielsystem: IP-Symcon ab 9.0, WLANThermo Mini V3 und dessen unterstützte Fühler. Die Firmwareanbindung bleibt gegenüber 1.3.0 erhalten. Die neue Kachel verwendet das offizielle HTML-SDK ohne zusätzliche Statusvariablen.
+
+## Änderungen und Nachweise 1.12.0
+
+312 PHP-Assertions und 147 JavaScript-DOM-Vertragsprüfungen erfolgreich, außerdem JSON-/Struktur- und PHP-/JavaScript-Syntaxprüfung. Bestehende Standby-Prüfungen erwarten jetzt eine aktive Pollinginstanz bei weiterhin falscher Online-/Gültigkeitsanzeige und gesperrten Geräteaktionen. Neue PHP-Fälle prüfen Toneinstellungen, getrennte optische Warnung, Ausschluss von Kopf-/Garraum, stabile Quellen-/Zielschlüssel, Lautstärkegrenzen und vollständig eingebettete Audiodaten. Neue JS-Fälle prüfen explizite Audiofreigabe, Testton, Zielübergang, Pendeln, Abkühlzyklus, Wiederverbinden, Datenlücke, Quellwechsel, Abschalten, abgewiesene Wiedergabe und verspätete Audiozusage.
+
+Der 1,2-Sekunden-Hinweiston wurde mit Sound erzeugt und für die eingebettete Wiedergabe aus dessen bestehendem Material auf mono PCM16/16 kHz umgerechnet und im Pegel angepasst. Keine Musik, keine Sprachwiedergabe und kein JavaScript-Tonsynthesizer. Die private Fortsetzungsdatei wird nicht im Repository benötigt.
+
+Die reale Verwaltungskonsole zeigte vor der Änderung die Instanz im Standby bei ausgeschaltetem/nicht erreichbarem Gerät. Nachfolgende echte Browser- und IPSView-Ergebnisse sind gesondert zu dokumentieren; DOM-Vertragsprüfungen beweisen keine Lautsprecherausgabe oder Hintergrundfähigkeit.
 
 ## Repository-Übergabe
 

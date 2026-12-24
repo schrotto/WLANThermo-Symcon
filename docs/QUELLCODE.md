@@ -1,4 +1,4 @@
-# Quellcode – WLANThermo 1.11.9 mit Repository-Übergabe
+# Quellcode – WLANThermo 1.12.0
 
 ## library.json
 
@@ -11,9 +11,9 @@
     "compatibility": {
         "version": "9.0"
     },
-    "version": "1.11.9",
-    "build": 31,
-    "date": 1793404800
+    "version": "1.12.0",
+    "build": 32,
+    "date": 1798070400
 }
 ````
 
@@ -484,8 +484,9 @@ class WLANThermo extends IPSModuleStrict
             // Even failed readback after a write must not leave stale values valid.
             $this->invalidate();
             // Keep polling while the grill thermometer is switched off.
-            // Standby (106) is a regular Symcon status, not an instance fault.
-            $this->SetStatus($e instanceof WLTUnavailableException ? 106 : 202);
+            // The module remains operational while waiting for a switched-off device.
+            // Online/validity carry device availability; real faults stay visible.
+            $this->SetStatus($e instanceof WLTUnavailableException ? 102 : 202);
             return false;
         } finally {
             IPS_SemaphoreLeave($key);
@@ -1003,7 +1004,7 @@ class WLANThermo extends IPSModuleStrict
     "elements": [
         {
             "type": "Label",
-            "caption": "WLANThermo Mini V3 · IP-Symcon ab 9.0 · Version 1.11.9"
+            "caption": "WLANThermo Mini V3 · IP-Symcon ab 9.0 · Version 1.12.0"
         },
         {
             "type": "ExpansionPanel",
@@ -1576,6 +1577,22 @@ class WLANThermo extends IPSModuleStrict
                 },
                 {
                     "type": "CheckBox",
+                    "name": "TargetSoundEnabled",
+                    "caption": "Hinweiston beim Erreichen der Kerntemperatur in der Visu anbieten"
+                },
+                {
+                    "type": "NumberSpinner",
+                    "name": "TargetSoundVolume",
+                    "caption": "Visu-Hinweiston: Lautstärke in Prozent",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                {
+                    "type": "Label",
+                    "caption": "In jeder geöffneten Kachel einmal „Ton aktivieren“ anklicken (spielt einen Testton). Danach ein kurzer Ton beim nächsten Erreichen der Obergrenze eines gültigen Kern-/Einzelfühlers. Kopfkanal und MEATER-Garraum bleiben ausgeschlossen. Browser-/IPSView-Audiounterstützung und Gerätelautstärke erforderlich. Keine Töne aus geschlossenen Ansichten."
+                },
+                {
+                    "type": "CheckBox",
                     "name": "PushoverEnabled",
                     "caption": "Pushover-Benachrichtigungen aktivieren (Versand an den Pushover-Dienst)"
                 },
@@ -1808,7 +1825,7 @@ class WLANThermo extends IPSModuleStrict
         },
         {
             "code": 106,
-            "icon": "inactive",
+            "icon": "standby",
             "caption": "Standby – WLANthermo ausgeschaltet oder nicht erreichbar; erneuter Abruf automatisch"
         },
         {
@@ -1839,7 +1856,7 @@ class WLANThermo extends IPSModuleStrict
 <body>
 <main id="grill" aria-label="WLANThermo Grillstation">
   <header class="topbar">
-    <div id="header-brand-column" class="header-brand-column"><div id="brand" class="brand"><span id="brand-default" class="brandmark icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2c1 5-5 5-3 10 2-1 3-3 3-5 4 4 6 6 6 9a7 7 0 0 1-14 0c0-4 3-7 8-14Z"/></svg></span><div id="brand-images" class="brand-images" hidden><img id="brand-image-1" class="brand-image" alt="" hidden><img id="brand-image-2-stack" class="brand-image" alt="" hidden></div><div id="brand-title" class="brand-title"><h1 id="tile-title">Grillstation</h1></div><img id="brand-image-2-after" class="brand-image" alt="" hidden></div><div id="connection-actions" class="top-actions"><span id="connection" class="badge">Warte auf Daten</span><button id="refresh" class="icon-button" type="button" aria-label="Messwerte aktualisieren" title="Messwerte aktualisieren"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12 0l2 5M4 12l2 5a7 7 0 0 0 12 0"/></svg></button></div></div>
+    <div id="header-brand-column" class="header-brand-column"><div id="brand" class="brand"><span id="brand-default" class="brandmark icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2c1 5-5 5-3 10 2-1 3-3 3-5 4 4 6 6 6 9a7 7 0 0 1-14 0c0-4 3-7 8-14Z"/></svg></span><div id="brand-images" class="brand-images" hidden><img id="brand-image-1" class="brand-image" alt="" hidden><img id="brand-image-2-stack" class="brand-image" alt="" hidden></div><div id="brand-title" class="brand-title"><h1 id="tile-title">Grillstation</h1></div><img id="brand-image-2-after" class="brand-image" alt="" hidden></div><div id="connection-actions" class="top-actions"><span id="connection" class="badge">Warte auf Daten</span><button id="refresh" class="icon-button" type="button" aria-label="Messwerte aktualisieren" title="Messwerte aktualisieren"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12 0l2 5M4 12l2 5a7 7 0 0 0 12 0"/></svg></button><button id="target-sound-toggle" class="text-button" type="button" aria-pressed="false" title="Ton in dieser Ansicht aktivieren und testen" hidden>Ton aktivieren</button></div></div>
     <section id="header-temperature" class="header-temperature" aria-label="Grilltemperatur" hidden><div id="header-image-left" class="header-image-slot"></div><div class="header-temperature-main"><div class="header-temperature-copy"><h2 id="header-temperature-name">Grilltemperatur</h2></div><div class="header-temperature-reading"><strong id="header-temperature-value">—</strong><span id="header-temperature-unit">°C</span></div></div><div id="header-image-right" class="header-image-slot"></div></section>
     <div id="header-status" class="header-status"><div id="details" class="header-info-only"><span id="telemetry"></span><span id="updated"></span></div><div id="header-device-line" class="header-device-line"><span id="device"></span><button id="bluetooth" type="button" class="text-button"></button></div><div id="wired-selector" class="wired-selector" hidden><button type="button" aria-expanded="false" aria-controls="wired-toolbar" id="wired-selector-toggle" class="wired-selector-toggle" hidden>Fühler auswählen <span aria-hidden="true">⌄</span></button><div id="wired-toolbar" class="wired-toolbar" role="group" aria-label="Kabelgebundene Fühler ein- und ausblenden" hidden></div></div></div>
   </header>
@@ -1852,6 +1869,8 @@ class WLANThermo extends IPSModuleStrict
   <section id="pitmasters-section" aria-label="Pitmaster"><div class="section-title"><h2>Pitmaster</h2><span class="subtle">Regelung am Mini V3</span></div><div id="pitmasters" class="pitmaster-grid"></div></section>
 
   <div id="mobile-device-info" class="mobile-device-info"></div>
+  <audio id="target-audio" preload="auto" src="data:audio/wav;base64,__WLT_TARGET_AUDIO__"></audio>
+  <p id="target-sound-hint" class="sound-hint" role="status" aria-live="polite" hidden></p>
   <p id="notice" role="status" aria-live="polite" hidden></p>
   <p id="device-error" role="status" hidden></p>
 </main>
@@ -1935,6 +1954,11 @@ class WLANThermo extends IPSModuleStrict
 .touch-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:4px}.touch-keypad button{min-width:0;min-height:44px;padding:6px 2px;font-size:16px;touch-action:manipulation}.touch-keypad button:nth-last-child(2){font-size:11px}.touch-keypad button:hover{border-color:var(--accent)}
 
 .touch-preset-toggle{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0}.touch-preset-list{display:grid;gap:6px;margin-top:8px;max-height:240px;overflow-y:auto;overscroll-behavior:contain}.touch-preset-list button{font-size:12px;min-height:44px;text-align:left;padding:8px;overflow-wrap:anywhere}
+
+/* Lokaler Hinweiston ohne eigenen Dialog oder zusätzliche Statusvariablen. */
+.top-actions{flex-wrap:wrap}#target-sound-toggle[aria-pressed="true"]{color:var(--ok);border-color:var(--ok)}.sound-hint{font-size:12px;line-height:1.5;color:var(--danger);padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--raised)}
+
+#target-audio{display:none}
 ````
 
 ## WLANThermo/tile.js
@@ -1967,6 +1991,65 @@ class WLANThermo extends IPSModuleStrict
     $('notice').textContent = message; $('notice').className = error ? 'error' : ''; $('notice').hidden = !message;
     if (message) noticeTimer = setTimeout(() => { if (generation === noticeGeneration) { $('notice').hidden = true; $('notice').textContent = ''; noticeTimer = null; } }, error ? 8000 : 4000);
   };
+  const soundCycles = new Map();
+  let soundReady = false, soundChecking = false, soundGeneration = 0;
+  function updateSoundControls() {
+    const enabled = state.config?.targetSoundEnabled === true && state.enabled !== false && state.active !== false;
+    const button = $('target-sound-toggle'); button.hidden = !enabled;
+    if (!enabled && (soundReady || soundChecking)) { soundReady = false; soundChecking = false; ++soundGeneration; $('target-audio').pause?.(); }
+    button.disabled = soundChecking || typeof $('target-audio').play !== 'function';
+    button.textContent = soundChecking ? 'Ton wird aktiviert …' : soundReady ? 'Ton an' : 'Ton aktivieren';
+    button.setAttribute('aria-pressed', String(soundReady));
+    button.setAttribute('title', soundReady ? 'Hinweiston in dieser Ansicht ausschalten' : 'Ton in dieser Ansicht aktivieren und testen');
+    if (!enabled) $('target-sound-hint').hidden = true;
+  }
+  function playTargetSound(test = false) {
+    const player = $('target-audio'), generation = ++soundGeneration;
+    if (test) soundChecking = true;
+    const failed = () => {
+      if (generation !== soundGeneration) return;
+      soundReady = false; soundChecking = false;
+      $('target-sound-hint').textContent = 'Ton konnte nicht abgespielt werden. „Ton aktivieren“ erneut antippen; Audiofreigabe und Lautstärke im Browser/IPSView prüfen.';
+      $('target-sound-hint').hidden = false; updateSoundControls();
+    };
+    try {
+      player.volume = Math.max(0, Math.min(1, (state.config?.targetSoundVolume ?? 60) / 100));
+      player.pause?.(); player.currentTime = 0;
+      const attempt = player.play();
+      Promise.resolve(attempt).then(() => {
+        if (generation !== soundGeneration) return;
+        if (test) { soundReady = true; announce('Hinweiston ist für diese geöffnete Ansicht aktiviert.'); }
+        soundChecking = false; $('target-sound-hint').hidden = true; updateSoundControls();
+      }).catch(failed);
+    } catch (error) { failed(); }
+    updateSoundControls();
+  }
+  function monitorTargetSound(channels) {
+    updateSoundControls();
+    if (state.config?.targetSoundEnabled !== true || state.enabled === false || state.active === false) { soundCycles.clear(); return; }
+    const observed = channels.filter(ch => typeof ch.soundKey === 'string' && ch.soundKey !== '');
+    for (const [number] of soundCycles) if (!observed.some(ch => ch.number === number)) soundCycles.delete(number);
+    const now = Number(state.lastUpdate), reached = [];
+    if (!Number.isFinite(now) || now <= 0) return;
+    for (const ch of observed) {
+      let cycle = soundCycles.get(ch.number);
+      if (!cycle || cycle.key !== ch.soundKey || now - cycle.lastSeen > Math.max(90, (state.config?.pollSeconds || 10) * 3)) {
+        // Bereits erreichte Ziele beim Öffnen, Quell-/Zielwechsel oder nach Datenlücke nicht nachträglich abspielen.
+        soundCycles.set(ch.number, {key:ch.soundKey, fired:ch.targetReached === true, lastSeen:now, coolSince:null}); continue;
+      }
+      if (now <= cycle.lastSeen) continue;
+      cycle.lastSeen = now;
+      if (ch.soundReset === true) {
+        if (cycle.coolSince === null) cycle.coolSince = now;
+        if (now - cycle.coolSince >= 300) cycle.fired = false;
+      } else cycle.coolSince = null;
+      if (ch.targetReached === true && !cycle.fired) {
+        cycle.fired = true;
+        if (soundReady) reached.push((ch.displayName || ch.probeName || ch.name) + ' · ' + fmt(ch.temperature) + ' ' + state.unit);
+      }
+    }
+    if (reached.length) { announce('Kerntemperatur erreicht: ' + reached.join(', ')); playTargetSound(); }
+  }
   const fraction = ch => state.config?.forecast !== false && Number.isFinite(ch.forecast?.progress) ? ch.forecast.progress : ch.valid && Number.isFinite(ch.max) && ch.max > 0 ? Math.max(0, Math.min(1, ch.temperature / ch.max)) : 0;
   const aboveMaximum = ch => ch.valid && Number.isFinite(ch.max) && ch.temperature > ch.max;
   const forecastIsRunning = ch => ch.valid && ch.forecast?.status === 'estimated' && ch.temperature < ch.max;
@@ -2144,6 +2227,7 @@ class WLANThermo extends IPSModuleStrict
     $('connection').classList.toggle('online', Boolean(active && state.online));
     const channels = active && state.online ? (state.channels || []).filter(ch => ch.valid === true && Number.isFinite(ch.temperature) && ch.temperature !== 999) : [];
     const wired = active && state.online ? state.wiredChannels || [] : [];
+    monitorTargetSound(channels);
     for (const [number, ui] of wiredButtons) if (!wired.some(ch => ch.number === number)) { ui.button.remove(); wiredButtons.delete(number); }
     for (const ch of wired) {
       let ui = wiredButtons.get(ch.number);
@@ -2329,6 +2413,11 @@ class WLANThermo extends IPSModuleStrict
   };
   $('wired-selector-toggle').addEventListener('click', () => { if (wiredMenuMode) { wiredMenuOpen = !wiredMenuOpen; render(); } });
   $('wired-selector').addEventListener('keydown', event => { if (event.key === 'Escape' && wiredMenuMode && wiredMenuOpen) { wiredMenuOpen = false; render(); $('wired-selector-toggle').focus(); } });
+  $('target-sound-toggle').addEventListener('click', () => {
+    if (state.config?.targetSoundEnabled !== true || state.enabled === false || state.active === false || soundChecking) return;
+    if (soundReady) { soundReady = false; ++soundGeneration; $('target-audio').pause?.(); updateSoundControls(); }
+    else playTargetSound(true);
+  });
   $('refresh').addEventListener('click', () => send('refresh'));
   $('bluetooth').addEventListener('click', () => send('bluetooth', {enabled:!state.bluetooth}));
   try { window.handleMessage(JSON.parse($('initial-state').textContent)); } catch (error) { announce('Initiale Kacheldaten fehlen.', true); }
@@ -2891,7 +2980,7 @@ trait WLTVisualization
             $channels[] = ['number' => $ch['number'], 'name' => (string) $ch['name'], 'displayName' => $names[$ch['number']] ?? '', 'temperature' => $valid ? (float) $ch['temp'] : null,
                 'targetAlert' => $this->ReadPropertyBoolean('TargetWarningEnabled') ? $this->targetAlertLevel($ch, $data, $settings) : '', 'valid' => $valid, 'wireless' => $wireless, 'max' => $ch['max'] ?? null, 'selectedPreset' => $this->rememberedPreset($ch, $data['system']['unit'] ?? 'C'),
                 'forecast' => $this->channelForecast($ch, ($data['system']['unit'] ?? 'C')),
-                'alarm' => $ch['alarm'] ?? 0, 'outOfRange' => $valid && isset($ch['max']) && $ch['temp'] > $ch['max']] + ($meater[$ch['number']] ?? []);
+                'alarm' => $ch['alarm'] ?? 0, 'outOfRange' => $valid && isset($ch['max']) && $ch['temp'] > $ch['max']] + ($meater[$ch['number']] ?? []) + $this->targetSoundData($ch, $data, $settings);
         }
         $bt = $this->cached('BluetoothData');
         return ['version' => 1, 'enabled' => $this->ReadPropertyBoolean('TileEnabled'), 'online' => $online,
@@ -2906,7 +2995,7 @@ trait WLTVisualization
             'rssi' => $this->ReadPropertyBoolean('TileDetails') ? ($data['system']['rssi'] ?? null) : null,
             'canRefresh' => $this->ReadPropertyBoolean('Active'),
             'canWrite' => $online && $this->ReadPropertyBoolean('TileControls') && $this->ReadPropertyBoolean('AllowWrite'),
-            'config' => ['alertBlink' => $this->ReadPropertyBoolean('TargetWarningBlink'), 'brandImages' => $images, 'brandLayout' => $this->ReadPropertyString('TileBrandLayout'), 'corePresets' => $presets, 'title' => trim($this->ReadPropertyString('TileTitle')) ?: 'Grillstation',
+            'config' => ['pollSeconds'=>$this->ReadPropertyInteger('Interval'), 'targetSoundEnabled'=>$this->ReadPropertyBoolean('TargetSoundEnabled'), 'targetSoundVolume'=>$this->ReadPropertyInteger('TargetSoundVolume'), 'alertBlink' => $this->ReadPropertyBoolean('TargetWarningBlink'), 'brandImages' => $images, 'brandLayout' => $this->ReadPropertyString('TileBrandLayout'), 'corePresets' => $presets, 'title' => trim($this->ReadPropertyString('TileTitle')) ?: 'Grillstation',
                 'headerEnabled' => $this->ReadPropertyBoolean('TileHeaderEnabled'), 'headerChannel' => $this->ReadPropertyInteger('TileHeaderChannel'),
                 'headerName' => trim($this->ReadPropertyString('TileHeaderName')) ?: 'Grilltemperatur',
                 'theme' => in_array($this->ReadPropertyString('TileTheme'), ['auto', 'light', 'dark'], true) ? $this->ReadPropertyString('TileTheme') : 'auto',
@@ -2926,6 +3015,7 @@ trait WLTVisualization
         return strtr(file_get_contents(__DIR__ . '/../WLANThermo/module.html'), [
             '/*WLT_CSS*/' => file_get_contents(__DIR__ . '/../WLANThermo/tile.css'),
             '/*WLT_JS*/' => file_get_contents(__DIR__ . '/../WLANThermo/tile.js'),
+            '__WLT_TARGET_AUDIO__' => base64_encode(file_get_contents(__DIR__ . '/../WLANThermo/target-alert.wav')),
             '__WLT_INITIAL__' => $json]);
     }
 
@@ -3208,6 +3298,8 @@ trait WLTNotifications
         $this->RegisterPropertyBoolean('TargetWarningEnabled', true);
         $this->RegisterPropertyBoolean('TargetWarningBlink', false);
         $this->RegisterPropertyInteger('TargetWarningLeadTenths', 10);
+        $this->RegisterPropertyBoolean('TargetSoundEnabled', true);
+        $this->RegisterPropertyInteger('TargetSoundVolume', 60);
         $this->RegisterPropertyBoolean('PushoverEnabled', false);
         $this->RegisterPropertyString('PushoverToken', '');
         $this->RegisterPropertyString('PushoverUser', '');
@@ -3224,6 +3316,7 @@ trait WLTNotifications
         $this->tileChannelSelection();
         $this->tileChannelNames();
         if (!in_array($this->ReadPropertyInteger('TargetWarningLeadTenths'), [0,5,10,20], true)) { throw new InvalidArgumentException('Ungültiger Temperaturvorlauf.'); }
+        WLTApi::integer($this->ReadPropertyInteger('TargetSoundVolume'), 0, 100);
         if ($this->ReadPropertyBoolean('PushoverEnabled')) {
             foreach (['PushoverToken','PushoverUser'] as $property) {
                 if (!preg_match('/^[A-Za-z0-9]{30}$/D', $this->ReadPropertyString($property))) { throw new InvalidArgumentException('Pushover: gültigen App-Token und User-/Gruppenschlüssel eintragen.'); }
@@ -3237,17 +3330,36 @@ trait WLTNotifications
     }
 
     /** Ausschließlich aktuelle, freigegebene Kern-/Einzelfühler; Kopf- und MEATER-Garraum ausgeschlossen. */
-    private function targetAlertLevel(array $channel, array $data, array $settings): string
+    private function targetAlertEligible(array $channel, array $data, array $settings): bool
     {
         $number = $channel['number'];
-        if (!$this->channelIsWireless($channel, $settings) && !$this->wiredChannelVisible((int) $number)) { return ''; }
+        if (!$this->channelIsWireless($channel, $settings) && !$this->wiredChannelVisible((int) $number)) { return false; }
         if (!$this->channelHasValidTemperature($channel, $settings) || !($this->tileChannelSelection()[$number] ?? true) ||
             ($this->ReadPropertyBoolean('TileHeaderEnabled') && $number === $this->ReadPropertyInteger('TileHeaderChannel')) ||
             ($this->meaterMetadata($data, $settings)[$number]['sensorRole'] ?? '') === 'ambient' ||
-            !isset($channel['max']) || !is_numeric($channel['max']) || !is_finite((float) $channel['max'])) { return ''; }
+            !isset($channel['max']) || !is_numeric($channel['max']) || !is_finite((float) $channel['max'])) { return false; }
+        return true;
+    }
+
+    private function targetAlertLevel(array $channel, array $data, array $settings): string
+    {
+        if (!$this->targetAlertEligible($channel, $data, $settings)) { return ''; }
         $lead = $this->ReadPropertyInteger('TargetWarningLeadTenths') / 10 * (($data['system']['unit'] ?? 'C') === 'F' ? 1.8 : 1);
         if ($channel['temp'] >= $channel['max']) { return 'reached'; }
         return $lead > 0 && $channel['temp'] >= $channel['max'] - $lead ? 'near' : '';
+    }
+
+    /** Reine lokale Visu-Meldung; unabhängig von roter Anzeige und Pushover. */
+    private function targetSoundData(array $channel, array $data, array $settings): array
+    {
+        if (!$this->ReadPropertyBoolean('TargetSoundEnabled') || !$this->targetAlertEligible($channel, $data, $settings)) {
+            return ['soundKey'=>'', 'targetReached'=>false, 'soundReset'=>false];
+        }
+        $scale = ($data['system']['unit'] ?? 'C') === 'F' ? 1.8 : 1;
+        return ['soundKey'=>hash('sha256', WLTApi::encode([$this->ReadPropertyString('Host'), $channel['number'],
+            $channel['name'], $channel['typ'] ?? null, (float) $channel['max'], $data['system']['unit'] ?? 'C'])),
+            'targetReached'=>$channel['temp'] >= $channel['max'],
+            'soundReset'=>$channel['temp'] <= $channel['max'] - 2 * $scale];
     }
 
     protected function notificationTime(): int { return time(); }
@@ -3362,6 +3474,16 @@ Beispiel für einen neuen Chat:
 > Bitte öffne https://github.com/schrotto/WLANThermo-Symcon und lies AGENTS.md sowie WEITERENTWICKLUNG.md. Wir wollen das bestehende Modul weiterentwickeln. Meine gewünschte Änderung ist: …
 
 Die [Entwicklungsvorlage V2](MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md) ist ebenfalls enthalten. Auf dauerhaften Benutzerauftrag wird der geprüfte Stand nach jeder abgeschlossenen Projektänderung auf GitHub gesichert; die Vorgehensweise steht in AGENTS.md. `.github/workflows/ci.yml` definiert automatische Prüfungen. Persönliche Symcon-Konfiguration und Zugangsdaten separat über die eigene Symcon-Sicherung erhalten. Frühere Hinweise zur lediglich vorbereiteten GitHub-Veröffentlichung beschreiben den damaligen Entwicklungsstand; maßgeblich sind jetzt dieses Repository und seine Commit-Historie.
+
+## Version 1.12.0: Aktive Warteinstanz und lokaler Zieltemperaturton
+
+Bei ausgeschaltetem oder vorübergehend nicht erreichbarem WLANthermo bleibt die Modulinstanz aktiv (Status 102), damit kein Standby-Ausrufezeichen erscheint. Die Geräteverfügbarkeit bleibt getrennt: „Gerät erreichbar“ ist Nein, Messwerte sind ungültig und Gerätebedienungen gesperrt. Die Kachel zeigt weiterhin Standby und den Erreichbarkeitshinweis. Konfigurations-, Authentifizierungs- und Protokollfehler bleiben echte Fehler.
+
+Die Instanz bietet unter den Temperaturwarnungen einen abschaltbaren Visu-Hinweiston mit einstellbarer Lautstärke. In jeder geöffneten Kachel einmal **„Ton aktivieren“** anklicken: Dabei wird der Ton getestet. Anschließend ertönt beim nächsten beobachteten Erreichen der Obergrenze eines gültigen Kern-/Einzelfühlers ein kurzer Hinweis. Der Ton ist als lokale WAV-Datei direkt in der HTML-SDK-Kachel eingebettet; keine zusätzliche Variable, kein externer Audioabruf und kein Pushover-Konto erforderlich. Kopfkanal und MEATER-Garraum bleiben ausgeschlossen. Der Ton arbeitet unabhängig von der roten Warnanzeige und den Pushover-Einstellungen.
+
+Kein Ton bei jedem Polling oder kurzem Pendeln um das Ziel. Ein neuer Heizvorgang wird nach fünf Minuten fortlaufender Messungen mindestens 2 °C unter dem Ziel wieder freigegeben (entsprechend 3,6 °F). Bereits erreichte Ziele beim Öffnen, nach Ziel-/Quellenwechsel, Wiederverbinden oder einer zu großen Datenlücke werden nicht nachträglich abgespielt. Gleichzeitige Zielerreichungen werden zu einem Ton zusammengefasst. Ausschalten über „Ton an“ oder die Instanzoption ist jederzeit möglich.
+
+Die Wiedergabe erfolgt nur auf dem Gerät mit geöffneter Ansicht. Browser und IPSView-Webansichten können Audio beschränken; nach Neuöffnung gegebenenfalls erneut aktivieren. Bei einer abgewiesenen Wiedergabe zeigt die Kachel einen Hinweis statt Audiofreigabe vorzutäuschen. Hintergrundbetrieb, gesperrte Displays und IPSView-Geräte sind gesondert zu prüfen. Siehe [Browser-Autoplay-Regeln](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay) und [Symcon-Statuscodes](https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/konfigurationsformulare/statusmeldung/).
 
 ## Version 1.11.9: Ziffernblock mit drei Tasten pro Zeile
 
@@ -3927,6 +4049,9 @@ Dieses Repository enthält ein bestehendes IP-Symcon-Modul. Arbeite auf dem aktu
 
 ## Bewährte Bedienung erhalten
 
+- Ab Version 1.12.0: Nicht erreichbares Gerät lässt die pollende Instanz aktiv (102); Online-/Gültigkeitsflags bleiben falsch und Schreibaktionen gesperrt. Echte Fehler nicht verbergen.
+- Visu-Zielton benötigt explizite Freigabe pro geöffneter Ansicht. Nur beobachtete Zielübergänge melden, keine alten Alarme nach Öffnen/Quellwechsel/Wiederverbinden. Audiofehler sichtbar behandeln; IPSView-/Browser-Unterstützung nicht ungeprüft zusagen.
+
 - Schmale Ansicht: Kopftemperatur links und Fühlerauswahl daneben; Verbindung/Aktualisieren und Geräteinfos unten. Unter 401 px obere Bereiche untereinander.
 - Breite Ansicht: Titel/Verbindung links, Temperatur zur Gesamtansicht mittig, Geräteinfos/Fühlerauswahl rechts.
 - Fühlerauswahl muss bereits nach dem Öffnen bedienbar sein, ohne vorherige Größenänderung. Keine verdeckten Klickflächen.
@@ -3951,7 +4076,7 @@ python3 tests/http_transport.py php
 
 Für reine Textänderungen genügen passende Dokument-/Linkprüfungen. Keine persönlichen temporären Programmpfade als Voraussetzung festschreiben.
 
-Zuletzt dokumentiert: 302 PHP-Assertions und 132 JS-DOM-Vertragsprüfungen. Aktuelle Zahlen nach Ausführung verwenden. DOM-Tests beweisen kein gerendertes Browserlayout; Symcon-/IPSView-, Android-Vollbild- und Hardwareprüfungen gesondert kennzeichnen. Fehlende SDK-Konstanten nicht in Testdoubles künstlich ergänzen und damit Neuinstallationsfehler verdecken.
+Zuletzt dokumentiert: 312 PHP-Assertions und 147 JS-DOM-Vertragsprüfungen. Aktuelle Zahlen nach Ausführung verwenden. DOM-Tests beweisen kein gerendertes Browserlayout; Symcon-/IPSView-, Android-Vollbild- und Hardwareprüfungen gesondert kennzeichnen. Fehlende SDK-Konstanten nicht in Testdoubles künstlich ergänzen und damit Neuinstallationsfehler verdecken.
 
 ## GitHub-Sicherung nach jeder Änderung
 
@@ -4007,6 +4132,10 @@ Der oben verlinkte Commit ist der unveränderte Modul-Ausgangsstand. Spätere Ü
 Dauerhafter Benutzerauftrag: Codex sichert ab jetzt nach jeder abgeschlossenen Projektänderung den geprüften aktuellen Stand auf GitHub und kontrolliert den Upload. Dafür ist keine erneute Freigabe nötig, sofern für die konkrete Aufgabe nichts anderes angeordnet wird. Die verbindliche Vorgehensweise steht in AGENTS.md. Bei fehlgeschlagener Sicherung muss ausdrücklich auf den noch ausstehenden Upload hingewiesen werden.
 
 Dies ist keine Hintergrundsynchronisation beliebiger lokaler Dateien. Auf einem neuen Rechner vorzugsweise eine frische Git-Arbeitskopie aus dem Repository anlegen.
+
+## Aktueller Modulstand
+
+Version **1.12.0, Build 32** ergänzt eine aktive Pollinginstanz bei nicht erreichbarem Gerät und einen abschaltbaren Visu-Zielton mit Lautstärke. Erreichbarkeit/Schreibsperren bleiben getrennt. In der geöffneten Kachel „Ton aktivieren“ anklicken; keine alten Zielalarme nach Öffnen/Wiederverbinden. 312 PHP- und 147 JS-Vertragsprüfungen erfolgreich. Der oben verlinkte Commit 1.11.9 bleibt ein historischer Ausgangspunkt; für neue Änderungen den aktuellen main-Stand verwenden.
 
 ## Was bereits funktioniert
 
@@ -4795,3 +4924,6 @@ Beispiel für einen späteren Auftrag:
 [HIER MEINE NEUE MODULIDEE EINFÜGEN]
 ````
 
+## WLANThermo/target-alert.wav
+
+Lokaler Sound-generierter Hinweiston (mono PCM16, 16 kHz, 1,2 s), direkt im Paket enthalten. SHA256: 503b985c4fa0a12bcac267f3c33f645f1231b7348e9b45a66506123f7bd37046

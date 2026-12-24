@@ -1,4 +1,4 @@
-# Veröffentlichung – WLANThermo 1.11.9
+# Veröffentlichung – WLANThermo 1.12.0
 
 Das öffentliche Repository ist unter [schrotto/WLANThermo-Symcon](https://github.com/schrotto/WLANThermo-Symcon) verfügbar. Es enthält Quellcode, Tests und die Fortsetzungsunterlagen für Codex. Ein Symcon-Store-Eintrag wurde durch diese Repository-Übergabe nicht veröffentlicht. Bibliotheks- und Modul-GUIDs bleiben unverändert.
 
@@ -76,3 +76,5 @@ Version 1.11.7 ergänzt die schmale Kopfansicht mit Geräteinfos am Ende und eig
 Version 1.11.8 verschiebt Verbindung/Aktualisieren in schmaler Ansicht nach unten, Kopftemperatur nach links und Fühlerauswahl daneben. Desktop-Anordnung bleibt bei großer Breite erhalten. 302 PHP-/132 JavaScript-Vertragsprüfungen erfolgreich; Zielclientlayout offen.
 
 Version 1.11.9 korrigiert den Touch-Ziffernblock auf drei nebeneinanderliegende Tasten pro Zeile durch Begrenzung der Formularbutton-CSS-Regeln.
+
+Version 1.12.0 ergänzt einen eingebetteten, bewusst aktivierbaren Visu-Zielton und eine aktive Instanz im normalen Wartebetrieb. Geräteverfügbarkeit und echte Fehler bleiben getrennt. 312 PHP-/147 JavaScript-Vertragsprüfungen erfolgreich; IPSView-/Audioausgabe am Zielgerät gesondert prüfen.

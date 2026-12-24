@@ -12,6 +12,16 @@ Beispiel für einen neuen Chat:
 
 Die [Entwicklungsvorlage V2](MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md) ist ebenfalls enthalten. Auf dauerhaften Benutzerauftrag wird der geprüfte Stand nach jeder abgeschlossenen Projektänderung auf GitHub gesichert; die Vorgehensweise steht in AGENTS.md. `.github/workflows/ci.yml` definiert automatische Prüfungen. Persönliche Symcon-Konfiguration und Zugangsdaten separat über die eigene Symcon-Sicherung erhalten. Frühere Hinweise zur lediglich vorbereiteten GitHub-Veröffentlichung beschreiben den damaligen Entwicklungsstand; maßgeblich sind jetzt dieses Repository und seine Commit-Historie.
 
+## Version 1.12.0: Aktive Warteinstanz und lokaler Zieltemperaturton
+
+Bei ausgeschaltetem oder vorübergehend nicht erreichbarem WLANthermo bleibt die Modulinstanz aktiv (Status 102), damit kein Standby-Ausrufezeichen erscheint. Die Geräteverfügbarkeit bleibt getrennt: „Gerät erreichbar“ ist Nein, Messwerte sind ungültig und Gerätebedienungen gesperrt. Die Kachel zeigt weiterhin Standby und den Erreichbarkeitshinweis. Konfigurations-, Authentifizierungs- und Protokollfehler bleiben echte Fehler.
+
+Die Instanz bietet unter den Temperaturwarnungen einen abschaltbaren Visu-Hinweiston mit einstellbarer Lautstärke. In jeder geöffneten Kachel einmal **„Ton aktivieren“** anklicken: Dabei wird der Ton getestet. Anschließend ertönt beim nächsten beobachteten Erreichen der Obergrenze eines gültigen Kern-/Einzelfühlers ein kurzer Hinweis. Der Ton ist als lokale WAV-Datei direkt in der HTML-SDK-Kachel eingebettet; keine zusätzliche Variable, kein externer Audioabruf und kein Pushover-Konto erforderlich. Kopfkanal und MEATER-Garraum bleiben ausgeschlossen. Der Ton arbeitet unabhängig von der roten Warnanzeige und den Pushover-Einstellungen.
+
+Kein Ton bei jedem Polling oder kurzem Pendeln um das Ziel. Ein neuer Heizvorgang wird nach fünf Minuten fortlaufender Messungen mindestens 2 °C unter dem Ziel wieder freigegeben (entsprechend 3,6 °F). Bereits erreichte Ziele beim Öffnen, nach Ziel-/Quellenwechsel, Wiederverbinden oder einer zu großen Datenlücke werden nicht nachträglich abgespielt. Gleichzeitige Zielerreichungen werden zu einem Ton zusammengefasst. Ausschalten über „Ton an“ oder die Instanzoption ist jederzeit möglich.
+
+Die Wiedergabe erfolgt nur auf dem Gerät mit geöffneter Ansicht. Browser und IPSView-Webansichten können Audio beschränken; nach Neuöffnung gegebenenfalls erneut aktivieren. Bei einer abgewiesenen Wiedergabe zeigt die Kachel einen Hinweis statt Audiofreigabe vorzutäuschen. Hintergrundbetrieb, gesperrte Displays und IPSView-Geräte sind gesondert zu prüfen. Siehe [Browser-Autoplay-Regeln](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay) und [Symcon-Statuscodes](https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/konfigurationsformulare/statusmeldung/).
+
 ## Version 1.11.9: Ziffernblock mit drei Tasten pro Zeile
 
 Die Touch-Eingabe zeigt 1–2–3, 4–5–6 und 7–8–9 nebeneinander. Darunter folgen ± / 0 / Löschen sowie −1 / Fertig / +1. Eine zu weit gefasste CSS-Regel für den Übernehmen-Button hatte auch die Zifferntasten über alle drei Spalten gespannt. Die Regel gilt jetzt nur für den direkten Formularbutton; die Zifferntasten behalten das vorhandene Dreispaltenraster und ihre größere Schrift.

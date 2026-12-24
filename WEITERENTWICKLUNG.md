@@ -30,6 +30,10 @@ Dauerhafter Benutzerauftrag: Codex sichert ab jetzt nach jeder abgeschlossenen P
 
 Dies ist keine Hintergrundsynchronisation beliebiger lokaler Dateien. Auf einem neuen Rechner vorzugsweise eine frische Git-Arbeitskopie aus dem Repository anlegen.
 
+## Aktueller Modulstand
+
+Version **1.12.0, Build 32** ergänzt eine aktive Pollinginstanz bei nicht erreichbarem Gerät und einen abschaltbaren Visu-Zielton mit Lautstärke. Erreichbarkeit/Schreibsperren bleiben getrennt. In der geöffneten Kachel „Ton aktivieren“ anklicken; keine alten Zielalarme nach Öffnen/Wiederverbinden. 312 PHP- und 147 JS-Vertragsprüfungen erfolgreich. Der oben verlinkte Commit 1.11.9 bleibt ein historischer Ausgangspunkt; für neue Änderungen den aktuellen main-Stand verwenden.
+
 ## Was bereits funktioniert
 
 Die Benutzerbestätigung zu 1.11.8 bestätigt das angepasste Layout. 1.11.9 korrigiert anschließend die dreispaltige Darstellung des Touch-Ziffernblocks; dessen Zielgerätedarstellung war beim Abgleich noch nicht ausdrücklich bestätigt.

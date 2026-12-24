@@ -11,6 +11,8 @@ trait WLTNotifications
         $this->RegisterPropertyBoolean('TargetWarningEnabled', true);
         $this->RegisterPropertyBoolean('TargetWarningBlink', false);
         $this->RegisterPropertyInteger('TargetWarningLeadTenths', 10);
+        $this->RegisterPropertyBoolean('TargetSoundEnabled', true);
+        $this->RegisterPropertyInteger('TargetSoundVolume', 60);
         $this->RegisterPropertyBoolean('PushoverEnabled', false);
         $this->RegisterPropertyString('PushoverToken', '');
         $this->RegisterPropertyString('PushoverUser', '');
@@ -27,6 +29,7 @@ trait WLTNotifications
         $this->tileChannelSelection();
         $this->tileChannelNames();
         if (!in_array($this->ReadPropertyInteger('TargetWarningLeadTenths'), [0,5,10,20], true)) { throw new InvalidArgumentException('Ungültiger Temperaturvorlauf.'); }
+        WLTApi::integer($this->ReadPropertyInteger('TargetSoundVolume'), 0, 100);
         if ($this->ReadPropertyBoolean('PushoverEnabled')) {
             foreach (['PushoverToken','PushoverUser'] as $property) {
                 if (!preg_match('/^[A-Za-z0-9]{30}$/D', $this->ReadPropertyString($property))) { throw new InvalidArgumentException('Pushover: gültigen App-Token und User-/Gruppenschlüssel eintragen.'); }
@@ -40,17 +43,36 @@ trait WLTNotifications
     }
 
     /** Ausschließlich aktuelle, freigegebene Kern-/Einzelfühler; Kopf- und MEATER-Garraum ausgeschlossen. */
-    private function targetAlertLevel(array $channel, array $data, array $settings): string
+    private function targetAlertEligible(array $channel, array $data, array $settings): bool
     {
         $number = $channel['number'];
-        if (!$this->channelIsWireless($channel, $settings) && !$this->wiredChannelVisible((int) $number)) { return ''; }
+        if (!$this->channelIsWireless($channel, $settings) && !$this->wiredChannelVisible((int) $number)) { return false; }
         if (!$this->channelHasValidTemperature($channel, $settings) || !($this->tileChannelSelection()[$number] ?? true) ||
             ($this->ReadPropertyBoolean('TileHeaderEnabled') && $number === $this->ReadPropertyInteger('TileHeaderChannel')) ||
             ($this->meaterMetadata($data, $settings)[$number]['sensorRole'] ?? '') === 'ambient' ||
-            !isset($channel['max']) || !is_numeric($channel['max']) || !is_finite((float) $channel['max'])) { return ''; }
+            !isset($channel['max']) || !is_numeric($channel['max']) || !is_finite((float) $channel['max'])) { return false; }
+        return true;
+    }
+
+    private function targetAlertLevel(array $channel, array $data, array $settings): string
+    {
+        if (!$this->targetAlertEligible($channel, $data, $settings)) { return ''; }
         $lead = $this->ReadPropertyInteger('TargetWarningLeadTenths') / 10 * (($data['system']['unit'] ?? 'C') === 'F' ? 1.8 : 1);
         if ($channel['temp'] >= $channel['max']) { return 'reached'; }
         return $lead > 0 && $channel['temp'] >= $channel['max'] - $lead ? 'near' : '';
+    }
+
+    /** Reine lokale Visu-Meldung; unabhängig von roter Anzeige und Pushover. */
+    private function targetSoundData(array $channel, array $data, array $settings): array
+    {
+        if (!$this->ReadPropertyBoolean('TargetSoundEnabled') || !$this->targetAlertEligible($channel, $data, $settings)) {
+            return ['soundKey'=>'', 'targetReached'=>false, 'soundReset'=>false];
+        }
+        $scale = ($data['system']['unit'] ?? 'C') === 'F' ? 1.8 : 1;
+        return ['soundKey'=>hash('sha256', WLTApi::encode([$this->ReadPropertyString('Host'), $channel['number'],
+            $channel['name'], $channel['typ'] ?? null, (float) $channel['max'], $data['system']['unit'] ?? 'C'])),
+            'targetReached'=>$channel['temp'] >= $channel['max'],
+            'soundReset'=>$channel['temp'] <= $channel['max'] - 2 * $scale];
     }
 
     protected function notificationTime(): int { return time(); }

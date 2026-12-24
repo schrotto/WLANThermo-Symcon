@@ -19,6 +19,9 @@ Dieses Repository enthält ein bestehendes IP-Symcon-Modul. Arbeite auf dem aktu
 
 ## Bewährte Bedienung erhalten
 
+- Ab Version 1.12.0: Nicht erreichbares Gerät lässt die pollende Instanz aktiv (102); Online-/Gültigkeitsflags bleiben falsch und Schreibaktionen gesperrt. Echte Fehler nicht verbergen.
+- Visu-Zielton benötigt explizite Freigabe pro geöffneter Ansicht. Nur beobachtete Zielübergänge melden, keine alten Alarme nach Öffnen/Quellwechsel/Wiederverbinden. Audiofehler sichtbar behandeln; IPSView-/Browser-Unterstützung nicht ungeprüft zusagen.
+
 - Schmale Ansicht: Kopftemperatur links und Fühlerauswahl daneben; Verbindung/Aktualisieren und Geräteinfos unten. Unter 401 px obere Bereiche untereinander.
 - Breite Ansicht: Titel/Verbindung links, Temperatur zur Gesamtansicht mittig, Geräteinfos/Fühlerauswahl rechts.
 - Fühlerauswahl muss bereits nach dem Öffnen bedienbar sein, ohne vorherige Größenänderung. Keine verdeckten Klickflächen.
@@ -43,7 +46,7 @@ python3 tests/http_transport.py php
 
 Für reine Textänderungen genügen passende Dokument-/Linkprüfungen. Keine persönlichen temporären Programmpfade als Voraussetzung festschreiben.
 
-Zuletzt dokumentiert: 302 PHP-Assertions und 132 JS-DOM-Vertragsprüfungen. Aktuelle Zahlen nach Ausführung verwenden. DOM-Tests beweisen kein gerendertes Browserlayout; Symcon-/IPSView-, Android-Vollbild- und Hardwareprüfungen gesondert kennzeichnen. Fehlende SDK-Konstanten nicht in Testdoubles künstlich ergänzen und damit Neuinstallationsfehler verdecken.
+Zuletzt dokumentiert: 312 PHP-Assertions und 147 JS-DOM-Vertragsprüfungen. Aktuelle Zahlen nach Ausführung verwenden. DOM-Tests beweisen kein gerendertes Browserlayout; Symcon-/IPSView-, Android-Vollbild- und Hardwareprüfungen gesondert kennzeichnen. Fehlende SDK-Konstanten nicht in Testdoubles künstlich ergänzen und damit Neuinstallationsfehler verdecken.
 
 ## GitHub-Sicherung nach jeder Änderung
 

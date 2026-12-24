@@ -25,6 +25,65 @@
     $('notice').textContent = message; $('notice').className = error ? 'error' : ''; $('notice').hidden = !message;
     if (message) noticeTimer = setTimeout(() => { if (generation === noticeGeneration) { $('notice').hidden = true; $('notice').textContent = ''; noticeTimer = null; } }, error ? 8000 : 4000);
   };
+  const soundCycles = new Map();
+  let soundReady = false, soundChecking = false, soundGeneration = 0;
+  function updateSoundControls() {
+    const enabled = state.config?.targetSoundEnabled === true && state.enabled !== false && state.active !== false;
+    const button = $('target-sound-toggle'); button.hidden = !enabled;
+    if (!enabled && (soundReady || soundChecking)) { soundReady = false; soundChecking = false; ++soundGeneration; $('target-audio').pause?.(); }
+    button.disabled = soundChecking || typeof $('target-audio').play !== 'function';
+    button.textContent = soundChecking ? 'Ton wird aktiviert …' : soundReady ? 'Ton an' : 'Ton aktivieren';
+    button.setAttribute('aria-pressed', String(soundReady));
+    button.setAttribute('title', soundReady ? 'Hinweiston in dieser Ansicht ausschalten' : 'Ton in dieser Ansicht aktivieren und testen');
+    if (!enabled) $('target-sound-hint').hidden = true;
+  }
+  function playTargetSound(test = false) {
+    const player = $('target-audio'), generation = ++soundGeneration;
+    if (test) soundChecking = true;
+    const failed = () => {
+      if (generation !== soundGeneration) return;
+      soundReady = false; soundChecking = false;
+      $('target-sound-hint').textContent = 'Ton konnte nicht abgespielt werden. „Ton aktivieren“ erneut antippen; Audiofreigabe und Lautstärke im Browser/IPSView prüfen.';
+      $('target-sound-hint').hidden = false; updateSoundControls();
+    };
+    try {
+      player.volume = Math.max(0, Math.min(1, (state.config?.targetSoundVolume ?? 60) / 100));
+      player.pause?.(); player.currentTime = 0;
+      const attempt = player.play();
+      Promise.resolve(attempt).then(() => {
+        if (generation !== soundGeneration) return;
+        if (test) { soundReady = true; announce('Hinweiston ist für diese geöffnete Ansicht aktiviert.'); }
+        soundChecking = false; $('target-sound-hint').hidden = true; updateSoundControls();
+      }).catch(failed);
+    } catch (error) { failed(); }
+    updateSoundControls();
+  }
+  function monitorTargetSound(channels) {
+    updateSoundControls();
+    if (state.config?.targetSoundEnabled !== true || state.enabled === false || state.active === false) { soundCycles.clear(); return; }
+    const observed = channels.filter(ch => typeof ch.soundKey === 'string' && ch.soundKey !== '');
+    for (const [number] of soundCycles) if (!observed.some(ch => ch.number === number)) soundCycles.delete(number);
+    const now = Number(state.lastUpdate), reached = [];
+    if (!Number.isFinite(now) || now <= 0) return;
+    for (const ch of observed) {
+      let cycle = soundCycles.get(ch.number);
+      if (!cycle || cycle.key !== ch.soundKey || now - cycle.lastSeen > Math.max(90, (state.config?.pollSeconds || 10) * 3)) {
+        // Bereits erreichte Ziele beim Öffnen, Quell-/Zielwechsel oder nach Datenlücke nicht nachträglich abspielen.
+        soundCycles.set(ch.number, {key:ch.soundKey, fired:ch.targetReached === true, lastSeen:now, coolSince:null}); continue;
+      }
+      if (now <= cycle.lastSeen) continue;
+      cycle.lastSeen = now;
+      if (ch.soundReset === true) {
+        if (cycle.coolSince === null) cycle.coolSince = now;
+        if (now - cycle.coolSince >= 300) cycle.fired = false;
+      } else cycle.coolSince = null;
+      if (ch.targetReached === true && !cycle.fired) {
+        cycle.fired = true;
+        if (soundReady) reached.push((ch.displayName || ch.probeName || ch.name) + ' · ' + fmt(ch.temperature) + ' ' + state.unit);
+      }
+    }
+    if (reached.length) { announce('Kerntemperatur erreicht: ' + reached.join(', ')); playTargetSound(); }
+  }
   const fraction = ch => state.config?.forecast !== false && Number.isFinite(ch.forecast?.progress) ? ch.forecast.progress : ch.valid && Number.isFinite(ch.max) && ch.max > 0 ? Math.max(0, Math.min(1, ch.temperature / ch.max)) : 0;
   const aboveMaximum = ch => ch.valid && Number.isFinite(ch.max) && ch.temperature > ch.max;
   const forecastIsRunning = ch => ch.valid && ch.forecast?.status === 'estimated' && ch.temperature < ch.max;
@@ -202,6 +261,7 @@
     $('connection').classList.toggle('online', Boolean(active && state.online));
     const channels = active && state.online ? (state.channels || []).filter(ch => ch.valid === true && Number.isFinite(ch.temperature) && ch.temperature !== 999) : [];
     const wired = active && state.online ? state.wiredChannels || [] : [];
+    monitorTargetSound(channels);
     for (const [number, ui] of wiredButtons) if (!wired.some(ch => ch.number === number)) { ui.button.remove(); wiredButtons.delete(number); }
     for (const ch of wired) {
       let ui = wiredButtons.get(ch.number);
@@ -387,6 +447,11 @@
   };
   $('wired-selector-toggle').addEventListener('click', () => { if (wiredMenuMode) { wiredMenuOpen = !wiredMenuOpen; render(); } });
   $('wired-selector').addEventListener('keydown', event => { if (event.key === 'Escape' && wiredMenuMode && wiredMenuOpen) { wiredMenuOpen = false; render(); $('wired-selector-toggle').focus(); } });
+  $('target-sound-toggle').addEventListener('click', () => {
+    if (state.config?.targetSoundEnabled !== true || state.enabled === false || state.active === false || soundChecking) return;
+    if (soundReady) { soundReady = false; ++soundGeneration; $('target-audio').pause?.(); updateSoundControls(); }
+    else playTargetSound(true);
+  });
   $('refresh').addEventListener('click', () => send('refresh'));
   $('bluetooth').addEventListener('click', () => send('bluetooth', {enabled:!state.bluetooth}));
   try { window.handleMessage(JSON.parse($('initial-state').textContent)); } catch (error) { announce('Initiale Kacheldaten fehlen.', true); }

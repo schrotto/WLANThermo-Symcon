@@ -2,7 +2,7 @@
     "elements": [
         {
             "type": "Label",
-            "caption": "WLANThermo Mini V3 · IP-Symcon ab 9.0 · Version 1.11.9"
+            "caption": "WLANThermo Mini V3 · IP-Symcon ab 9.0 · Version 1.12.0"
         },
         {
             "type": "ExpansionPanel",
@@ -575,6 +575,22 @@
                 },
                 {
                     "type": "CheckBox",
+                    "name": "TargetSoundEnabled",
+                    "caption": "Hinweiston beim Erreichen der Kerntemperatur in der Visu anbieten"
+                },
+                {
+                    "type": "NumberSpinner",
+                    "name": "TargetSoundVolume",
+                    "caption": "Visu-Hinweiston: Lautstärke in Prozent",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                {
+                    "type": "Label",
+                    "caption": "In jeder geöffneten Kachel einmal „Ton aktivieren“ anklicken (spielt einen Testton). Danach ein kurzer Ton beim nächsten Erreichen der Obergrenze eines gültigen Kern-/Einzelfühlers. Kopfkanal und MEATER-Garraum bleiben ausgeschlossen. Browser-/IPSView-Audiounterstützung und Gerätelautstärke erforderlich. Keine Töne aus geschlossenen Ansichten."
+                },
+                {
+                    "type": "CheckBox",
                     "name": "PushoverEnabled",
                     "caption": "Pushover-Benachrichtigungen aktivieren (Versand an den Pushover-Dienst)"
                 },
@@ -807,7 +823,7 @@
         },
         {
             "code": 106,
-            "icon": "inactive",
+            "icon": "standby",
             "caption": "Standby – WLANthermo ausgeschaltet oder nicht erreichbar; erneuter Abruf automatisch"
         },
         {

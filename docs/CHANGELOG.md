@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.12.0 – 24.12.2026
+
+- Nicht erreichbares WLANthermo lässt die pollende Instanz aktiv (102) statt Standby (106); Online-/Gültigkeitsflags bleiben falsch und echte Fehler sichtbar.
+- Optionaler lokaler Zielton in HTML-SDK-Kachel mit expliziter Aktivierung/Test, Lautstärke, Fehlerhinweis und Ausschalter. Eingebettete Sound-generierte WAV, keine Hilfsvariable und kein externer Abruf.
+- Zielübergang einmal je beobachtetem Heizzyklus, keine Wiederholung durch Polling/Pendeln und kein Nachspielen alter Ziele; erneute Freigabe nach fünf Minuten mindestens 2 °C unter Ziel.
+- 312 PHP- und 147 JavaScript-Vertragsprüfungen erfolgreich; Zielclientprüfung separat.
+
 ## Repository-Übergabe für spätere Weiterentwicklung
 
 - AGENTS.md, WEITERENTWICKLUNG.md und Entwicklungsvorlage V2 im Repository ergänzt. README mit direktem Einstieg für neue Rechner und Chats.

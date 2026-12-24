@@ -326,18 +326,18 @@ foreach ($forbidden as $function) {
     check(!preg_match('/\b' . $function . '\s*\(/', $runtime), 'No forbidden automatic mutation: ' . $function);
 }
 file_put_contents(__DIR__ . '/dynamic-form.generated.json', $v->GetConfigurationForm());
-// Switched-off devices enter regular standby; real protocol/config errors stay errors.
+// Switched-off devices keep an active polling module; real protocol/config errors stay errors.
 $power = new TestDevice();
 $lastUpdate = $power->values['LastUpdate'];
 $temperature = $power->values['CH13_Temperature'];
 $power->offline = true;
-check(!$power->Update() && $power->status === 106, 'Power-off enters standby instead of faulty instance status');
+check(!$power->Update() && $power->status === 102, 'Power-off leaves the polling instance active without standby warning');
 check(!$power->values['Online'] && !$power->values['CH13_Valid'] && !$power->actions['CH1_Min'], 'Standby invalidates measurements and disables stale controls');
 check($power->values['LastUpdate'] === $lastUpdate && $power->values['CH13_Temperature'] === $temperature, 'Standby retains last readings and their actual update time');
-check($power->timers['Poll'] === 10000 && !$power->Update() && $power->status === 106, 'Repeated power-off checks keep retry timer and non-error status');
+check($power->timers['Poll'] === 10000 && !$power->Update() && $power->status === 102, 'Repeated power-off checks keep retry timer and active instance status');
 $power->ApplyChanges();
-check($power->status === 106 && $power->timers['Poll'] === 10000, 'Starting or reloading while device is off remains in standby');
-check(!$power->SetChannel(1, '{"max":150}') && $power->status === 106, 'Offline write request remains standby and reports failure');
+check($power->status === 102 && $power->timers['Poll'] === 10000, 'Starting or reloading while device is off remains in standby');
+check(!$power->SetChannel(1, '{"max":150}') && $power->status === 102, 'Offline write request remains standby and reports failure');
 $power->offline = false;
 check($power->Update() && $power->status === 102 && $power->values['Online'] && $power->values['CH13_Valid'] && $power->actions['CH1_Min'], 'Power-on automatically restores active state, validity and actions');
 check($power->GetLastError() === '', 'Power-on clears reachability hint');
@@ -352,7 +352,7 @@ check($power->Update() && $power->status === 102, 'Recovery also works after gen
 saveVariableChoice($power, 'Online', false);
 saveVariableChoice($power, 'LastError', false);
 $power->offline = true;
-check(!$power->Update() && $power->status === 106 && !json_decode($power->GetSnapshot(), true)['online'], 'Standby works with deselected status variables');
+check(!$power->Update() && $power->status === 102 && !json_decode($power->GetSnapshot(), true)['online'], 'Standby works with deselected status variables');
 $power->offline = false;
 check($power->Update() && $power->status === 102, 'Automatic power-on recovery needs no status variable');
 $preserve = new TestDevice();
@@ -382,5 +382,6 @@ check(!$m->Update(), 'Reject duplicate channel numbers');
 require __DIR__ . '/premium.php';
 require __DIR__ . '/notifications.php';
 require __DIR__ . '/visibility.php';
+require __DIR__ . '/sound.php';
 require __DIR__ . '/forecast.php';
 echo $count . " assertions passed.\n";

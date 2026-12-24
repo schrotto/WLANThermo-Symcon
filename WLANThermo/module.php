@@ -442,8 +442,9 @@ class WLANThermo extends IPSModuleStrict
             // Even failed readback after a write must not leave stale values valid.
             $this->invalidate();
             // Keep polling while the grill thermometer is switched off.
-            // Standby (106) is a regular Symcon status, not an instance fault.
-            $this->SetStatus($e instanceof WLTUnavailableException ? 106 : 202);
+            // The module remains operational while waiting for a switched-off device.
+            // Online/validity carry device availability; real faults stay visible.
+            $this->SetStatus($e instanceof WLTUnavailableException ? 102 : 202);
             return false;
         } finally {
             IPS_SemaphoreLeave($key);

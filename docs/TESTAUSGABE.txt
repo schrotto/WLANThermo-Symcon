@@ -103,10 +103,10 @@ OK 102: No forbidden automatic mutation: IPS_SetVariableCustomProfile
 OK 103: No forbidden automatic mutation: IPS_SetVariableCustomAction
 OK 104: No forbidden automatic mutation: AC_SetLoggingStatus
 OK 105: No forbidden automatic mutation: IPS_LogMessage
-OK 106: Power-off enters standby instead of faulty instance status
+OK 106: Power-off leaves the polling instance active without standby warning
 OK 107: Standby invalidates measurements and disables stale controls
 OK 108: Standby retains last readings and their actual update time
-OK 109: Repeated power-off checks keep retry timer and non-error status
+OK 109: Repeated power-off checks keep retry timer and active instance status
 OK 110: Starting or reloading while device is off remains in standby
 OK 111: Offline write request remains standby and reports failure
 OK 112: Power-on automatically restores active state, validity and actions
@@ -269,38 +269,48 @@ OK 268: Ansichtsschalter nimmt keine zusätzlichen Geräteparameter an
 OK 269: Auswahl eines anderen Geräts übernimmt nicht die alte Ausblendung
 OK 270: Als Kopftemperatur gewählter Fühler wird trotz früherer Ausblendung wieder angezeigt
 OK 271: Nicht benötigter ausgeblendeter Drahtfühler erzeugt keine Pushover-Zielnachricht
-OK 272: Linearer Anstieg von 72 auf 75 °C in zehn Minuten ergibt etwa 23 Minuten 20 Sekunden bis 82 °C
-OK 273: Trend und Temperaturfortschritt beziehen sich auf den gemessenen Startwert
-OK 274: Fahrenheit liefert für denselben Verlauf dieselbe Restzeit
-OK 275: Erreichte Obergrenze benötigt keine Lernphase oder weitere Zeitprognose
-OK 276: Fehlende Obergrenze erzeugt keine Restzeit
-OK 277: Vor drei Minuten wird keine Restzeit ausgegeben
-OK 278: Plateau unterdrückt eine Restzeit statt unendlich langer Zahl
-OK 279: Abkühlung erzeugt keine negative Restzeit
-OK 280: Ein neues Plateau wird trotz vorherigen Temperaturanstiegs erkannt
-OK 281: Unruhiger Verlauf wird nicht mit einer scheinbar genauen Restzeit versehen
-OK 282: Veraltete Messhistorie wird nicht zur Prognose verwendet
-OK 283: Fühlerwechsel setzt Verlauf und Startpunkt zurück
-OK 284: Längere Unterbrechung startet den Verlauf neu
-OK 285: Großer abrupter Temperatursprung startet einen neuen Verlauf
-OK 286: Zurückgestellte Uhr erzeugt keinen negativen Zeitverlauf
-OK 287: Schnelle manuelle Abrufe erzeugen keine überzähligen Trendpunkte
-OK 288: Mehr als zwölf Stunden entfernte lineare Prognose wird nicht als belastbar ausgegeben
-OK 289: Verlauf und Diagrammdaten sind begrenzt und bleiben unter den Symcon-Puffergrenzen
-OK 290: Begrenzte Diagrammübertragung enthält den letzten echten Messpunkt
-OK 291: Echter Modulabruf liefert Restzeit direkt an die Kachel ohne Statusvariablen
-OK 292: Geänderte Obergrenze berechnet die Restzeit neu und erhält den Temperaturverlauf
-OK 293: Verlauf kann ohne Geräteschreibzugriff zurückgesetzt werden
-OK 294: Reset erzeugt keine künstliche Messung aus alten Cachewerten
-OK 295: Erst der nächste echte Abruf startet die neue Messreihe
-OK 296: Gesperrte Kachelbedienung verhindert auch den Verlauf-Reset
-OK 297: Ausgeschaltetes Diagramm überträgt keine Verlaufspunkte
-OK 298: Ungültiger Fühler verwirft seinen Messverlauf
-OK 299: Wieder angeschlossener Fühler beginnt mit frischem Verlauf
-OK 300: Deaktivierte Prognose verwirft interne Messreihen und liefert keine Berechnung
-OK 301: Ungültiges Trendfenster wird als Konfigurationsfehler abgefangen
-OK 302: Kachelvorschau enthält einen tatsächlich berechneten Trend aus Testdaten ohne Hilfsvariablen
-302 assertions passed.
+OK 272: Lokaler Visu-Ton wird ohne Pushover und ohne neue Variablen angeboten
+OK 273: Nur der Kernfühler erhält einen Tonzyklus, MEATER-Garraum bleibt ausgeschlossen
+OK 274: Zielton bleibt unabhängig von der roten Warnanzeige aktiv
+OK 275: Neue Messwerte ändern den Tonzyklus nicht
+OK 276: Geänderter Zielwert erhält einen neuen Tonzyklus
+OK 277: Erneute Freigabe erfordert einen Messwert mindestens zwei Grad unter dem Ziel
+OK 278: Separate Kopftemperatur löst keinen Kerntemperaturton aus
+OK 279: Visu-Ton lässt sich vollständig in der Instanz abschalten
+OK 280: Ungültige Lautstärke wird als Konfigurationsfehler abgewiesen
+OK 281: Hinweiston ist direkt im HTML eingebettet und benötigt keinen externen Abruf
+OK 282: Linearer Anstieg von 72 auf 75 °C in zehn Minuten ergibt etwa 23 Minuten 20 Sekunden bis 82 °C
+OK 283: Trend und Temperaturfortschritt beziehen sich auf den gemessenen Startwert
+OK 284: Fahrenheit liefert für denselben Verlauf dieselbe Restzeit
+OK 285: Erreichte Obergrenze benötigt keine Lernphase oder weitere Zeitprognose
+OK 286: Fehlende Obergrenze erzeugt keine Restzeit
+OK 287: Vor drei Minuten wird keine Restzeit ausgegeben
+OK 288: Plateau unterdrückt eine Restzeit statt unendlich langer Zahl
+OK 289: Abkühlung erzeugt keine negative Restzeit
+OK 290: Ein neues Plateau wird trotz vorherigen Temperaturanstiegs erkannt
+OK 291: Unruhiger Verlauf wird nicht mit einer scheinbar genauen Restzeit versehen
+OK 292: Veraltete Messhistorie wird nicht zur Prognose verwendet
+OK 293: Fühlerwechsel setzt Verlauf und Startpunkt zurück
+OK 294: Längere Unterbrechung startet den Verlauf neu
+OK 295: Großer abrupter Temperatursprung startet einen neuen Verlauf
+OK 296: Zurückgestellte Uhr erzeugt keinen negativen Zeitverlauf
+OK 297: Schnelle manuelle Abrufe erzeugen keine überzähligen Trendpunkte
+OK 298: Mehr als zwölf Stunden entfernte lineare Prognose wird nicht als belastbar ausgegeben
+OK 299: Verlauf und Diagrammdaten sind begrenzt und bleiben unter den Symcon-Puffergrenzen
+OK 300: Begrenzte Diagrammübertragung enthält den letzten echten Messpunkt
+OK 301: Echter Modulabruf liefert Restzeit direkt an die Kachel ohne Statusvariablen
+OK 302: Geänderte Obergrenze berechnet die Restzeit neu und erhält den Temperaturverlauf
+OK 303: Verlauf kann ohne Geräteschreibzugriff zurückgesetzt werden
+OK 304: Reset erzeugt keine künstliche Messung aus alten Cachewerten
+OK 305: Erst der nächste echte Abruf startet die neue Messreihe
+OK 306: Gesperrte Kachelbedienung verhindert auch den Verlauf-Reset
+OK 307: Ausgeschaltetes Diagramm überträgt keine Verlaufspunkte
+OK 308: Ungültiger Fühler verwirft seinen Messverlauf
+OK 309: Wieder angeschlossener Fühler beginnt mit frischem Verlauf
+OK 310: Deaktivierte Prognose verwirft interne Messreihen und liefert keine Berechnung
+OK 311: Ungültiges Trendfenster wird als Konfigurationsfehler abgefangen
+OK 312: Kachelvorschau enthält einen tatsächlich berechneten Trend aus Testdaten ohne Hilfsvariablen
+312 assertions passed.
 
 UI OK 1: Initiale Haupttemperatur nutzt den konfigurierten Kanal
 UI OK 2: Fühler und Pitmaster werden ohne Variablen gerendert
@@ -434,4 +444,21 @@ UI OK 129: Explizite Bestätigung sendet den gültigen Touch-Wert genau einmal
 UI OK 130: Touch-Vorgaben verwenden eigene Buttons statt des nativen Auswahldialogs
 UI OK 131: Touch-Vorgaben öffnen direkt die Liste
 UI OK 132: Vorlagenauswahl bleibt sichtbar und wartet vor Gerätezugriff auf Übernehmen
-132 UI-Vertragsprüfungen erfolgreich. Keine Aussage zu Browserlayout oder echtem Symcon-Host.
+UI OK 133: Geöffnete Kachel spielt ohne explizite Audiofreigabe keinen Ton
+UI OK 134: Ton aktivieren spielt den eingebetteten Testton mit konfigurierter Lautstärke
+UI OK 135: Vor dem tatsächlichen Erreichen der Obergrenze bleibt der Zielton still
+UI OK 136: Erster Zielübergang spielt einen Ton und nennt den betroffenen Fühler
+UI OK 137: Wiederholte Messwerte und kurzes Pendeln um das Ziel erzeugen keinen weiteren Ton
+UI OK 138: Nach fünf Minuten mindestens zwei Grad unter dem Ziel ist ein neuer Hinweis möglich
+UI OK 139: Ziel- oder Quellenwechsel übernimmt einen bereits erreichten Wert ohne nachträglichen Alarm
+UI OK 140: Wiederhergestellte Verbindung spielt keinen alten Zielalarm nach
+UI OK 141: Große Datenlücke wird als neuer Beobachtungsbeginn ohne Ton behandelt
+UI OK 142: Ton lässt sich lokal ohne Geräteaktion wieder ausschalten
+UI OK 143: Abgewiesene Audiowiedergabe lässt die Freigabe aus und zeigt einen verständlichen Hinweis
+UI OK 144: Erneuter bewusster Klick kann eine vorherige Audiosperre beheben
+UI OK 145: Deaktivierung in der Instanz beendet die lokale Audiofreigabe
+UI OK 146: Wiederaktivierung löst ohne neuen Benutzerklick keinen Ton aus
+UI OK 147: Verspätete Audiozusage kann eine inzwischen deaktivierte Ansicht nicht wieder scharfschalten
+147 UI-Vertragsprüfungen erfolgreich. Keine Aussage zu Browserlayout oder echtem Symcon-Host.
+
+8 HTTP assertions passed (lokaler Testserver, PHP-cURL).
