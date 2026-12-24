@@ -1,6 +1,12 @@
-# Prüfbericht 1.13.0 – 24. Dezember 2026
+# Prüfbericht 1.13.1 – 24. Dezember 2026
 
 Zielsystem: IP-Symcon ab 9.0, WLANThermo Mini V3 und dessen unterstützte Fühler. Die Firmwareanbindung bleibt gegenüber 1.3.0 erhalten. Die neue Kachel verwendet das offizielle HTML-SDK ohne zusätzliche Statusvariablen.
+
+## Änderungen und Nachweise 1.13.1
+
+Im echten Symcon-Browser reproduziert: Kachelbreite 974 px, kein gültiger Kopfmesswert, zwei Titelbilder. Das bisherige Raster reservierte 380 px für die ausgeblendete Kopftemperatur. Der linke Kopfbereich war 247 px breit; nach Bildern und Lücken blieben nur 55 px für den Namen. Hüttenküche brach dadurch auf vier Zeilen um.
+
+Die CSS-Korrektur ist auf mindestens 941 px und das Fehlen der sichtbaren Kopftemperatur begrenzt. Dort ersetzt ein flexibler Titelbereich plus 200–280 px Statusbereich die ungenutzte Dreispaltenanordnung. Mit gültigem Kopfmesswert und bis 940 px gelten die bisherigen Layoutregeln. Bestehende Modul-/DOM-Prüfungen werden ausgeführt; keine zusätzlichen Tests, die nur CSS-Werte nachbilden. Gerenderte Nachprüfung nach Modulupdate noch ausstehend.
 
 ## Änderungen und Nachweise 1.13.0
 

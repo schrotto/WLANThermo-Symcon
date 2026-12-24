@@ -1,4 +1,4 @@
-# Quellcode – WLANThermo 1.13.0
+# Quellcode – WLANThermo 1.13.1
 
 ## library.json
 
@@ -11,8 +11,8 @@
     "compatibility": {
         "version": "9.0"
     },
-    "version": "1.13.0",
-    "build": 35,
+    "version": "1.13.1",
+    "build": 36,
     "date": 1798070400
 }
 ````
@@ -1004,7 +1004,7 @@ class WLANThermo extends IPSModuleStrict
     "elements": [
         {
             "type": "Label",
-            "caption": "WLANThermo Mini V3 · IP-Symcon ab 9.0 · Version 1.13.0"
+            "caption": "WLANThermo Mini V3 · IP-Symcon ab 9.0 · Version 1.13.1"
         },
         {
             "type": "ExpansionPanel",
@@ -1948,7 +1948,12 @@ class WLANThermo extends IPSModuleStrict
 #grill{gap:18px}.topbar,.has-header-temperature .topbar{align-items:start}.header-brand-column{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0;padding-top:5px}.header-brand-column .top-actions{justify-content:flex-start;gap:10px}.header-status{grid-column:3;grid-row:1;gap:10px;align-self:start}.header-temperature{align-self:start}.probe-section-heading{margin-bottom:12px}.header-status .wired-toolbar{justify-content:flex-end;margin:0;width:100%}.wired-selector{position:relative;min-width:0;width:100%;margin:0;padding:0;border:0}.wired-selector:not(.is-menu){max-width:100%}.wired-selector-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;padding:8px 12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;list-style:none;color:var(--text);font-size:12px;font-weight:550}.wired-selector-toggle::-webkit-details-marker{display:none}.wired-selector-toggle>span{color:var(--muted)}.wired-selector.is-menu.is-open>.wired-selector-toggle>span{transform:rotate(180deg)}.wired-selector.is-menu:not(.is-open)>.wired-toolbar{display:none}.wired-selector.is-menu.is-open>.wired-toolbar{position:absolute;z-index:30;right:0;top:calc(100% + 8px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(340px,calc(100vw - 40px));padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:0 12px 32px #0005}.wired-selector .wired-toggle{min-width:0}.wired-selector.is-menu .wired-name{min-width:0;max-width:100%}.wired-selector:not(.is-menu) .wired-name{max-width:140px}@media(max-width:940px){.header-brand-column{grid-column:1;grid-row:1}.header-status{grid-column:2;grid-row:1}.header-brand-column .top-actions{grid-column:auto;grid-row:auto}.header-temperature{grid-column:1/-1;grid-row:2}}@media(max-width:300px){.header-status{grid-column:1;grid-row:2;justify-self:stretch;align-items:flex-end}.header-temperature{grid-row:3}.header-brand-column{grid-column:1;grid-row:1}}@media(pointer:coarse){.wired-selector-toggle{min-height:44px}}
 .wired-selector.is-multi-row>.wired-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.wired-selector.is-multi-row .wired-name{min-width:0;max-width:100%}.wired-selector.is-multi-row .wired-toggle{justify-content:flex-start}
 /* Gleich breite Außenspalten zentrieren die Kopftemperatur zur gesamten Ansicht. */
-.header-temperature{justify-self:center}@media(min-width:941px){.topbar,.has-header-temperature .topbar{grid-template-columns:minmax(0,1fr) minmax(250px,380px) minmax(0,1fr)}}
+.header-temperature{justify-self:center}@media(min-width:941px){
+ .topbar,.has-header-temperature .topbar{grid-template-columns:minmax(0,1fr) minmax(250px,380px) minmax(0,1fr)}
+ /* Ohne Kopfmesswert steht die freie Mitte für Titel und Bilder zur Verfügung. */
+ body:not(.has-header-temperature) .topbar{grid-template-columns:minmax(0,1fr) minmax(200px,280px)}
+ body:not(.has-header-temperature) .header-status{grid-column:2}
+}
 
 /* Reale Buttons ohne Details-Container und ohne überlagerte Klickflächen. */
 .topbar{position:relative;z-index:2}.header-temperature{position:relative;z-index:0}.header-status{position:relative;z-index:3}.wired-selector{position:relative;z-index:4}.wired-toggle{position:relative;touch-action:manipulation}.wired-toggle>*{pointer-events:none}.wired-selector-toggle{width:100%;text-align:left;touch-action:manipulation}
@@ -3619,6 +3624,10 @@ Beispiel für einen neuen Chat:
 
 Die [Entwicklungsvorlage V2](MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md) ist ebenfalls enthalten. Auf dauerhaften Benutzerauftrag wird der geprüfte Stand nach jeder abgeschlossenen Projektänderung auf GitHub gesichert; die Vorgehensweise steht in AGENTS.md. `.github/workflows/ci.yml` definiert automatische Prüfungen. Persönliche Symcon-Konfiguration und Zugangsdaten separat über die eigene Symcon-Sicherung erhalten. Frühere Hinweise zur lediglich vorbereiteten GitHub-Veröffentlichung beschreiben den damaligen Entwicklungsstand; maßgeblich sind jetzt dieses Repository und seine Commit-Historie.
 
+## Version 1.13.1: Name zwischen Titelbildern in breiten Kacheln
+
+Wenn kein gültiger Kopfmesswert angezeigt wird, verwendet die breite Kopfzeile zwei Spalten: Titel/Bilder und Aktionen links bekommen den verfügbaren Raum, Geräteinformationen und Fühlerauswahl stehen rechts. Die bisher leere mittlere Temperaturspalte entfällt. Dadurch wird der Anzeigename zwischen zwei Bildern nicht mehr auf wenige Buchstaben je Zeile zusammengedrückt. Mit gültiger Kopftemperatur bleibt die symmetrische Dreispaltenansicht erhalten; bis 940 px gilt weiter die bewährte schmale Anordnung. Keine Änderung der gespeicherten Titel-, Bild- oder Farbeinstellungen.
+
 ## Version 1.13.0: Farbschema, Hintergrund und Überschrift nach Vorlage V3
 
 Unter **Premium-Visualisierung → Farbschema** stehen fünf getrennte Modi zur Verfügung:
@@ -4228,7 +4237,7 @@ Dieses Repository enthält ein bestehendes IP-Symcon-Modul. Arbeite auf dem aktu
 - Ab 1.12.1: Visu-Tonauswahl pro Bediengerät/Browser und Instanz merken, ohne Testton beim Wiederöffnen übernehmen; bei Autoplay-Sperren eine notwendige Freigabe klar anzeigen. Gespeicherte Auswahl ist keine garantierte Wiedergabeerlaubnis. Nur beobachtete Zielübergänge melden, keine alten Alarme nach Öffnen/Quellwechsel/Wiederverbinden. Audiofehler sichtbar behandeln; IPSView-/Browser-Unterstützung nicht ungeprüft zusagen.
 
 - Schmale Ansicht: Kopftemperatur links und Fühlerauswahl daneben; Verbindung/Aktualisieren und Geräteinfos unten. Unter 401 px obere Bereiche untereinander.
-- Breite Ansicht: Titel/Verbindung links, Temperatur zur Gesamtansicht mittig, Geräteinfos/Fühlerauswahl rechts.
+- Breite Ansicht mit gültiger Kopftemperatur: Titel/Verbindung links, Temperatur zur Gesamtansicht mittig, Geräteinfos/Fühlerauswahl rechts. Ohne sichtbare Kopftemperatur die freie Mitte für Titel/Bilder nutzen; keine leere Temperaturspalte reservieren.
 - Fühlerauswahl muss bereits nach dem Öffnen bedienbar sein, ohne vorherige Größenänderung. Keine verdeckten Klickflächen.
 - Touch-Eingabe mit eigenem dreispaltigen Ziffernblock und eigener Vorgabenliste erhalten. Eingabe und Geräteübernahme bleiben getrennte Schritte.
 - Offene Eingaben und Auswahlen nicht durch Live-Daten überschreiben. Erfolgshinweise nur kurz zeigen; Gerätefehler getrennt darstellen.
@@ -4310,9 +4319,11 @@ Dies ist keine Hintergrundsynchronisation beliebiger lokaler Dateien. Auf einem 
 
 ## Aktueller Modulstand
 
+Ab 1.13.1 nutzt der breite Kopf ohne gültige Kopftemperatur zwei statt drei Spalten, damit Titelbilder den Namen nicht zusammendrücken. Mit gültiger Kopftemperatur bleibt die symmetrische Mitte erhalten.
+
 Symcon-Design übernimmt die Hostfarbe, Automatisch folgt ausschließlich dem Gerät. Eigene Hintergrundfarbe und Akzent bleiben getrennt gespeichert. Native Abstände werden mit Fallback übernommen, auch null. `TileTitleVisible` blendet die interne Überschrift mit Dekoration aus, ohne den Namen zu löschen oder Aktionen zu verstecken. Vorlage V3 ist zusätzlich zur historischen V2 im Repository. Die lokal vorbereitete Version 1.12.2 wurde nicht online veröffentlicht.
 
-Version **1.13.0, Build 35** setzt Abschnitt 5.6 der Vorlage V3 mit fünf Farbschemata und optionaler eigener Überschrift um, erhält den aktiven Wartebetrieb aus 1.12.0 und merkt die Visu-Toneinstellung im Browserspeicher pro Gerät/Browser und Instanz. Beim Wiederöffnen erscheint „Ton gespeichert“, ohne Testton. Erst ein neuer Zielübergang spielt einen Hinweis; Autoplay-Sperren werden angezeigt und nicht umgangen. Bei Speichersperren gilt die Auswahl nur für die aktuelle Ansicht. 334 PHP- und 182 JS-Vertragsprüfungen erfolgreich. Der oben verlinkte Commit 1.11.9 bleibt ein historischer Ausgangspunkt; für neue Änderungen den aktuellen main-Stand verwenden.
+Version **1.13.1, Build 36** setzt Abschnitt 5.6 der Vorlage V3 mit fünf Farbschemata und optionaler eigener Überschrift um, erhält den aktiven Wartebetrieb aus 1.12.0 und merkt die Visu-Toneinstellung im Browserspeicher pro Gerät/Browser und Instanz. Beim Wiederöffnen erscheint „Ton gespeichert“, ohne Testton. Erst ein neuer Zielübergang spielt einen Hinweis; Autoplay-Sperren werden angezeigt und nicht umgangen. Bei Speichersperren gilt die Auswahl nur für die aktuelle Ansicht. 334 PHP- und 182 JS-Vertragsprüfungen erfolgreich. Der oben verlinkte Commit 1.11.9 bleibt ein historischer Ausgangspunkt; für neue Änderungen den aktuellen main-Stand verwenden.
 
 Der äußere Instanzname wurde in der bestehenden Symcon-Installation über „Instanzobjekt bearbeiten → Visuelle Einstellungen → Titel auf Karte anzeigen“ ausgeblendet. Der eigene Kacheltitel und der Objektname bleiben erhalten. Diese persönliche Objekteinstellung bei einer anderen Installation bei Bedarf erneut setzen.
 

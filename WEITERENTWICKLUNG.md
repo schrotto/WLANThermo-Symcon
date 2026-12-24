@@ -32,9 +32,11 @@ Dies ist keine Hintergrundsynchronisation beliebiger lokaler Dateien. Auf einem 
 
 ## Aktueller Modulstand
 
+Ab 1.13.1 nutzt der breite Kopf ohne gültige Kopftemperatur zwei statt drei Spalten, damit Titelbilder den Namen nicht zusammendrücken. Mit gültiger Kopftemperatur bleibt die symmetrische Mitte erhalten.
+
 Symcon-Design übernimmt die Hostfarbe, Automatisch folgt ausschließlich dem Gerät. Eigene Hintergrundfarbe und Akzent bleiben getrennt gespeichert. Native Abstände werden mit Fallback übernommen, auch null. `TileTitleVisible` blendet die interne Überschrift mit Dekoration aus, ohne den Namen zu löschen oder Aktionen zu verstecken. Vorlage V3 ist zusätzlich zur historischen V2 im Repository. Die lokal vorbereitete Version 1.12.2 wurde nicht online veröffentlicht.
 
-Version **1.13.0, Build 35** setzt Abschnitt 5.6 der Vorlage V3 mit fünf Farbschemata und optionaler eigener Überschrift um, erhält den aktiven Wartebetrieb aus 1.12.0 und merkt die Visu-Toneinstellung im Browserspeicher pro Gerät/Browser und Instanz. Beim Wiederöffnen erscheint „Ton gespeichert“, ohne Testton. Erst ein neuer Zielübergang spielt einen Hinweis; Autoplay-Sperren werden angezeigt und nicht umgangen. Bei Speichersperren gilt die Auswahl nur für die aktuelle Ansicht. 334 PHP- und 182 JS-Vertragsprüfungen erfolgreich. Der oben verlinkte Commit 1.11.9 bleibt ein historischer Ausgangspunkt; für neue Änderungen den aktuellen main-Stand verwenden.
+Version **1.13.1, Build 36** setzt Abschnitt 5.6 der Vorlage V3 mit fünf Farbschemata und optionaler eigener Überschrift um, erhält den aktiven Wartebetrieb aus 1.12.0 und merkt die Visu-Toneinstellung im Browserspeicher pro Gerät/Browser und Instanz. Beim Wiederöffnen erscheint „Ton gespeichert“, ohne Testton. Erst ein neuer Zielübergang spielt einen Hinweis; Autoplay-Sperren werden angezeigt und nicht umgangen. Bei Speichersperren gilt die Auswahl nur für die aktuelle Ansicht. 334 PHP- und 182 JS-Vertragsprüfungen erfolgreich. Der oben verlinkte Commit 1.11.9 bleibt ein historischer Ausgangspunkt; für neue Änderungen den aktuellen main-Stand verwenden.
 
 Der äußere Instanzname wurde in der bestehenden Symcon-Installation über „Instanzobjekt bearbeiten → Visuelle Einstellungen → Titel auf Karte anzeigen“ ausgeblendet. Der eigene Kacheltitel und der Objektname bleiben erhalten. Diese persönliche Objekteinstellung bei einer anderen Installation bei Bedarf erneut setzen.
 

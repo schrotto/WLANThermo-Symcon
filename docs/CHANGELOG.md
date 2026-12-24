@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.13.1 – 24.12.2026
+
+- Breite Kopfzeile ohne gültigen Kopfmesswert auf zwei Spalten umgestellt: Titel und Bilder erhalten die bisher ungenutzte mittlere Fläche. Name wird nicht mehr zwischen Bildern auf wenige Buchstaben zusammengedrückt.
+- Dreispaltenkopf mit gültiger Kopftemperatur, schmale Ansicht, Farbschemata und vorhandene Konfiguration bleiben erhalten.
+
 ## 1.13.0 – 24.12.2026
 
 - Abschnitt 5.6 der Vorlage V3 umgesetzt: Symcon-Design, Automatisch, Hell, Dunkel und Benutzerdefiniert mit sofort sichtbarem, deckendem Hintergrundfarbwähler.

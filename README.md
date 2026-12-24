@@ -12,6 +12,10 @@ Beispiel für einen neuen Chat:
 
 Die [Entwicklungsvorlage V2](MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md) ist ebenfalls enthalten. Auf dauerhaften Benutzerauftrag wird der geprüfte Stand nach jeder abgeschlossenen Projektänderung auf GitHub gesichert; die Vorgehensweise steht in AGENTS.md. `.github/workflows/ci.yml` definiert automatische Prüfungen. Persönliche Symcon-Konfiguration und Zugangsdaten separat über die eigene Symcon-Sicherung erhalten. Frühere Hinweise zur lediglich vorbereiteten GitHub-Veröffentlichung beschreiben den damaligen Entwicklungsstand; maßgeblich sind jetzt dieses Repository und seine Commit-Historie.
 
+## Version 1.13.1: Name zwischen Titelbildern in breiten Kacheln
+
+Wenn kein gültiger Kopfmesswert angezeigt wird, verwendet die breite Kopfzeile zwei Spalten: Titel/Bilder und Aktionen links bekommen den verfügbaren Raum, Geräteinformationen und Fühlerauswahl stehen rechts. Die bisher leere mittlere Temperaturspalte entfällt. Dadurch wird der Anzeigename zwischen zwei Bildern nicht mehr auf wenige Buchstaben je Zeile zusammengedrückt. Mit gültiger Kopftemperatur bleibt die symmetrische Dreispaltenansicht erhalten; bis 940 px gilt weiter die bewährte schmale Anordnung. Keine Änderung der gespeicherten Titel-, Bild- oder Farbeinstellungen.
+
 ## Version 1.13.0: Farbschema, Hintergrund und Überschrift nach Vorlage V3
 
 Unter **Premium-Visualisierung → Farbschema** stehen fünf getrennte Modi zur Verfügung:

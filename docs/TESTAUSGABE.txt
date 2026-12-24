@@ -1,4 +1,4 @@
-WLANThermo 1.13.0 – lokale Modul-/DOM-Prüfungen
+WLANThermo 1.13.1 – lokale Modul-/DOM-Prüfungen
 OK 1: Polling creates active instance
 OK 2: MEATER core and ambient channels
 OK 3: Wired connected=false is not a disconnected Bluetooth probe
@@ -519,4 +519,4 @@ UI OK 181: Wechsel der Instanzkennung lädt ausschließlich deren eigene Auswahl
 UI OK 182: Eine erfolglose erste Aktivierung wird nicht dauerhaft als eingeschaltet gespeichert
 182 UI-Vertragsprüfungen erfolgreich. Keine Aussage zu Browserlayout oder echtem Symcon-Host.
 
-Zusätzlich: 9 JSON-Dateien sowie PHP-/JavaScript-Syntax gültig; 8 lokale HTTP-Transportprüfungen erfolgreich. Keine echten Geräte oder Nachrichten kontaktiert. Gerenderte Clientprüfung siehe VALIDIERUNG.md.
+Zusätzlich: 9 JSON-Dateien sowie PHP-/JavaScript-Syntax gültig; HTTP-Transport unverändert; erneute Transportprüfung im GitHub-Workflow. Acht lokale HTTP-Prüfungen waren in 1.13.0 erfolgreich. Keine echten Geräte oder Nachrichten kontaktiert. Gerenderte Clientprüfung siehe VALIDIERUNG.md.

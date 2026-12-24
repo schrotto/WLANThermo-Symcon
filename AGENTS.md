@@ -25,7 +25,7 @@ Dieses Repository enthält ein bestehendes IP-Symcon-Modul. Arbeite auf dem aktu
 - Ab 1.12.1: Visu-Tonauswahl pro Bediengerät/Browser und Instanz merken, ohne Testton beim Wiederöffnen übernehmen; bei Autoplay-Sperren eine notwendige Freigabe klar anzeigen. Gespeicherte Auswahl ist keine garantierte Wiedergabeerlaubnis. Nur beobachtete Zielübergänge melden, keine alten Alarme nach Öffnen/Quellwechsel/Wiederverbinden. Audiofehler sichtbar behandeln; IPSView-/Browser-Unterstützung nicht ungeprüft zusagen.
 
 - Schmale Ansicht: Kopftemperatur links und Fühlerauswahl daneben; Verbindung/Aktualisieren und Geräteinfos unten. Unter 401 px obere Bereiche untereinander.
-- Breite Ansicht: Titel/Verbindung links, Temperatur zur Gesamtansicht mittig, Geräteinfos/Fühlerauswahl rechts.
+- Breite Ansicht mit gültiger Kopftemperatur: Titel/Verbindung links, Temperatur zur Gesamtansicht mittig, Geräteinfos/Fühlerauswahl rechts. Ohne sichtbare Kopftemperatur die freie Mitte für Titel/Bilder nutzen; keine leere Temperaturspalte reservieren.
 - Fühlerauswahl muss bereits nach dem Öffnen bedienbar sein, ohne vorherige Größenänderung. Keine verdeckten Klickflächen.
 - Touch-Eingabe mit eigenem dreispaltigen Ziffernblock und eigener Vorgabenliste erhalten. Eingabe und Geräteübernahme bleiben getrennte Schritte.
 - Offene Eingaben und Auswahlen nicht durch Live-Daten überschreiben. Erfolgshinweise nur kurz zeigen; Gerätefehler getrennt darstellen.

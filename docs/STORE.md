@@ -1,4 +1,4 @@
-# Veröffentlichung – WLANThermo 1.13.0
+# Veröffentlichung – WLANThermo 1.13.1
 
 Das öffentliche Repository ist unter [schrotto/WLANThermo-Symcon](https://github.com/schrotto/WLANThermo-Symcon) verfügbar. Es enthält Quellcode, Tests und die Fortsetzungsunterlagen für Codex. Ein Symcon-Store-Eintrag wurde durch diese Repository-Übergabe nicht veröffentlicht. Bibliotheks- und Modul-GUIDs bleiben unverändert.
 
@@ -83,3 +83,5 @@ Version 1.12.1 merkt die Toneinstellung auf dem Bediengerät pro Instanz und ste
 
 
 Version 1.13.0 übernimmt Abschnitt 5.6 der Vorlage V3: fünf Farbschemata, durchgehender Hintergrund, kontrastgerechte Inhalte und eigene Überschrift abschaltbar. Native äußere Titeleinstellung nur dokumentiert, kein automatisches Umbenennen. 334 PHP-/182 JavaScript-Vertragsprüfungen erfolgreich; echte Zielclientabnahme separat.
+
+Version 1.13.1 gibt dem Titel zwischen Bildern im breiten Kopf ohne gültigen Kopfmesswert den bisher ungenutzten Raum. Bestehende schmale und dreispaltige Messwertansichten bleiben erhalten.
