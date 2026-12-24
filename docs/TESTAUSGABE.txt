@@ -1,3 +1,4 @@
+WLANThermo 1.13.0 – lokale Modul-/DOM-Prüfungen
 OK 1: Polling creates active instance
 OK 2: MEATER core and ambient channels
 OK 3: Wired connected=false is not a disconnected Bluetooth probe
@@ -229,89 +230,110 @@ OK 228: Unveränderte Bilder werden nicht bei jedem Live-Update erneut übertrag
 OK 229: Neues Laden der Kachel erhält Bilder unabhängig vom Versandpuffer
 OK 230: Nicht unterstützte Bilddaten werden als Konfigurationsfehler abgefangen
 OK 231: Überdimensionierter Upload wird vor der Bilddekodierung abgefangen
-OK 232: Unterhalb des Vorwarnbereichs keine rote Anzeige; Pushover standardmäßig aus
-OK 233: Ein Grad vor dem Ziel beginnt die Warnanzeige
-OK 234: Halbgrad-Vorlauf warnt nicht bereits ein Grad vor dem Ziel
-OK 235: Halbgrad-Schwelle wird einschließlich Grenzwert erkannt
-OK 236: Zielerreichung erkannt; MEATER-Garraum bleibt von Kernwarnung ausgenommen
-OK 237: Visuelle Zielwarnung lässt sich abschalten
-OK 238: Vorwarnung enthält eigenen Fühlernamen, Istwert und Zieltemperatur
-OK 239: Wiederholtes Messen oberhalb der Vorwarnschwelle erzeugt keine Nachrichtenflut
-OK 240: Separate Zielmeldung folgt direkt bei Erreichen, ohne künstliche Sendepause nach Erfolg
-OK 241: Kurzes Pendeln um den Zielwert erzeugt keine erneute Meldung
-OK 242: Persistenter Meldezustand verhindert erneuten Versand nach Modullaufzeitwechsel
-OK 243: Nach fünf Minuten deutlicher Abkühlung wird ein neuer Aufheizvorgang wieder gemeldet
-OK 244: Geänderter Zielwert eröffnet einen neuen Meldezyklus
-OK 245: Pushover-Zugangsdaten gelangen weder in Gerätesnapshot noch Kacheldaten
-OK 246: Pushover-Schalter pro Kanal verhindert dessen Nachricht
-OK 247: Ausgeblendeter Fühler sendet keine Zielmeldung
-OK 248: Versandfehler hält Polling aktiv und zeigt nur eine bereinigte Fehlermeldung
-OK 249: Fehlgeschlagener Versand wird nicht sofort bei jedem Poll wiederholt
-OK 250: Nach Sendepause wird erneut versucht und bestätigter Erfolg löscht den Hinweis
-OK 251: Ein Grad Celsius Vorlauf entspricht bei Fahrenheit 1,8 Grad Differenz
-OK 252: Aktiviertes Pushover mit fehlenden Schlüsseln wird als Konfigurationsfehler abgefangen
-OK 253: Pushover-Ablehnung stoppt Wiederholung desselben ungültigen Auftrags auch nach der Sendepause
-OK 254: Explizites Zurücksetzen erlaubt nach behobenem Problem den nächsten regulären Versuch
-OK 255: Netzfehler-Sendepause gilt auch für gleichzeitig wartende andere Fühler
-OK 256: Vorwarnungsversand lässt sich separat abschalten
-OK 257: Zielmeldung bleibt bei abgeschalteter Vorwarnung aktiv
-OK 258: Leiste enthält ausschließlich gültige kabelgebundene Fühler ohne separat angezeigten Kopfkanal
-OK 259: Ausblenden funktioniert im Geräte-Schreibschutz ohne HTTP-Abruf oder Geräteänderung
-OK 260: Verborgene Kachel entfällt aus Daten, ihr Button bleibt zum Einblenden erhalten
-OK 261: Gespeicherte Auswahl bleibt nach erneutem Laden der Modullaufzeit erhalten
-OK 262: Versteckter Fühler kann nicht über eine veraltete Kachelanfrage verstellt werden
-OK 263: Wiedereinblenden stellt die ursprüngliche Kachel wieder her
-OK 264: Bluetooth-Kanäle können durch die Drahtfühlerleiste nicht versteckt werden
-OK 265: Kopfkanal bleibt unabhängig von der unteren Fühlerleiste
-OK 266: Im Modul gesperrter Kanal wird durch die Leiste nicht wieder freigegeben
-OK 267: Ungültiger Sichtbarkeitstyp wird abgewiesen
-OK 268: Ansichtsschalter nimmt keine zusätzlichen Geräteparameter an
-OK 269: Auswahl eines anderen Geräts übernimmt nicht die alte Ausblendung
-OK 270: Als Kopftemperatur gewählter Fühler wird trotz früherer Ausblendung wieder angezeigt
-OK 271: Nicht benötigter ausgeblendeter Drahtfühler erzeugt keine Pushover-Zielnachricht
-OK 272: Instanzkennung trennt gespeicherte Toneinstellungen verschiedener Kacheln
-OK 273: Lokaler Visu-Ton wird ohne Pushover und ohne neue Variablen angeboten
-OK 274: Nur der Kernfühler erhält einen Tonzyklus, MEATER-Garraum bleibt ausgeschlossen
-OK 275: Zielton bleibt unabhängig von der roten Warnanzeige aktiv
-OK 276: Neue Messwerte ändern den Tonzyklus nicht
-OK 277: Geänderter Zielwert erhält einen neuen Tonzyklus
-OK 278: Erneute Freigabe erfordert einen Messwert mindestens zwei Grad unter dem Ziel
-OK 279: Separate Kopftemperatur löst keinen Kerntemperaturton aus
-OK 280: Visu-Ton lässt sich vollständig in der Instanz abschalten
-OK 281: Ungültige Lautstärke wird als Konfigurationsfehler abgewiesen
-OK 282: Hinweiston ist direkt im HTML eingebettet und benötigt keinen externen Abruf
-OK 283: Linearer Anstieg von 72 auf 75 °C in zehn Minuten ergibt etwa 23 Minuten 20 Sekunden bis 82 °C
-OK 284: Trend und Temperaturfortschritt beziehen sich auf den gemessenen Startwert
-OK 285: Fahrenheit liefert für denselben Verlauf dieselbe Restzeit
-OK 286: Erreichte Obergrenze benötigt keine Lernphase oder weitere Zeitprognose
-OK 287: Fehlende Obergrenze erzeugt keine Restzeit
-OK 288: Vor drei Minuten wird keine Restzeit ausgegeben
-OK 289: Plateau unterdrückt eine Restzeit statt unendlich langer Zahl
-OK 290: Abkühlung erzeugt keine negative Restzeit
-OK 291: Ein neues Plateau wird trotz vorherigen Temperaturanstiegs erkannt
-OK 292: Unruhiger Verlauf wird nicht mit einer scheinbar genauen Restzeit versehen
-OK 293: Veraltete Messhistorie wird nicht zur Prognose verwendet
-OK 294: Fühlerwechsel setzt Verlauf und Startpunkt zurück
-OK 295: Längere Unterbrechung startet den Verlauf neu
-OK 296: Großer abrupter Temperatursprung startet einen neuen Verlauf
-OK 297: Zurückgestellte Uhr erzeugt keinen negativen Zeitverlauf
-OK 298: Schnelle manuelle Abrufe erzeugen keine überzähligen Trendpunkte
-OK 299: Mehr als zwölf Stunden entfernte lineare Prognose wird nicht als belastbar ausgegeben
-OK 300: Verlauf und Diagrammdaten sind begrenzt und bleiben unter den Symcon-Puffergrenzen
-OK 301: Begrenzte Diagrammübertragung enthält den letzten echten Messpunkt
-OK 302: Echter Modulabruf liefert Restzeit direkt an die Kachel ohne Statusvariablen
-OK 303: Geänderte Obergrenze berechnet die Restzeit neu und erhält den Temperaturverlauf
-OK 304: Verlauf kann ohne Geräteschreibzugriff zurückgesetzt werden
-OK 305: Reset erzeugt keine künstliche Messung aus alten Cachewerten
-OK 306: Erst der nächste echte Abruf startet die neue Messreihe
-OK 307: Gesperrte Kachelbedienung verhindert auch den Verlauf-Reset
-OK 308: Ausgeschaltetes Diagramm überträgt keine Verlaufspunkte
-OK 309: Ungültiger Fühler verwirft seinen Messverlauf
-OK 310: Wieder angeschlossener Fühler beginnt mit frischem Verlauf
-OK 311: Deaktivierte Prognose verwirft interne Messreihen und liefert keine Berechnung
-OK 312: Ungültiges Trendfenster wird als Konfigurationsfehler abgefangen
-OK 313: Kachelvorschau enthält einen tatsächlich berechneten Trend aus Testdaten ohne Hilfsvariablen
-313 assertions passed.
+OK 232: Neue Instanz behält Automatik und eigene Überschrift ohne zusätzliche Variablen
+OK 233: Farbschema symcon erhält Akzent, Anzeigenamen und null Statusvariablen
+OK 234: Gespeichertes Farbschema symcon steuert die Sichtbarkeit beim Öffnen
+OK 235: Farbschema auto erhält Akzent, Anzeigenamen und null Statusvariablen
+OK 236: Gespeichertes Farbschema auto steuert die Sichtbarkeit beim Öffnen
+OK 237: Farbschema light erhält Akzent, Anzeigenamen und null Statusvariablen
+OK 238: Gespeichertes Farbschema light steuert die Sichtbarkeit beim Öffnen
+OK 239: Farbschema dark erhält Akzent, Anzeigenamen und null Statusvariablen
+OK 240: Gespeichertes Farbschema dark steuert die Sichtbarkeit beim Öffnen
+OK 241: Farbschema custom erhält Akzent, Anzeigenamen und null Statusvariablen
+OK 242: Gespeichertes Farbschema custom steuert die Sichtbarkeit beim Öffnen
+OK 243: Farbwähler erscheint sofort ohne Speichern oder Gerätebefehl
+OK 244: Farbwähler verschwindet ohne Verlust der gewählten Farbe
+OK 245: Hintergrundwert 0 wird sicher als #000000 übertragen
+OK 246: Hintergrundwert 1 wird sicher als #000001 übertragen
+OK 247: Hintergrundwert 8421504 wird sicher als #808080 übertragen
+OK 248: Hintergrundwert 16777215 wird sicher als #ffffff übertragen
+OK 249: Hintergrundwert -1 wird sicher als #101519 übertragen
+OK 250: Hintergrundwert 16777216 wird sicher als #101519 übertragen
+OK 251: Ausblenden der eigenen Überschrift erhält den Namen
+OK 252: Formular verwendet fünf Modi und einen deckenden nativen Farbwähler
+OK 253: Unterhalb des Vorwarnbereichs keine rote Anzeige; Pushover standardmäßig aus
+OK 254: Ein Grad vor dem Ziel beginnt die Warnanzeige
+OK 255: Halbgrad-Vorlauf warnt nicht bereits ein Grad vor dem Ziel
+OK 256: Halbgrad-Schwelle wird einschließlich Grenzwert erkannt
+OK 257: Zielerreichung erkannt; MEATER-Garraum bleibt von Kernwarnung ausgenommen
+OK 258: Visuelle Zielwarnung lässt sich abschalten
+OK 259: Vorwarnung enthält eigenen Fühlernamen, Istwert und Zieltemperatur
+OK 260: Wiederholtes Messen oberhalb der Vorwarnschwelle erzeugt keine Nachrichtenflut
+OK 261: Separate Zielmeldung folgt direkt bei Erreichen, ohne künstliche Sendepause nach Erfolg
+OK 262: Kurzes Pendeln um den Zielwert erzeugt keine erneute Meldung
+OK 263: Persistenter Meldezustand verhindert erneuten Versand nach Modullaufzeitwechsel
+OK 264: Nach fünf Minuten deutlicher Abkühlung wird ein neuer Aufheizvorgang wieder gemeldet
+OK 265: Geänderter Zielwert eröffnet einen neuen Meldezyklus
+OK 266: Pushover-Zugangsdaten gelangen weder in Gerätesnapshot noch Kacheldaten
+OK 267: Pushover-Schalter pro Kanal verhindert dessen Nachricht
+OK 268: Ausgeblendeter Fühler sendet keine Zielmeldung
+OK 269: Versandfehler hält Polling aktiv und zeigt nur eine bereinigte Fehlermeldung
+OK 270: Fehlgeschlagener Versand wird nicht sofort bei jedem Poll wiederholt
+OK 271: Nach Sendepause wird erneut versucht und bestätigter Erfolg löscht den Hinweis
+OK 272: Ein Grad Celsius Vorlauf entspricht bei Fahrenheit 1,8 Grad Differenz
+OK 273: Aktiviertes Pushover mit fehlenden Schlüsseln wird als Konfigurationsfehler abgefangen
+OK 274: Pushover-Ablehnung stoppt Wiederholung desselben ungültigen Auftrags auch nach der Sendepause
+OK 275: Explizites Zurücksetzen erlaubt nach behobenem Problem den nächsten regulären Versuch
+OK 276: Netzfehler-Sendepause gilt auch für gleichzeitig wartende andere Fühler
+OK 277: Vorwarnungsversand lässt sich separat abschalten
+OK 278: Zielmeldung bleibt bei abgeschalteter Vorwarnung aktiv
+OK 279: Leiste enthält ausschließlich gültige kabelgebundene Fühler ohne separat angezeigten Kopfkanal
+OK 280: Ausblenden funktioniert im Geräte-Schreibschutz ohne HTTP-Abruf oder Geräteänderung
+OK 281: Verborgene Kachel entfällt aus Daten, ihr Button bleibt zum Einblenden erhalten
+OK 282: Gespeicherte Auswahl bleibt nach erneutem Laden der Modullaufzeit erhalten
+OK 283: Versteckter Fühler kann nicht über eine veraltete Kachelanfrage verstellt werden
+OK 284: Wiedereinblenden stellt die ursprüngliche Kachel wieder her
+OK 285: Bluetooth-Kanäle können durch die Drahtfühlerleiste nicht versteckt werden
+OK 286: Kopfkanal bleibt unabhängig von der unteren Fühlerleiste
+OK 287: Im Modul gesperrter Kanal wird durch die Leiste nicht wieder freigegeben
+OK 288: Ungültiger Sichtbarkeitstyp wird abgewiesen
+OK 289: Ansichtsschalter nimmt keine zusätzlichen Geräteparameter an
+OK 290: Auswahl eines anderen Geräts übernimmt nicht die alte Ausblendung
+OK 291: Als Kopftemperatur gewählter Fühler wird trotz früherer Ausblendung wieder angezeigt
+OK 292: Nicht benötigter ausgeblendeter Drahtfühler erzeugt keine Pushover-Zielnachricht
+OK 293: Instanzkennung trennt gespeicherte Toneinstellungen verschiedener Kacheln
+OK 294: Lokaler Visu-Ton wird ohne Pushover und ohne neue Variablen angeboten
+OK 295: Nur der Kernfühler erhält einen Tonzyklus, MEATER-Garraum bleibt ausgeschlossen
+OK 296: Zielton bleibt unabhängig von der roten Warnanzeige aktiv
+OK 297: Neue Messwerte ändern den Tonzyklus nicht
+OK 298: Geänderter Zielwert erhält einen neuen Tonzyklus
+OK 299: Erneute Freigabe erfordert einen Messwert mindestens zwei Grad unter dem Ziel
+OK 300: Separate Kopftemperatur löst keinen Kerntemperaturton aus
+OK 301: Visu-Ton lässt sich vollständig in der Instanz abschalten
+OK 302: Ungültige Lautstärke wird als Konfigurationsfehler abgewiesen
+OK 303: Hinweiston ist direkt im HTML eingebettet und benötigt keinen externen Abruf
+OK 304: Linearer Anstieg von 72 auf 75 °C in zehn Minuten ergibt etwa 23 Minuten 20 Sekunden bis 82 °C
+OK 305: Trend und Temperaturfortschritt beziehen sich auf den gemessenen Startwert
+OK 306: Fahrenheit liefert für denselben Verlauf dieselbe Restzeit
+OK 307: Erreichte Obergrenze benötigt keine Lernphase oder weitere Zeitprognose
+OK 308: Fehlende Obergrenze erzeugt keine Restzeit
+OK 309: Vor drei Minuten wird keine Restzeit ausgegeben
+OK 310: Plateau unterdrückt eine Restzeit statt unendlich langer Zahl
+OK 311: Abkühlung erzeugt keine negative Restzeit
+OK 312: Ein neues Plateau wird trotz vorherigen Temperaturanstiegs erkannt
+OK 313: Unruhiger Verlauf wird nicht mit einer scheinbar genauen Restzeit versehen
+OK 314: Veraltete Messhistorie wird nicht zur Prognose verwendet
+OK 315: Fühlerwechsel setzt Verlauf und Startpunkt zurück
+OK 316: Längere Unterbrechung startet den Verlauf neu
+OK 317: Großer abrupter Temperatursprung startet einen neuen Verlauf
+OK 318: Zurückgestellte Uhr erzeugt keinen negativen Zeitverlauf
+OK 319: Schnelle manuelle Abrufe erzeugen keine überzähligen Trendpunkte
+OK 320: Mehr als zwölf Stunden entfernte lineare Prognose wird nicht als belastbar ausgegeben
+OK 321: Verlauf und Diagrammdaten sind begrenzt und bleiben unter den Symcon-Puffergrenzen
+OK 322: Begrenzte Diagrammübertragung enthält den letzten echten Messpunkt
+OK 323: Echter Modulabruf liefert Restzeit direkt an die Kachel ohne Statusvariablen
+OK 324: Geänderte Obergrenze berechnet die Restzeit neu und erhält den Temperaturverlauf
+OK 325: Verlauf kann ohne Geräteschreibzugriff zurückgesetzt werden
+OK 326: Reset erzeugt keine künstliche Messung aus alten Cachewerten
+OK 327: Erst der nächste echte Abruf startet die neue Messreihe
+OK 328: Gesperrte Kachelbedienung verhindert auch den Verlauf-Reset
+OK 329: Ausgeschaltetes Diagramm überträgt keine Verlaufspunkte
+OK 330: Ungültiger Fühler verwirft seinen Messverlauf
+OK 331: Wieder angeschlossener Fühler beginnt mit frischem Verlauf
+OK 332: Deaktivierte Prognose verwirft interne Messreihen und liefert keine Berechnung
+OK 333: Ungültiges Trendfenster wird als Konfigurationsfehler abgefangen
+OK 334: Kachelvorschau enthält einen tatsächlich berechneten Trend aus Testdaten ohne Hilfsvariablen
+334 assertions passed.
 
 UI OK 1: Initiale Haupttemperatur nutzt den konfigurierten Kanal
 UI OK 2: Fühler und Pitmaster werden ohne Variablen gerendert
@@ -445,36 +467,56 @@ UI OK 129: Explizite Bestätigung sendet den gültigen Touch-Wert genau einmal
 UI OK 130: Touch-Vorgaben verwenden eigene Buttons statt des nativen Auswahldialogs
 UI OK 131: Touch-Vorgaben öffnen direkt die Liste
 UI OK 132: Vorlagenauswahl bleibt sichtbar und wartet vor Gerätezugriff auf Übernehmen
-UI OK 133: Geöffnete Kachel spielt ohne explizite Audiofreigabe keinen Ton
-UI OK 134: Ton aktivieren spielt den eingebetteten Testton mit konfigurierter Lautstärke
-UI OK 135: Vor dem tatsächlichen Erreichen der Obergrenze bleibt der Zielton still
-UI OK 136: Erster Zielübergang spielt einen Ton und nennt den betroffenen Fühler
-UI OK 137: Wiederholte Messwerte und kurzes Pendeln um das Ziel erzeugen keinen weiteren Ton
-UI OK 138: Nach fünf Minuten mindestens zwei Grad unter dem Ziel ist ein neuer Hinweis möglich
-UI OK 139: Ziel- oder Quellenwechsel übernimmt einen bereits erreichten Wert ohne nachträglichen Alarm
-UI OK 140: Wiederhergestellte Verbindung spielt keinen alten Zielalarm nach
-UI OK 141: Große Datenlücke wird als neuer Beobachtungsbeginn ohne Ton behandelt
-UI OK 142: Ton lässt sich lokal ohne Geräteaktion wieder ausschalten
-UI OK 143: Abgewiesene Audiowiedergabe lässt die Freigabe aus und zeigt einen verständlichen Hinweis
-UI OK 144: Erneuter bewusster Klick kann eine vorherige Audiosperre beheben
-UI OK 145: Deaktivierung in der Instanz beendet die lokale Audiofreigabe
-UI OK 146: Wiederaktivierung übernimmt die gespeicherte Auswahl ohne Testton
-UI OK 147: Verspätete Audiozusage kann eine inzwischen deaktivierte Ansicht nicht wieder scharfschalten
-UI OK 148: Bewusst aktivierter Ton wird pro Instanz dauerhaft im Browserspeicher gemerkt
-UI OK 149: Neue Sitzung übernimmt die gespeicherte Auswahl ohne Klick und ohne Testton
-UI OK 150: Nach Wiederöffnung wird ein neuer Zielübergang ohne weiteren Aktivierungsklick abgespielt
-UI OK 151: Gespeicherte Audioauswahl spielt beim Öffnen keinen schon erreichten Zielwert nach
-UI OK 152: Andere Modulinstanz übernimmt keine fremde Toneinstellung
-UI OK 153: Auch die ausgeschaltete Auswahl bleibt nach Wiederöffnung erhalten
-UI OK 154: Bekannte Autoplay-Sperre zeigt trotz gespeicherter Auswahl ausdrücklich die nötige Freigabe
-UI OK 155: Bewusster Klick kann eine bekannte Sperre freigeben und die Auswahl erneut speichern
-UI OK 156: Erst bei Wiedergabe erkannte Browsersperre bleibt sichtbar und löscht die gespeicherte Auswahl nicht
-UI OK 157: Neue Messwerte übergehen eine erkannte Browsersperre nicht automatisch
-UI OK 158: Gesperrter Browserspeicher verhindert keine lokale Wiedergabe und wird verständlich erklärt
-UI OK 159: Fehlgeschlagene Speicherung wird nach Neuöffnung nicht als dauerhafte Auswahl vorgetäuscht
-UI OK 160: Ansicht ohne eindeutige Instanzkennung speichert keinen gemeinsamen Ersatzschlüssel
-UI OK 161: Wechsel der Instanzkennung lädt ausschließlich deren eigene Auswahl
-UI OK 162: Eine erfolglose erste Aktivierung wird nicht dauerhaft als eingeschaltet gespeichert
-162 UI-Vertragsprüfungen erfolgreich. Keine Aussage zu Browserlayout oder echtem Symcon-Host.
+UI OK 133: Symcon-Design bleibt bei dunklem Host und hellem Gerät dunkel und lesbar
+UI OK 134: Laufender Symcon-Designwechsel passt Hintergrund und Schrift ohne Geräteaktion an
+UI OK 135: Eigene Stiländerungen erzeugen keine endlose Observer-Schleife
+UI OK 136: Heller Symcon-Hintergrund bleibt auf dunklem Gerät erhalten
+UI OK 137: Fehlende Hostfarbe fällt auf den Gerätemodus zurück
+UI OK 138: CSS-Schlüsselwort ist keine verwendbare Hostfarbe
+UI OK 139: Transparente Hostfarbe fällt auf einen deckenden Hintergrund zurück
+UI OK 140: Browseraufgelöste RGB-Hostfarbe wird übernommen
+UI OK 141: Automatisch folgt dem Gerät unabhängig von der Hostfarbe
+UI OK 142: Automatik folgt dem laufenden Wechsel des Gerätemodus
+UI OK 143: Festes helles Design bleibt unabhängig vom Gerät
+UI OK 144: Festes dunkles Design bleibt unabhängig vom Gerät
+UI OK 145: Eigene Farbe #000000 erhält den Akzent und lesbare Text-/Statusfarben
+UI OK 146: Eigene Farbe #ffffff erhält den Akzent und lesbare Text-/Statusfarben
+UI OK 147: Eigene Farbe #808080 erhält den Akzent und lesbare Text-/Statusfarben
+UI OK 148: Eigene Farbe #ff9900 erhält den Akzent und lesbare Text-/Statusfarben
+UI OK 149: Eigene Farbe #1353cc erhält den Akzent und lesbare Text-/Statusfarben
+UI OK 150: Ungültiger eigener Farbwert übernimmt keine CSS-Anweisung
+UI OK 151: Ausgeblendete Überschrift entfernt Titeldekoration, erhält aber Aktionen
+UI OK 152: Wiedereinblenden erhält Namen als Text, Bilder und eigene Farbe
+UI OK 153: Geöffnete Kachel spielt ohne explizite Audiofreigabe keinen Ton
+UI OK 154: Ton aktivieren spielt den eingebetteten Testton mit konfigurierter Lautstärke
+UI OK 155: Vor dem tatsächlichen Erreichen der Obergrenze bleibt der Zielton still
+UI OK 156: Erster Zielübergang spielt einen Ton und nennt den betroffenen Fühler
+UI OK 157: Wiederholte Messwerte und kurzes Pendeln um das Ziel erzeugen keinen weiteren Ton
+UI OK 158: Nach fünf Minuten mindestens zwei Grad unter dem Ziel ist ein neuer Hinweis möglich
+UI OK 159: Ziel- oder Quellenwechsel übernimmt einen bereits erreichten Wert ohne nachträglichen Alarm
+UI OK 160: Wiederhergestellte Verbindung spielt keinen alten Zielalarm nach
+UI OK 161: Große Datenlücke wird als neuer Beobachtungsbeginn ohne Ton behandelt
+UI OK 162: Ton lässt sich lokal ohne Geräteaktion wieder ausschalten
+UI OK 163: Abgewiesene Audiowiedergabe lässt die Freigabe aus und zeigt einen verständlichen Hinweis
+UI OK 164: Erneuter bewusster Klick kann eine vorherige Audiosperre beheben
+UI OK 165: Deaktivierung in der Instanz beendet die lokale Audiofreigabe
+UI OK 166: Wiederaktivierung übernimmt die gespeicherte Auswahl ohne Testton
+UI OK 167: Verspätete Audiozusage kann eine inzwischen deaktivierte Ansicht nicht wieder scharfschalten
+UI OK 168: Bewusst aktivierter Ton wird pro Instanz dauerhaft im Browserspeicher gemerkt
+UI OK 169: Neue Sitzung übernimmt die gespeicherte Auswahl ohne Klick und ohne Testton
+UI OK 170: Nach Wiederöffnung wird ein neuer Zielübergang ohne weiteren Aktivierungsklick abgespielt
+UI OK 171: Gespeicherte Audioauswahl spielt beim Öffnen keinen schon erreichten Zielwert nach
+UI OK 172: Andere Modulinstanz übernimmt keine fremde Toneinstellung
+UI OK 173: Auch die ausgeschaltete Auswahl bleibt nach Wiederöffnung erhalten
+UI OK 174: Bekannte Autoplay-Sperre zeigt trotz gespeicherter Auswahl ausdrücklich die nötige Freigabe
+UI OK 175: Bewusster Klick kann eine bekannte Sperre freigeben und die Auswahl erneut speichern
+UI OK 176: Erst bei Wiedergabe erkannte Browsersperre bleibt sichtbar und löscht die gespeicherte Auswahl nicht
+UI OK 177: Neue Messwerte übergehen eine erkannte Browsersperre nicht automatisch
+UI OK 178: Gesperrter Browserspeicher verhindert keine lokale Wiedergabe und wird verständlich erklärt
+UI OK 179: Fehlgeschlagene Speicherung wird nach Neuöffnung nicht als dauerhafte Auswahl vorgetäuscht
+UI OK 180: Ansicht ohne eindeutige Instanzkennung speichert keinen gemeinsamen Ersatzschlüssel
+UI OK 181: Wechsel der Instanzkennung lädt ausschließlich deren eigene Auswahl
+UI OK 182: Eine erfolglose erste Aktivierung wird nicht dauerhaft als eingeschaltet gespeichert
+182 UI-Vertragsprüfungen erfolgreich. Keine Aussage zu Browserlayout oder echtem Symcon-Host.
 
-Echter Symcon-Browser: Modul 1.12.1. Nach einmaligem Aktivieren und vollständigem Neuladen: Ton gespeichert, aria-pressed=true; Audio currentTime=0, paused=true. Keine neue echte Zielüberschreitung und kein IPSView-Gerät getestet.
+Zusätzlich: 9 JSON-Dateien sowie PHP-/JavaScript-Syntax gültig; 8 lokale HTTP-Transportprüfungen erfolgreich. Keine echten Geräte oder Nachrichten kontaktiert. Gerenderte Clientprüfung siehe VALIDIERUNG.md.

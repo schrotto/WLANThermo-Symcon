@@ -2,7 +2,7 @@
     "elements": [
         {
             "type": "Label",
-            "caption": "WLANThermo Mini V3 · IP-Symcon ab 9.0 · Version 1.12.1"
+            "caption": "WLANThermo Mini V3 · IP-Symcon ab 9.0 · Version 1.13.0"
         },
         {
             "type": "ExpansionPanel",
@@ -280,10 +280,14 @@
                 {
                     "type": "Select",
                     "name": "TileTheme",
-                    "caption": "Designmodus",
+                    "caption": "Farbschema",
                     "options": [
                         {
-                            "caption": "Automatisch (Gerätefarbschema)",
+                            "caption": "Symcon-Design",
+                            "value": "symcon"
+                        },
+                        {
+                            "caption": "Automatisch",
                             "value": "auto"
                         },
                         {
@@ -293,13 +297,26 @@
                         {
                             "caption": "Dunkel",
                             "value": "dark"
+                        },
+                        {
+                            "caption": "Benutzerdefiniert",
+                            "value": "custom"
                         }
-                    ]
+                    ],
+                    "onChange": "WLT_UpdateTileThemeFields($id, $TileTheme);"
+                },
+                {
+                    "type": "SelectColor",
+                    "name": "TileBackground",
+                    "caption": "Hintergrundfarbe",
+                    "allowTransparent": false,
+                    "visible": false
                 },
                 {
                     "type": "SelectColor",
                     "name": "TileAccent",
-                    "caption": "Akzentfarbe"
+                    "caption": "Akzentfarbe",
+                    "allowTransparent": false
                 },
                 {
                     "type": "CheckBox",
@@ -332,9 +349,18 @@
                     "caption": "Pitmaster anzeigen"
                 },
                 {
+                    "type": "CheckBox",
+                    "name": "TileTitleVisible",
+                    "caption": "Eigene Überschrift anzeigen"
+                },
+                {
                     "type": "ValidationTextBox",
                     "name": "TileTitle",
-                    "caption": "Titel der Kachel (z. B. Grillstation)"
+                    "caption": "Anzeigename"
+                },
+                {
+                    "type": "Label",
+                    "caption": "Eine Hauptüberschrift: Ab Symcon 9.1 im Objektbaum Rechtsklick auf die Instanz → Objekt bearbeiten → Visuelle Einstellungen → Titel auf Karte anzeigen ausschalten → OK. Der Maximieren-Knopf bleibt unabhängig davon verfügbar. Bei sichtbarem Symcon-Titel oder älteren Clients hier die eigene Überschrift ausschalten. Der Objektname bleibt unverändert."
                 },
                 {
                     "type": "SelectFile",

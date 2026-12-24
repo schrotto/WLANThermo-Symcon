@@ -2,6 +2,66 @@
 (() => {
   const $ = id => document.getElementById(id);
   let state = {}, selected = 0, pending = null, pendingAction = '', timeout = null;
+  const deviceLight = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  let themeSignature = '';
+  const hexColor = value => /^#[0-9a-f]{6}$/i.test(value || '') ? value.toLowerCase() : null;
+  const rgb = color => [1,3,5].map(offset => parseInt(color.slice(offset,offset+2),16));
+  const hex = color => '#' + color.map(value => Math.round(value).toString(16).padStart(2,'0')).join('');
+  const mix = (a,b,amount) => a.map((value,index) => value * (1-amount) + b[index] * amount);
+  const luminance = color => color.map(value => { value /= 255; return value <= .04045 ? value/12.92 : ((value+.055)/1.055)**2.4; }).reduce((sum,value,index) => sum + value * [.2126,.7152,.0722][index],0);
+  const contrast = (a,b) => (Math.max(luminance(a),luminance(b))+.05)/(Math.min(luminance(a),luminance(b))+.05);
+  function readable(color, backgrounds, text, ratio = 4.6) {
+    for (let step=0; step<=20; step++) {
+      const candidate = mix(color,text,step/20);
+      if (backgrounds.every(background => contrast(candidate,background) >= ratio)) return candidate;
+    }
+    return text;
+  }
+  function hostBackground() {
+    if (!window.getComputedStyle) return null;
+    const raw = window.getComputedStyle(document.documentElement).getPropertyValue('--card-color').trim();
+    if (!raw || /^(?:inherit|initial|unset|revert(?:-layer)?|currentcolor)$/i.test(raw)) return null;
+    if (hexColor(raw)) return raw.toLowerCase();
+    // Der Browser löst zulässige CSS-Farben auf. Keine CSS-Anweisungen übernehmen.
+    const probe = $('theme-color-probe');
+    probe.style.color = ''; probe.style.color = raw;
+    if (!probe.style.color) return null;
+    const match = window.getComputedStyle(probe).color.match(/^rgba?\(\s*([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)(?:\s*[,/]\s*([\d.]+))?\s*\)$/);
+    if (!match || (match[4] !== undefined && Number(match[4]) !== 1)) return null;
+    const values = match.slice(1,4).map(Number);
+    return values.every(value => value >= 0 && value <= 255) ? hex(values) : null;
+  }
+  function applyTheme() {
+    const cfg = state.config || {}, theme = ['symcon','auto','light','dark','custom'].includes(cfg.theme) ? cfg.theme : 'auto';
+    const automatic = deviceLight?.matches ? '#f2f4f2' : '#101519';
+    const background = theme === 'symcon' ? hostBackground() || automatic : theme === 'custom' ? hexColor(cfg.background) || '#101519' : theme === 'light' ? '#f2f4f2' : theme === 'dark' ? '#101519' : automatic;
+    const accent = hexColor(cfg.accent) || '#f48941', signature = [theme,background,accent].join(':');
+    if (signature === themeSignature) return;
+    themeSignature = signature;
+    const bg = rgb(background), dark = rgb('#000000'), light = rgb('#ffffff');
+    const text = contrast(dark,bg) >= contrast(light,bg) ? dark : light;
+    const shade = amount => {
+      const candidate = mix(bg,text,amount);
+      return contrast(text,candidate) >= 4.6 ? candidate : mix(bg,text === dark ? light : dark,amount);
+    };
+    const surface = shade(.035), raised = shade(.075), backgrounds = [bg,surface,raised];
+    const palette = {'--bg':bg,'--text':text,'--surface':surface,'--raised':raised,'--border':mix(bg,text,.23),
+      '--muted':readable(mix(text,bg,.32),backgrounds,text), '--ok':readable(rgb('#269d70'),backgrounds,text),
+      '--danger':readable(rgb('#d96132'),backgrounds,text), '--target-alert':readable(rgb('#e13838'),backgrounds,text),
+      '--accent-ink':readable(rgb(accent),backgrounds,text)};
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    for (const [name,color] of Object.entries(palette)) root.style.setProperty(name,hex(color));
+    root.style.setProperty('--accent',accent);
+    root.style.setProperty('color-scheme',text === dark ? 'light' : 'dark');
+  }
+  if (deviceLight?.addEventListener) deviceLight.addEventListener('change',applyTheme);
+  else if (deviceLight?.addListener) deviceLight.addListener(applyTheme);
+  if (window.MutationObserver) {
+    const themeObserver = new window.MutationObserver(applyTheme);
+    themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['style','class']});
+    if (document.head) themeObserver.observe(document.head,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['style','media','href']});
+  }
   const narrowLayout = window.matchMedia ? window.matchMedia('(max-width: 940px)') : null;
   const touchInput = Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   function arrangeDeviceInfo() {
@@ -287,8 +347,7 @@
   function render() {
     const cfg = state.config || {}, active = state.enabled !== false, editable = active && state.canWrite && !pending;
     const preservingVisibility = Boolean(pending && pendingAction === 'visibility');
-    document.documentElement.dataset.theme = cfg.theme || 'auto';
-    document.documentElement.style.setProperty('--accent', /^#[0-9a-f]{6}$/i.test(cfg.accent || '') ? cfg.accent : '#f48941');
+    applyTheme();
     document.body.classList.toggle('compact', Boolean(cfg.compact)); document.body.classList.toggle('no-icons', cfg.icons === false); document.body.classList.toggle('no-details', cfg.details === false); document.body.classList.toggle('no-animation', cfg.animations === false); document.body.classList.toggle('disabled', !active); document.body.classList.toggle('busy', Boolean(pending));
     $('refresh').disabled = !active || !state.canRefresh || Boolean(pending);
     $('connection').textContent = !active ? 'Kachel deaktiviert' : !state.active ? 'Deaktiviert' : state.online ? 'Verbunden' : state.status >= 200 ? 'Fehler' : 'Standby';
@@ -329,7 +388,10 @@
     const headerChannel = channels.find(ch => ch.number === cfg.headerChannel);
     const showHeader = cfg.headerEnabled === true && Boolean(headerChannel);
     $('tile-title').textContent = cfg.title || 'Grillstation';
-    const images = cfg.brandImages || ['',''], stacked = cfg.brandLayout === 'stacked';
+    const titleVisible = cfg.titleVisible !== false;
+    $('brand').hidden = !titleVisible;
+    document.body.classList.toggle('no-title',!titleVisible);
+    const images = titleVisible ? cfg.brandImages || ['',''] : ['',''], stacked = cfg.brandLayout === 'stacked';
     const showImage = (id, source) => { const image = $(id); image.hidden = !source; if (source) { if (image.src !== source) image.src = source; } else image.removeAttribute('src'); };
     showImage('brand-image-1', images[0]); showImage('brand-image-2-stack', stacked ? images[1] : ''); showImage('brand-image-2-after', stacked ? '' : images[1]);
     $('brand-images').hidden = !images[0] && !(stacked && images[1]);

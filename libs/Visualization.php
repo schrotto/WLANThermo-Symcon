@@ -22,12 +22,14 @@ trait WLTVisualization
         $this->RegisterPropertyBoolean('TileEnabled', true);
         $this->RegisterAttributeString('TileWiredVisibility', '{}');
         $this->RegisterPropertyString('TileTitle', 'Grillstation');
+        $this->RegisterPropertyBoolean('TileTitleVisible', true);
         $this->RegisterPropertyBoolean('TileHeaderEnabled', true);
         $this->RegisterPropertyInteger('TileHeaderChannel', 1);
         $this->RegisterPropertyString('TileHeaderName', 'Grilltemperatur');
         $this->RegisterPropertyBoolean('TileHero', false);
         $this->RegisterPropertyBoolean('TileFullscreen', false);
         $this->RegisterPropertyString('TileTheme', 'auto');
+        $this->RegisterPropertyInteger('TileBackground', 0x101519);
         $this->RegisterPropertyInteger('TileAccent', 16025665);
         $this->RegisterPropertyBoolean('TileCompact', false);
         $this->RegisterPropertyBoolean('TileDetails', true);
@@ -52,7 +54,7 @@ trait WLTVisualization
 
     private function validateVisualization(): void
     {
-        if (!in_array($this->ReadPropertyString('TileTheme'), ['auto', 'light', 'dark'], true)) {
+        if (!in_array($this->ReadPropertyString('TileTheme'), ['symcon', 'auto', 'light', 'dark', 'custom'], true)) {
             throw new InvalidArgumentException('Ungültiger Designmodus der Kachel.');
         }
         WLTApi::integer($this->ReadPropertyInteger('TileAccent'), 0, 0xffffff);
@@ -226,6 +228,7 @@ trait WLTVisualization
     private function populatePremiumForm(array &$elements, string $counts): void
     {
         foreach ($elements as &$element) {
+            if (($element['name'] ?? '') === 'TileBackground') { $element['visible'] = $this->ReadPropertyString('TileTheme') === 'custom'; }
             if (($element['name'] ?? '') === 'PushoverState') { $element['caption'] = 'Pushover: ' . ($this->GetNotificationError() ?: ($this->ReadPropertyBoolean('PushoverEnabled') ? 'aktiviert; Versand erfolgt bei der nächsten passenden Messung.' : 'ausgeschaltet.')); }
             if (($element['name'] ?? '') === 'VariableCounts') { $element['caption'] = $counts; }
             if (($element['name'] ?? '') === 'TileChannels') {
@@ -234,6 +237,18 @@ trait WLTVisualization
             if (isset($element['items'])) { $this->populatePremiumForm($element['items'], $counts); }
         }
         unset($element);
+    }
+
+    /** Nur das offene Formular anpassen; keine Eigenschaft speichern oder Geräteaktion auslösen. */
+    public function UpdateTileThemeFields(string $Theme): void
+    {
+        $this->UpdateFormField('TileBackground', 'visible', $Theme === 'custom');
+    }
+
+    private function tileBackgroundColor(): string
+    {
+        $color = $this->ReadPropertyInteger('TileBackground');
+        return sprintf('#%06x', $color >= 0 && $color <= 0xffffff ? $color : 0x101519);
     }
 
     private function channelIsWireless(array $channel, array $settings): bool
@@ -326,7 +341,9 @@ trait WLTVisualization
             'config' => ['pollSeconds'=>$this->ReadPropertyInteger('Interval'), 'targetSoundEnabled'=>$this->ReadPropertyBoolean('TargetSoundEnabled'), 'targetSoundVolume'=>$this->ReadPropertyInteger('TargetSoundVolume'), 'alertBlink' => $this->ReadPropertyBoolean('TargetWarningBlink'), 'brandImages' => $images, 'brandLayout' => $this->ReadPropertyString('TileBrandLayout'), 'corePresets' => $presets, 'title' => trim($this->ReadPropertyString('TileTitle')) ?: 'Grillstation',
                 'headerEnabled' => $this->ReadPropertyBoolean('TileHeaderEnabled'), 'headerChannel' => $this->ReadPropertyInteger('TileHeaderChannel'),
                 'headerName' => trim($this->ReadPropertyString('TileHeaderName')) ?: 'Grilltemperatur',
-                'theme' => in_array($this->ReadPropertyString('TileTheme'), ['auto', 'light', 'dark'], true) ? $this->ReadPropertyString('TileTheme') : 'auto',
+                'titleVisible' => $this->ReadPropertyBoolean('TileTitleVisible'),
+                'theme' => in_array($this->ReadPropertyString('TileTheme'), ['symcon', 'auto', 'light', 'dark', 'custom'], true) ? $this->ReadPropertyString('TileTheme') : 'auto',
+                'background' => $this->tileBackgroundColor(),
                 'accent' => sprintf('#%06x', max(0, min(0xffffff, $this->ReadPropertyInteger('TileAccent')))),
                 'compact' => $this->ReadPropertyBoolean('TileCompact'), 'details' => $this->ReadPropertyBoolean('TileDetails'),
                 'icons' => $this->ReadPropertyBoolean('TileIcons'), 'animations' => $this->ReadPropertyBoolean('TileAnimations'),

@@ -1,6 +1,16 @@
-# Prüfbericht 1.12.1 – 24. Dezember 2026
+# Prüfbericht 1.13.0 – 24. Dezember 2026
 
 Zielsystem: IP-Symcon ab 9.0, WLANThermo Mini V3 und dessen unterstützte Fühler. Die Firmwareanbindung bleibt gegenüber 1.3.0 erhalten. Die neue Kachel verwendet das offizielle HTML-SDK ohne zusätzliche Statusvariablen.
+
+## Änderungen und Nachweise 1.13.0
+
+334 PHP-Assertions und 182 JavaScript-DOM-Vertragsprüfungen erfolgreich. Neue Fälle prüfen fünf Modi, sofortiges und gespeichertes Ein-/Ausblenden des Farbfelds, unveränderte Akzentfarbe und Namen, null Statusvariablen, Schwarz/führende Nullen/ungültige Farben, eigene Überschrift mit erhaltenen Aktionen und Bildern, Hostfarbe gegen entgegengesetzten Gerätemodus, fehlende/ungültige/transparente Hostfarben, laufenden Designwechsel und Observer ohne Rückkopplung. Kontrastprüfungen für Schwarz, Weiß, mittleres Grau sowie orange und blaue Flächen: Haupt-/Hinweis-/Status-/Akzenttext mindestens 4,5:1 auf Grund-, Innen- und Bedienflächen. Die erste Prüfung mittleren Graus deckte unzureichenden Kontrast auf; die Ableitung wurde korrigiert und alle Fälle erneut bestanden.
+
+Die bisherige 1.12.2-CSS-Zwischenfassung war nur lokal vorbereitet und wurde nicht veröffentlicht. Sie setzte Automatik mit Symcon-Design gleich. Version 1.13.0 trennt diese Modi gemäß V3, ohne bestehende gespeicherte Auswahlwerte umzuschreiben. Bekannte Device-/Audio-/Schreibschutzprüfungen bleiben erfolgreich. Kein zusätzlicher Polling-Timer für das Design, keine Geräteaktion durch Design- oder Formularvorschau.
+
+Vor diesem Release wurde in der bestehenden Installation bereits die native Einstellung „Titel auf Karte anzeigen“ ausgeschaltet und in der echten Symcon-Kachel überprüft. Objektname und interner Titel blieben erhalten. Diese persönliche Objekteinstellung wird nicht exportiert und jetzt nicht automatisch verändert. Einrichtung ab Symcon 9.1 und Alternative für ältere Clients stehen in README/Formular.
+
+Noch ausstehend: gerenderte Prüfung dieses Releases in echter Symcon-Kachel, alle fünf Farbschemata mit wenigen/vielen gültigen Fühlern, beide Titelkombinationen, sehr hohe/breite und maximierte Kacheln, SDK-Abstände mit null/ohne Angaben sowie IPSView/Android. Die lokalen DOM-Verträge simulieren Hostfarben und Gerätemodus und ersetzen diese Clientprüfung nicht. Es wurden keine echten Gerätebefehle oder Pushover-Nachrichten zu Testzwecken gesendet.
 
 ## Änderungen und Nachweise 1.12.1
 

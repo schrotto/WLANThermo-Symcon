@@ -110,7 +110,7 @@ class IPSModuleStrict
     protected function GetReferenceList(): array { return $this->references; }
     protected function RegisterReference(int $id): void { $this->references[] = $id; }
     protected function UnregisterReference(int $id): void { $this->references = array_values(array_diff($this->references, [$id])); }
-    protected function UpdateFormField(string $name, string $field, string $value): void { $this->formUpdates[$name][$field] = $value; }
+    protected function UpdateFormField(string $name, string $field, mixed $value): void { $this->formUpdates[$name][$field] = $value; }
     protected function SetStatus(int $status): void { $this->status = $status; }
     protected function SetSummary(string $text): void {}
     protected function SendDebug(string $message, mixed $data, int $format): void {}

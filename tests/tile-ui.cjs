@@ -437,4 +437,47 @@ async function persistentSoundContract() {
   const failedFirst=session(67890);failedFirst.player.play=()=>Promise.reject(new Error('NotAllowedError'));failedFirst.el['target-sound-toggle'].dispatch('click');await settle();
   check(!values.has('WLANThermo:targetSound:67890'),'Eine erfolglose erste Aktivierung wird nicht dauerhaft als eingeschaltet gespeichert');
 }
+function designContract() {
+  const el = Object.fromEntries(taggedIDs.map(match=>[match[2],new Element(match[1])]));
+  const data = clone(); data.config.theme='symcon';data.config.title='Mein <Grill>';data.config.brandImages=['data:image/png;base64,test',''];
+  el['initial-state'].textContent=JSON.stringify(data);
+  let hostColor='#101519', observer, changes=0;
+  const light={matches:true,addEventListener:(_event,callback)=>{light.change=callback;}};
+  const root=new Element('html');root.style.setProperty=(key,value)=>{root.style[key]=value;++changes;};
+  const win={requestAction:()=>{throw new Error('Designwechsel darf kein Gerät bedienen');},matchMedia:query=>query.includes('prefers-color-scheme')?light:{matches:false},
+    getComputedStyle:target=>({getPropertyValue:()=>target===root?hostColor:'',color:target.style.color}),
+    MutationObserver:class {constructor(callback){observer=callback;}observe(){}}};
+  const doc={...document,getElementById:id=>{assert(el[id]);return el[id];},documentElement:root,body:new Element('body'),head:new Element('head')};
+  vm.runInContext(fs.readFileSync(__dirname+'/../WLANThermo/tile.js','utf8'),vm.createContext({document:doc,window:win,console,Intl,Date,Math,JSON,Number,Boolean,String,Map,Set,setTimeout:()=>1,clearTimeout:()=>{}}));
+  const emit=()=>win.handleMessage(JSON.parse(JSON.stringify(data)));
+  check(root.style['--bg']==='#101519'&&root.style['--text']==='#ffffff','Symcon-Design bleibt bei dunklem Host und hellem Gerät dunkel und lesbar');
+  hostColor='#ffffff';observer();
+  check(root.style['--bg']==='#ffffff'&&root.style['--text']==='#000000','Laufender Symcon-Designwechsel passt Hintergrund und Schrift ohne Geräteaktion an');
+  const before=changes;observer();
+  check(changes===before,'Eigene Stiländerungen erzeugen keine endlose Observer-Schleife');
+  light.matches=false;light.change();
+  check(root.style['--bg']==='#ffffff','Heller Symcon-Hintergrund bleibt auf dunklem Gerät erhalten');
+  hostColor='';observer();check(root.style['--bg']==='#101519','Fehlende Hostfarbe fällt auf den Gerätemodus zurück');
+  hostColor='unset';observer();check(root.style['--bg']==='#101519','CSS-Schlüsselwort ist keine verwendbare Hostfarbe');
+  hostColor='rgba(0, 0, 0, 0)';observer();check(root.style['--bg']==='#101519','Transparente Hostfarbe fällt auf einen deckenden Hintergrund zurück');
+  hostColor='rgb(12, 34, 56)';observer();check(root.style['--bg']==='#0c2238','Browseraufgelöste RGB-Hostfarbe wird übernommen');
+  data.config.theme='auto';hostColor='#ff00ff';light.matches=true;emit();
+  check(root.style['--bg']==='#f2f4f2','Automatisch folgt dem Gerät unabhängig von der Hostfarbe');
+  light.matches=false;light.change();check(root.style['--bg']==='#101519','Automatik folgt dem laufenden Wechsel des Gerätemodus');
+  data.config.theme='light';emit();light.change();check(root.style['--bg']==='#f2f4f2','Festes helles Design bleibt unabhängig vom Gerät');
+  data.config.theme='dark';light.matches=true;emit();check(root.style['--bg']==='#101519','Festes dunkles Design bleibt unabhängig vom Gerät');
+  data.config.theme='custom';data.config.accent='#000001';
+  const lum=color=>[1,3,5].map(offset=>parseInt(color.slice(offset,offset+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,index)=>sum+v*[.2126,.7152,.0722][index],0);
+  const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+  for(const background of ['#000000','#ffffff','#808080','#ff9900','#1353cc']) {
+    data.config.background=background;emit();
+    check(root.style['--bg']===background&&root.style['--accent']==='#000001'&&['--text','--muted','--ok','--danger','--target-alert','--accent-ink'].every(key=>['--bg','--surface','--raised'].every(surface=>ratio(root.style[key],root.style[surface])>=4.5)), 'Eigene Farbe '+background+' erhält den Akzent und lesbare Text-/Statusfarben');
+  }
+  data.config.background='red; background:url(evil)';emit();check(root.style['--bg']==='#101519','Ungültiger eigener Farbwert übernimmt keine CSS-Anweisung');
+  data.config.background='#123456';data.config.titleVisible=false;emit();
+  check(el.brand.hidden&&el['brand-images'].hidden&&el['brand-image-2-after'].hidden&&doc.body.className.includes('no-title')&&!el['connection-actions'].hidden,'Ausgeblendete Überschrift entfernt Titeldekoration, erhält aber Aktionen');
+  data.config.titleVisible=true;emit();
+  check(!el.brand.hidden&&el['tile-title'].textContent==='Mein <Grill>'&&!el['brand-images'].hidden&&root.style['--bg']==='#123456','Wiedereinblenden erhält Namen als Text, Bilder und eigene Farbe');
+}
+designContract();
 soundContract().then(persistentSoundContract).then(() => console.log(count + ' UI-Vertragsprüfungen erfolgreich. Keine Aussage zu Browserlayout oder echtem Symcon-Host.')).catch(error => {console.error(error);process.exitCode = 1;});

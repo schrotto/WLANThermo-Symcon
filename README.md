@@ -12,6 +12,27 @@ Beispiel für einen neuen Chat:
 
 Die [Entwicklungsvorlage V2](MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md) ist ebenfalls enthalten. Auf dauerhaften Benutzerauftrag wird der geprüfte Stand nach jeder abgeschlossenen Projektänderung auf GitHub gesichert; die Vorgehensweise steht in AGENTS.md. `.github/workflows/ci.yml` definiert automatische Prüfungen. Persönliche Symcon-Konfiguration und Zugangsdaten separat über die eigene Symcon-Sicherung erhalten. Frühere Hinweise zur lediglich vorbereiteten GitHub-Veröffentlichung beschreiben den damaligen Entwicklungsstand; maßgeblich sind jetzt dieses Repository und seine Commit-Historie.
 
+## Version 1.13.0: Farbschema, Hintergrund und Überschrift nach Vorlage V3
+
+Unter **Premium-Visualisierung → Farbschema** stehen fünf getrennte Modi zur Verfügung:
+
+| Modus | Wirkung |
+|---|---|
+| Symcon-Design | Übernimmt die deckende Kachelfarbe aus `--card-color`. Ohne verwendbaren Hostwert folgt die Kachel dem Gerätemodus. |
+| Automatisch | Folgt ausschließlich dem Hell-/Dunkelmodus des Bediengeräts. Voreinstellung für neue Instanzen. |
+| Hell / Dunkel | Festes Moduldesign unabhängig von Symcon und Gerät. |
+| Benutzerdefiniert | Zeigt sofort den nativen Farbwähler **Hintergrundfarbe**. Voreinstellung Anthrazit `#101519`, keine Transparenz. |
+
+Die eigene Farbe bleibt beim Wechsel zu einem anderen Modus gespeichert. Die Akzentfarbe bleibt unabhängig davon erhalten. Schwarz und führende Nullen sind gültig; ungültige eigene Farbwerte erhalten einen sicheren Anthrazit-Ersatz. Der Hintergrund füllt `html`, `body` und den äußeren Inhalt einschließlich freier Flächen aus. Schrift, Einheiten, Hinweise und Innenflächen werden aus der tatsächlichen Hintergrundfarbe mit geprüftem Kontrast abgeleitet. Änderungen des Geräte- oder Symcon-Designs werden ereignisgesteuert übernommen, ohne zusätzliche Geräteabfrage. Host-Abstände ab Symcon 9.1 einschließlich eines gelieferten Nullwerts werden berücksichtigt; für ältere Clients gelten Ersatzabstände. Eigene Aktionen lassen Platz für den Maximieren-Knopf.
+
+**Eigene Überschrift anzeigen** schaltet die interne Hauptüberschrift einschließlich reiner Titeldekoration aus und wieder ein. **Anzeigename**, hochgeladene Bilder und Farbwahl bleiben gespeichert. Verbindung, Aktualisieren, Ton und Fühlerauswahl bleiben erreichbar. Der Instanzname im Objektbaum wird nicht geändert.
+
+Für genau eine Überschrift ab **Symcon 9.1** im Objektbaum Rechtsklick auf die Instanz → **Objekt bearbeiten → Visuelle Einstellungen → Titel auf Karte anzeigen** ausschalten → **OK**. Je nach Client heißt die Option „Titel anzeigen“. Der Maximieren-Knopf ist unabhängig davon einstellbar. Bei sichtbarem Symcon-Titel oder einem älteren Client stattdessen die eigene Überschrift im Modul ausschalten. Das Modul verändert äußere Objekteinstellungen nicht selbst. Die bereits gespeicherte persönliche Einstellung zum ausgeblendeten äußeren Titel bleibt erhalten.
+
+Bestehende Moduswerte `auto`, `light` und `dark`, Anzeigenamen, Akzentfarben, Bilder, GUIDs und Variablenkennungen bleiben erhalten. Die vollständige [Vorlage V3](MASTER-PROMPT-IP-Symcon-Premium-Visu-v3.md) ist als Entwicklungsgrundlage mitgesichert; dieser Auftrag übernimmt gezielt Abschnitt 5.6. Die lokale, nicht veröffentlichte Zwischenfassung 1.12.2 wurde durch diese vollständige Umsetzung ersetzt.
+
+Grundlagen: [offizielles HTML-SDK mit Farben und Abständen](https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/html-sdk/), [SelectColor](https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/konfigurationsformulare/selectcolor/), [UpdateFormField](https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/module/updateformfield/). Symcon 9.0 bleibt Mindestversion; 9.1-spezifische äußere Einstellungen sind optional. IPSView/Android sowie viele echte Fühler und der äußere Titelrahmen werden gesondert geprüft; DOM-Tests beweisen kein gerendertes Layout.
+
 ## Version 1.12.1: Toneinstellung auf dem Bediengerät merken
 
 „Ton aktivieren“ spielt einmal den Testton und speichert nach erfolgreichem Start die Auswahl im Browserspeicher des Bediengeräts, getrennt pro Modulinstanz. Beim Wiederöffnen wird sie ohne weiteren Aktivierungsklick und **ohne Testton** wiederhergestellt. Die Anzeige **„Ton gespeichert“** bezeichnet diese wiederhergestellte Auswahl. Beim nächsten neu beobachteten Zielübergang wird der Hinweiston automatisch versucht; nach erfolgreicher Wiedergabe steht „Ton an“. Bereits erreichte Ziele werden beim Öffnen weiterhin nicht nachgespielt. Auch das Ausschalten bleibt gespeichert.

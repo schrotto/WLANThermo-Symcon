@@ -1,5 +1,14 @@
 # Änderungen
 
+## 1.13.0 – 24.12.2026
+
+- Abschnitt 5.6 der Vorlage V3 umgesetzt: Symcon-Design, Automatisch, Hell, Dunkel und Benutzerdefiniert mit sofort sichtbarem, deckendem Hintergrundfarbwähler.
+- Durchgehende Kachelfläche, ereignisgesteuerte Host-/Gerätedesigns, tatsächliche Hintergrundhelligkeit und kontrastgerechte Text-/Statusfarben einschließlich mittlerem Grau.
+- Eigene Überschrift abschaltbar; Namen und Bilder behalten, reine Titeldekoration ausblenden, Aktionen nutzbar halten. Native Symcon-Titeleinstellung ab 9.1 dokumentiert, keine äußeren DOM-Eingriffe.
+- HTML-SDK-Abstände mit Nullwert und Fallback; schmale Kopfzeile ohne leeren Titelbereich und Platz für Maximieren.
+- Bestehende Eigenschaften, GUIDs, Daten, Geräteschutz und Audioverhalten erhalten. Vorlage V3 mitgesichert. Nicht veröffentlichte lokale Zwischenfassung 1.12.2 ersetzt.
+- 334 PHP-Assertions und 182 JavaScript-Vertragsprüfungen erfolgreich; Zielclientprüfung separat dokumentiert.
+
 ## 1.12.1 – 24.12.2026
 
 - Toneinstellung pro Browser/Gerät und Modulinstanz speichern; beim Wiederöffnen ohne Testton übernehmen. Auch Ausschalten bleibt gespeichert.

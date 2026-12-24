@@ -6,7 +6,7 @@ Dieses Repository enthält ein bestehendes IP-Symcon-Modul. Arbeite auf dem aktu
 
 1. Lies zuerst `WEITERENTWICKLUNG.md`, `README.md`, die jüngsten Einträge in `docs/CHANGELOG.md` und `docs/VALIDIERUNG.md`.
 2. Prüfe `library.json`, aktuellen Branch, Arbeitskopie und GitHub-Stand. Version 1.11.9 / Build 31 ist der dokumentierte Ausgangsstand; neuere Commits nicht überschreiben.
-3. Die konkrete Benutzeranfrage bestimmt die Änderung. `MASTER-PROMPT-IP-Symcon-Premium-Visu-v2.md` ist eine wiederverwendbare Vorlage und kein Auftrag, dieses fertige Modul neu aufzubauen.
+3. Die konkrete Benutzeranfrage bestimmt die Änderung. `MASTER-PROMPT-IP-Symcon-Premium-Visu-v3.md` ist eine wiederverwendbare Vorlage und kein Auftrag, dieses fertige Modul neu aufzubauen.
 4. Halte wichtige neue Entscheidungen und offene Prüfungen im Repository fest. Verlasse dich nicht auf einen früheren Chat.
 
 ## Kompatibilität und Daten
@@ -18,6 +18,8 @@ Dieses Repository enthält ein bestehendes IP-Symcon-Modul. Arbeite auf dem aktu
 - Zugangsdaten, persönliche Symcon-Sicherungen und Gerätebilder nicht in das öffentliche Repository aufnehmen. Keine realen Gerätebefehle oder Benachrichtigungen ohne entsprechenden Auftrag als Test ausführen.
 
 ## Bewährte Bedienung erhalten
+
+- Ab 1.13.0 Symcon-Design und Geräteautomatik getrennt halten; eigene deckende Farbe, Akzent und Überschrift unabhängig speichern. Host-Abstände einschließlich null, volle Hintergrundfläche und Kontrast auch bei Grau erhalten. Äußeren Titel nur über native Objekteinstellung ausblenden, nicht umbenennen oder fremde DOMs verändern.
 
 - Ab Version 1.12.0: Nicht erreichbares Gerät lässt die pollende Instanz aktiv (102); Online-/Gültigkeitsflags bleiben falsch und Schreibaktionen gesperrt. Echte Fehler nicht verbergen.
 - Ab 1.12.1: Visu-Tonauswahl pro Bediengerät/Browser und Instanz merken, ohne Testton beim Wiederöffnen übernehmen; bei Autoplay-Sperren eine notwendige Freigabe klar anzeigen. Gespeicherte Auswahl ist keine garantierte Wiedergabeerlaubnis. Nur beobachtete Zielübergänge melden, keine alten Alarme nach Öffnen/Quellwechsel/Wiederverbinden. Audiofehler sichtbar behandeln; IPSView-/Browser-Unterstützung nicht ungeprüft zusagen.
@@ -46,7 +48,7 @@ python3 tests/http_transport.py php
 
 Für reine Textänderungen genügen passende Dokument-/Linkprüfungen. Keine persönlichen temporären Programmpfade als Voraussetzung festschreiben.
 
-Zuletzt dokumentiert: 313 PHP-Assertions und 162 JS-DOM-Vertragsprüfungen. Aktuelle Zahlen nach Ausführung verwenden. DOM-Tests beweisen kein gerendertes Browserlayout; Symcon-/IPSView-, Android-Vollbild- und Hardwareprüfungen gesondert kennzeichnen. Fehlende SDK-Konstanten nicht in Testdoubles künstlich ergänzen und damit Neuinstallationsfehler verdecken.
+Zuletzt dokumentiert: 334 PHP-Assertions und 182 JS-DOM-Vertragsprüfungen. Aktuelle Zahlen nach Ausführung verwenden. DOM-Tests beweisen kein gerendertes Browserlayout; Symcon-/IPSView-, Android-Vollbild- und Hardwareprüfungen gesondert kennzeichnen. Fehlende SDK-Konstanten nicht in Testdoubles künstlich ergänzen und damit Neuinstallationsfehler verdecken.
 
 ## GitHub-Sicherung nach jeder Änderung
 
